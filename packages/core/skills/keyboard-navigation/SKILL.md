@@ -1,6 +1,6 @@
 ---
 name: keyboard-navigation
-description: Make every interaction reachable, visible and escapable by keyboard.
+description: Keyboard reachability, visible focus and escape routes. Use when building or auditing interactive UI.
 ---
 
 # Keyboard navigation

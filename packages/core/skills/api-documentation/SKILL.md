@@ -1,6 +1,6 @@
 ---
 name: api-documentation
-description: Document interfaces so a caller can use them without reading the source.
+description: Document an interface so callers need not read the source. Use when writing or updating API, CLI or library reference docs.
 ---
 
 # API documentation

@@ -76,6 +76,35 @@ export {
   projectRelationTypeSchema,
   skillDirectorySchema,
 } from "./config/schema.js";
+export {
+  discoverInstructionFiles,
+  type InstructionDiscovery,
+  type InstructionDiscoveryInput,
+  type InstructionFile,
+  type InstructionProviderUse,
+  type InstructionScope,
+} from "./context/instructions.js";
+export {
+  type ContextVisibility,
+  EVIDENCE_CLASSES,
+  type EvidenceClass,
+  type InstructionSurface,
+  type McpDefinitionLoading,
+  type ProviderContextLoading,
+  type SkillBodyLoading,
+  type SkillCatalogLimit,
+  type SkillCatalogLoading,
+  UNKNOWN_CONTEXT_LOADING,
+} from "./context/loading.js";
+export { findTextOverlaps, type OverlapSource, type TextOverlap } from "./context/overlap.js";
+export {
+  type AuditProviderInput,
+  type AuditRecommendation,
+  RESIDENT_INSTRUCTION_REVIEW_BYTES,
+  type RecommendationInput,
+  recommendContextChanges,
+} from "./context/recommendations.js";
+export { measureText, sumMeasures, type TextMeasure } from "./context/text.js";
 export { AgentyxError } from "./errors.js";
 export type {
   BaselineCapability,

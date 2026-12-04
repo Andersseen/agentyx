@@ -65,12 +65,7 @@ export const builtInPacks: readonly PackDefinitionInput[] = [
     name: "efficiency",
     category: "efficiency",
     description: "Reduce context and tool overhead without weakening verification.",
-    skills: [
-      "context-efficient-development",
-      "concise-output",
-      "targeted-exploration",
-      "focused-verification",
-    ],
+    skills: ["concise-output", "targeted-exploration", "verification"],
     mcpServers: [{ name: "codebase-memory", activation: "optional" }],
     tools: [{ name: "rtk", activation: "optional" }],
     hooks: [

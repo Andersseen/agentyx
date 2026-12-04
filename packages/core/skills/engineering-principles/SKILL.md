@@ -1,6 +1,6 @@
 ---
 name: engineering-principles
-description: Use for implementation and review when correctness, boundaries, or long-term maintenance are at stake.
+description: Boundaries, coupling and correctness judgment. Use for design decisions where long-term maintenance is at stake.
 ---
 
 # Engineering principles

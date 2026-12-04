@@ -1,6 +1,6 @@
 ---
 name: design-critique
-description: Run one bounded critique of a finished creative web design, asking which choices belong to the concept and which are generic defaults.
+description: Run one bounded critique of a finished creative web design, asking which choices belong to the concept and which are generic defaults. Use after implementing an expressive page.
 ---
 
 # Design critique

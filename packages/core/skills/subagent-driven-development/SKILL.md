@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: Coordinate scoped subagent work when the current provider supports it.
+description: Delegate scoped work to subagents where the provider supports them. Use for substantial investigation, implementation or fresh-context review.
 ---
 
 # Subagent-driven development

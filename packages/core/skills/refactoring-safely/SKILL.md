@@ -1,6 +1,6 @@
 ---
 name: refactoring-safely
-description: Change structure without changing behavior, in reversible steps.
+description: Change structure without changing behavior, in reversible steps. Use when refactoring or restructuring code.
 ---
 
 # Refactoring safely

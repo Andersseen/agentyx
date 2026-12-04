@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Write documentation that answers the reader's question quickly.
+description: Documentation that answers the reader's question quickly. Use when writing or revising guides, READMEs or explanations.
 ---
 
 # Technical writing

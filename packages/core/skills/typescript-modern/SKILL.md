@@ -1,6 +1,6 @@
 ---
 name: typescript-modern
-description: Use current TypeScript module, syntax, import, and async patterns.
+description: Current TypeScript module, syntax and async patterns. Use when writing new TypeScript or modernizing imports and async code.
 ---
 
 # Modern TypeScript

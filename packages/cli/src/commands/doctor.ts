@@ -1045,7 +1045,7 @@ function renderHarnessSections(report: DoctorReport): string[] {
             }${provider.hooks?.trust === "review-may-be-required" ? ", user review may be required" : ""}${
               provider.lastReportedContextTokens === undefined
                 ? ""
-                : `; last provider-reported context: ${Math.round(provider.lastReportedContextTokens / 1000)}k tokens`
+                : `; last provider-reported resumed-session context: ${Math.round(provider.lastReportedContextTokens / 1000)}k tokens`
             }${provider.reason === undefined ? "" : `; ${provider.reason}`}`,
       ),
       report.observation.store.location === "unavailable"

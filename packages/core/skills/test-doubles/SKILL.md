@@ -1,6 +1,6 @@
 ---
 name: test-doubles
-description: Use fakes, stubs and mocks deliberately instead of mocking everything.
+description: Choose fakes, stubs and mocks deliberately. Use when a test needs to replace a real dependency.
 ---
 
 # Test doubles

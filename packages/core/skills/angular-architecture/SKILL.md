@@ -1,6 +1,6 @@
 ---
 name: angular-architecture
-description: Structure Angular features with clear boundaries, DI, OnPush, and accessibility.
+description: Angular feature boundaries, DI, change detection and accessibility. Use when adding or restructuring Angular features, services or routes.
 ---
 
 # Angular architecture

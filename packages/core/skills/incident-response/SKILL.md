@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Restore service first, diagnose second, and learn without blame.
+description: Mitigate first, diagnose second, review without blame. Use during or after a production outage or degradation.
 ---
 
 # Incident response

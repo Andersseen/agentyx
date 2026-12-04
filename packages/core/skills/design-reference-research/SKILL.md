@@ -1,6 +1,6 @@
 ---
 name: design-reference-research
-description: Gather design references by concept and extract transferable principles instead of copying competitors, working offline when needed.
+description: Gather design references by concept and extract transferable principles instead of copying competitors, working offline when needed. Use when a creative direction needs grounding.
 ---
 
 # Design reference research

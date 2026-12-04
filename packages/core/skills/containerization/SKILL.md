@@ -1,6 +1,6 @@
 ---
 name: containerization
-description: Build small, reproducible and non-privileged container images.
+description: Small, reproducible, non-root container images. Use when writing or changing a Dockerfile or container runtime setup.
 ---
 
 # Containerization

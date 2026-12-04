@@ -1,6 +1,6 @@
 ---
 name: deployment-safety
-description: Release in small increments with a fast, tested way back.
+description: Small releases with a tested way back. Use when planning a rollout, feature flag, migration deploy or rollback.
 ---
 
 # Deployment safety

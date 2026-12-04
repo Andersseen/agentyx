@@ -1,6 +1,6 @@
 ---
 name: planning
-description: Plan cross-file or consequential work before editing; keep obvious, small changes direct.
+description: Plan cross-file or consequential work before editing. Use when a change spans several files or a public contract; keep small fixes direct.
 ---
 
 # Planning

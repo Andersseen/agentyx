@@ -1,6 +1,6 @@
 ---
 name: motion-art-direction
-description: Find a motion language that belongs to the product and use it for causality, sequence and emphasis, with reduced-motion support.
+description: Find a motion language that belongs to the product and use it for causality, sequence and emphasis, with reduced-motion support. Use when a web experience will add animation beyond state feedback.
 ---
 
 # Motion art direction

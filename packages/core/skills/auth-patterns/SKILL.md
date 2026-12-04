@@ -1,6 +1,6 @@
 ---
 name: auth-patterns
-description: Separate authentication from authorization and enforce both server side.
+description: Server-side authentication and authorization. Use when touching login, sessions, tokens, permissions or access to user-owned data.
 ---
 
 # Authentication and authorization

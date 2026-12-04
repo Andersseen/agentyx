@@ -1,6 +1,6 @@
 ---
 name: parallel-work
-description: Split independent coding-agent work safely when tasks do not overlap.
+description: Split non-overlapping tasks safely. Use when considering running independent pieces of work at the same time.
 ---
 
 # Parallel work

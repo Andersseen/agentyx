@@ -72,6 +72,7 @@ test("documentation region renders Markdown with its own navigation", async ({
     "/docs/configuration",
     "/docs/guides/observability",
     "/docs/guides/reproducibility",
+    "/docs/guides/context-audit",
     "/docs/reference/packs",
     "/docs/reference/providers",
     "/docs/reference/compatibility",

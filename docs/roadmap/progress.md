@@ -782,3 +782,17 @@ Fixes (one minor Changeset, `.changeset/validation-closeout-hardening.md`):
 
 Not done, and therefore not claimed: R100-03, R100-04 and R100 completion, and the 1.0 feature-scope
 freeze. R1000-01 has not started and should not start until R100 passes.
+
+## Context efficiency and harness audit (minor; not part of R100)
+
+Branch `feat/0.27-context-efficiency-audit`, starting `main` `0d434f5`, packages `0.26.0`.
+
+- `agentyx audit` / `--json` (schema 1), provider context-loading data in adapters, and a report
+  section. See [audit](../audit.md).
+- Catalog 73 → 71 Skills; per-Skill record in [skill-audit-0.27](../skill-audit-0.27.md).
+- No provider probe was implemented; fresh-session context stays unavailable.
+- Release state on 2026-12-04: manifests 0.26.0, latest npm version 0.24.0 for all three packages,
+  newest GitHub releases 0.13.0; the 0.26.0 publish fails with `E404` on `PUT` (publish
+  authorization, not addressed here).
+- Benchmark v3 remains historical failed evidence and does not validate this treatment. R100-03 and
+  R100-04 remain pending; the 1.0 scope is not frozen.

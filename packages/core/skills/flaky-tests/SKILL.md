@@ -1,6 +1,6 @@
 ---
 name: flaky-tests
-description: Diagnose and fix non-deterministic tests instead of retrying them.
+description: Diagnose and fix non-deterministic tests instead of retrying. Use when a test passes and fails without a code change.
 ---
 
 # Flaky tests

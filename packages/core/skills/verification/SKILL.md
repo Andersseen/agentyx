@@ -1,6 +1,6 @@
 ---
 name: verification
-description: When finishing code or configuration work, run the relevant checks and report their actual results.
+description: Run the relevant checks and report actual results. Use while iterating and before declaring code or configuration work finished.
 ---
 
 # Verification

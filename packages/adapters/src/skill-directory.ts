@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentDefinition, McpServerDefinition } from "@agentyx/core";
-import { formatSkillMarkdown } from "@agentyx/core";
+import type { AgentDefinition, McpServerDefinition, ProviderContextLoading } from "@agentyx/core";
+import { formatSkillMarkdown, UNKNOWN_CONTEXT_LOADING } from "@agentyx/core";
 import type {
   AdapterContext,
   AdapterObservability,
@@ -205,6 +205,8 @@ export interface SkillDirectoryAdapterDefinition {
   };
   /** What the provider documents as observable through its hooks. */
   readonly observability?: Omit<AdapterObservability, "projectHooks">;
+  /** How the provider loads context, from its documentation. */
+  readonly context?: ProviderContextLoading;
 }
 
 /**
@@ -253,6 +255,7 @@ export function createSkillDirectoryAdapter(
       },
       hooks: definition.hooks !== undefined,
       agents: definition.agents !== undefined,
+      context: definition.context ?? UNKNOWN_CONTEXT_LOADING,
       observability: {
         sessionLifecycle: false,
         toolUse: false,

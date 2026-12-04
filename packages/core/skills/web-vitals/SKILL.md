@@ -1,6 +1,6 @@
 ---
 name: web-vitals
-description: Optimize loading, interactivity and layout stability for real users.
+description: Loading, interactivity and layout stability. Use when a web page is slow or shifting, or when adding heavy assets or scripts.
 ---
 
 # Web performance

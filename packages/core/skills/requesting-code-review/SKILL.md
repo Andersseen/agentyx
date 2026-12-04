@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: Request independent review after meaningful implementation.
+description: Ask for independent review with the right context. Use after meaningful implementation, before merging your own work.
 ---
 
 # Requesting code review

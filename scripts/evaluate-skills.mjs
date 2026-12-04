@@ -1,9 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { builtInAdapterRegistry } from "../packages/adapters/dist/index.mjs";
 import {
   builtInPackRegistry,
   builtInSkillRegistry,
+  computeUtilization,
+  formatSkillMarkdown,
+  measureText,
   resolveAgentyxConfig,
+  sumMeasures,
 } from "../packages/core/dist/index.mjs";
 
 const suitePath = fileURLToPath(new URL("../evals/skill-behavior.json", import.meta.url));
@@ -54,6 +59,68 @@ for (const scenario of scenarios) {
 }
 
 console.log(`Skill evaluation suite valid: ${scenarios.length} scenarios.`);
+
+const contextChecks = evaluateContextClaims();
+
+console.log(`Context-efficiency checks passed: ${contextChecks}.`);
+
+/** Deterministic claims about the catalog's context footprint. No provider runs. */
+function evaluateContextClaims() {
+  const resolve = (packs, exclude) =>
+    resolveAgentyxConfig(
+      { packs, enable: [], targets: [], ...(exclude ? { exclude } : {}) },
+      builtInPackRegistry,
+      builtInSkillRegistry,
+    ).skills;
+  const bodies = (skills) =>
+    sumMeasures(
+      skills.map((name) => measureText(formatSkillMarkdown(builtInSkillRegistry.get(name)))),
+    ).bytes;
+  const design = ["ui-visual-design", "creative-direction", "web-composition"];
+  const checks = {
+    "technical projects activate no design Skills": () =>
+      !resolve(["technical", "typescript"]).some((name) => design.includes(name)),
+    "Skills shared by ui-ux and creative-web appear once": () => {
+      const skills = resolve(["ui-ux", "creative-web"]);
+      return (
+        new Set(skills).size === skills.length &&
+        skills.filter((name) => name === "design-system-practice").length === 1
+      );
+    },
+    "efficiency and agentic share one verification Skill": () =>
+      resolve(["efficiency", "agentic"]).filter((name) => name === "verification").length === 1,
+    "exclusions reduce the static footprint": () =>
+      bodies(resolve(["agentic"], { skills: ["planning"] })) < bodies(resolve(["agentic"])),
+    "every Skill description says when to load it": () =>
+      builtInSkillRegistry.names.every((name) =>
+        /\b(use|when)\b/i.test(builtInSkillRegistry.get(name).description),
+      ),
+    "project instructions are classified resident or unknown, never lazy": () =>
+      builtInAdapterRegistry.ids.every((id) =>
+        ["resident", "unknown"].includes(
+          builtInAdapterRegistry.get(id).capabilities.context.instructions.loading,
+        ),
+      ),
+    "Skill body loading follows adapter data": () =>
+      builtInAdapterRegistry.get("claude").capabilities.context.skillBody === "on-demand" &&
+      builtInAdapterRegistry.get("kimi").capabilities.context.skillBody === "unknown",
+    "dormant candidates require an observable provider": () =>
+      computeUtilization({
+        observations: [],
+        providers: [{ id: "codex", skills: false, mcp: true, observing: true }],
+        targets: ["codex"],
+        capabilities: [{ kind: "skill", name: "planning", packs: ["agentic"] }],
+        resolvedPacks: ["agentic"],
+        currentBaseline: "0".repeat(16),
+      }).capabilities[0].state === "unobservable",
+  };
+
+  for (const [name, check] of Object.entries(checks)) {
+    if (!check()) throw new Error(`Context-efficiency check failed: ${name}.`);
+  }
+
+  return Object.keys(checks).length;
+}
 
 function assertNonEmptyString(value, name) {
   if (typeof value !== "string" || value.trim() === "") {

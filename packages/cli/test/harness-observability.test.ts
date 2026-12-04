@@ -273,7 +273,7 @@ describe("doctor harness observability", () => {
 
     expect(report.observation.providers[0]?.lastReportedContextTokens).toBe(182000);
     expect(renderDoctorReport(report, false)).toContain(
-      "last provider-reported context: 182k tokens",
+      "last provider-reported resumed-session context: 182k tokens",
     );
   });
 
@@ -559,7 +559,9 @@ describe("configuration-aware baselines", () => {
     const report = await runDoctorCommand({ json: false, cwd: dir });
 
     expect(report.observation.providers[0]?.lastReportedContextTokens).toBeUndefined();
-    expect(renderDoctorReport(report, false)).not.toContain("last provider-reported context");
+    expect(renderDoctorReport(report, false)).not.toContain(
+      "last provider-reported resumed-session context",
+    );
   });
 });
 

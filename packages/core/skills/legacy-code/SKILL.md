@@ -1,6 +1,6 @@
 ---
 name: legacy-code
-description: Work safely in unfamiliar code with weak or missing tests.
+description: Work safely where tests are weak or missing. Use before changing unfamiliar or untested code.
 ---
 
 # Working with legacy code

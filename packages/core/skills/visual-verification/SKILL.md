@@ -1,6 +1,6 @@
 ---
 name: visual-verification
-description: Run a bounded rendered-interface review when browser inspection is available, with honest static fallback.
+description: Run a bounded rendered-interface review when browser inspection is available, with honest static fallback. Use after a UI change, before handoff.
 ---
 
 # Visual verification

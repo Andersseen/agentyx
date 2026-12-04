@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: Keep code clear, local, and purposeful while changing existing systems.
+description: Clear, local, purposeful code. Use when editing existing code, naming things, splitting modules or handling errors.
 ---
 
 # Code quality

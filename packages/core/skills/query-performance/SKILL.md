@@ -1,6 +1,6 @@
 ---
 name: query-performance
-description: Diagnose slow database access with query plans, indexes and access patterns.
+description: Query plans, indexes and access patterns. Use when database access is slow or when writing queries over large tables.
 ---
 
 # Query performance

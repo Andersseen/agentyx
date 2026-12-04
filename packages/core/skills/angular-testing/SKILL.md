@@ -1,6 +1,6 @@
 ---
 name: angular-testing
-description: Test Angular behavior with appropriate unit, component, and E2E boundaries.
+description: Angular unit, component and E2E test boundaries. Use when writing or fixing tests for Angular code.
 ---
 
 # Angular testing

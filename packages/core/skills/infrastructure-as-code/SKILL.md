@@ -1,6 +1,6 @@
 ---
 name: infrastructure-as-code
-description: Define infrastructure declaratively, in version control, applied automatically.
+description: Declarative, versioned infrastructure. Use when changing Terraform, cloud resources or environment configuration.
 ---
 
 # Infrastructure as code

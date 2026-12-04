@@ -8,7 +8,7 @@ import { PROVIDERS } from "./providers.js";
  */
 export const PACK_COUNT = PACKS.length;
 export const TARGET_COUNT = PROVIDERS.length;
-export const SKILL_COUNT = 73;
+export const SKILL_COUNT = 71;
 export const MCP_SERVER_COUNT = 7;
 
 /** The composition shown on the home page. Every number is a real `resolve` result. */

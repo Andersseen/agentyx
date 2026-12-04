@@ -1,6 +1,6 @@
 ---
 name: angular-signals
-description: Use Angular signals for local synchronous state and derived values.
+description: Angular signals for synchronous state and derived values, and where RxJS still fits. Use when adding or changing Angular state or reactivity.
 ---
 
 # Angular signals

@@ -1,6 +1,6 @@
 ---
 name: typescript-modeling
-description: Model TypeScript domains with unions, readonly data, satisfies, and useful generics.
+description: Unions, readonly data, satisfies and generics. Use when defining or changing TypeScript types and domain models.
 ---
 
 # TypeScript modeling

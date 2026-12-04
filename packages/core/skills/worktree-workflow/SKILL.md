@@ -1,6 +1,6 @@
 ---
 name: worktree-workflow
-description: Use git worktrees for isolated parallel implementation when the work warrants it.
+description: Git worktrees for isolated parallel work. Use when work needs a separate checkout; skip for ordinary branch changes.
 ---
 
 # Worktree workflow

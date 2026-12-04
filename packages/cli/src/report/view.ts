@@ -98,6 +98,30 @@ export interface ReportView {
       }[];
     }[];
   };
+  readonly efficiency: {
+    readonly footprint: readonly { readonly label: string; readonly value: string }[];
+    readonly instructions: readonly {
+      readonly path: string;
+      readonly size: string;
+      readonly loading: string;
+    }[];
+    readonly providers: readonly {
+      readonly name: string;
+      readonly resident: string;
+      readonly catalog: string;
+      readonly bodies: string;
+      readonly mcp: string;
+      readonly visibility: string;
+    }[];
+    readonly measurements: readonly {
+      readonly provider: string;
+      readonly metric: string;
+      readonly value: string;
+      readonly note: string;
+    }[];
+    readonly observations: readonly { readonly subject: string; readonly result: string }[];
+    readonly recommendations: readonly { readonly code: string; readonly message: string }[];
+  };
   readonly graph: {
     readonly configured: boolean;
     readonly svg: string;
@@ -231,6 +255,63 @@ function pick<T>(table: Readonly<Record<string, T>>, key: string, fallback: T): 
 
 function list(values: readonly string[]): string {
   return values.length === 0 ? "none" : values.join(", ");
+}
+
+function efficiencyView(audit: ReportModel["context"]): ReportView["efficiency"] {
+  const { skills, observations } = audit;
+
+  return {
+    footprint: [
+      { label: "Skill catalog", value: `${skills.count} Skill(s)` },
+      { label: "Names and descriptions", value: `${skills.metadata.bytes} bytes` },
+      { label: "Skill bodies (loaded per provider)", value: `${skills.bodies.bytes} bytes` },
+      {
+        label: "MCP context surface",
+        value: list(
+          audit.mcp.servers.map((server) => `${server.name} (${server.contextCost ?? "unrated"})`),
+        ),
+      },
+    ],
+    instructions: audit.instructions.files.map((file) => ({
+      path: file.path,
+      size: `${file.bytes} bytes · ${file.lines} lines`,
+      loading: file.providers.map((use) => `${use.id}: ${use.loading}`).join(", "),
+    })),
+    providers: audit.providers.map((provider) => ({
+      name: provider.name,
+      resident: `${provider.instructions.residentBytes} bytes`,
+      catalog: provider.loading.skillCatalog,
+      bodies: provider.loading.skillBody,
+      mcp: provider.loading.mcpDefinitions,
+      visibility: provider.loading.visibility,
+    })),
+    measurements: audit.measurements.map((measurement) => ({
+      provider: measurement.provider,
+      metric: measurement.metric,
+      value:
+        measurement.tokens === null
+          ? measurement.evidence
+          : `${measurement.tokens} tokens (${measurement.evidence})`,
+      note: measurement.note,
+    })),
+    observations: [
+      {
+        subject: "Current-harness sessions",
+        result: String(observations.currentBaselineSessions),
+      },
+      ...observations.providers.map((provider) => ({
+        subject: provider.id,
+        result: `Skill use ${provider.skillUseObservable ? "observable" : "unobservable"} · observer ${provider.coverage}`,
+      })),
+      ...observations.capabilities
+        .filter((capability) => capability.state === "dormant-candidate")
+        .map((capability) => ({
+          subject: `${capability.kind} ${capability.name}`,
+          result: `dormant candidate: 0 of ${capability.eligibleSessions} eligible sessions`,
+        })),
+    ],
+    recommendations: audit.recommendations.map(({ code, message }) => ({ code, message })),
+  };
 }
 
 export function createReportView(model: ReportModel): ReportView {
@@ -405,6 +486,7 @@ export function createReportView(model: ReportModel): ReportView {
           })),
       })),
     },
+    efficiency: efficiencyView(model.context),
     graph: {
       configured: model.graph.svg !== undefined,
       svg: model.graph.svg ?? "",

@@ -1,6 +1,6 @@
 ---
 name: data-modeling
-description: Design schemas that make invalid states unrepresentable.
+description: Schemas that make invalid states unrepresentable. Use when designing tables, relationships, types or constraints.
 ---
 
 # Data modeling

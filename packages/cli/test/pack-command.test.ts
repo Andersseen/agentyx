@@ -51,7 +51,7 @@ describe("agentyx pack show", () => {
 
     expect(output).toContain("efficiency");
     expect(output).toContain("category: efficiency");
-    expect(output).toContain("context-efficient-development");
+    expect(output).toContain("targeted-exploration");
     expect(output).toContain("codebase-memory    optional");
     expect(output).toContain("rtk    optional");
     expect(output).toContain("session-doctor-bootstrap    default");

@@ -25,7 +25,7 @@
     "check": "biome check . && pnpm report:check && pnpm typecheck && pnpm test && pnpm build",
     "clean": "pnpm -r --parallel run clean",
     "dev": "pnpm --filter @agentyx/web dev",
-    "eval:skills": "pnpm --filter @agentyx/core run build && node scripts/evaluate-skills.mjs",
+    "eval:skills": "pnpm --filter \"@agentyx/adapters...\" run build && node scripts/evaluate-skills.mjs",
     "eval:behavior": "pnpm --filter @agentyx/core run build && node scripts/evaluate-behavior.mjs validate",
     "e2e:web": "pnpm --filter @agentyx/web e2e",
     "format": "biome check --write .",

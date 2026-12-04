@@ -8,7 +8,8 @@ configuration — Agentyx does not generate or read this file.
 Agentyx is a provider-agnostic CLI for defining reusable development environments for coding agents.
 The current scope is deliberately narrow: a desired configuration model (`.agentyx.json`), pack and
 Skill registries, provider-agnostic MCP definitions, pack/Skill/MCP resolution, project detection,
-`init`, `configure`, `sync`, and `doctor` (configuration health, installed-state drift, harness
+`init`, `configure`, `sync`, `audit` (read-only context footprint: instruction placement, Skill
+catalog against bodies, provider loading behavior), and `doctor` (configuration health, installed-state drift, harness
 footprint, baseline-aware observations and conservative cleanup hints), provider-neutral lifecycle
 hooks (`SessionStart`, `SessionEnd`, `PostToolUse`), and
 provider adapters that install into Codex
@@ -38,6 +39,7 @@ pnpm agentyx init --help
 pnpm agentyx configure --help
 pnpm agentyx sync --help
 pnpm agentyx doctor --help
+pnpm agentyx audit --json
 pnpm agentyx resolve angular            # run the built CLI (requires pnpm build first)
 pnpm --silent agentyx resolve --json    # --silent keeps pnpm's banner out of stdout
 pnpm smoke:pack                       # pack artifacts and smoke-test the packaged CLI externally
@@ -67,16 +69,6 @@ Markdown and provider-neutral — read the file and follow it, whichever agent y
 Agents with a native skill mechanism reach the same files through a thin bridge in their own
 directory; [.agents/README.md](.agents/README.md) explains how to add one for a provider that is
 not wired up yet.
-
-## Token-frugal tooling
-
-This repository is expected to be workable by any coding agent without burning the full context
-window on orientation. Prefer the shared Skills above over provider-specific memory. If `rtk` is on
-PATH, use it for noisy commands such as tests, builds, diffs and searches, then fall back to the raw
-command only when exact output is required. Use codebase-memory MCP, when configured, as a map for
-package ownership and prior decisions; verify important claims in files before editing. Keep heavy
-MCP tools scoped to the task, especially during website work where browser inspection can otherwise
-swallow the conversation.
 
 ## Layering
 
@@ -131,7 +123,8 @@ Dependencies point one way: `cli → core`, `adapters → core`. Core depends on
    Agentyx added. This is what makes the shared `.agents/skills` directory safe: the root
    `.agentyx.json` dogfoods Agentyx itself, and repository-development Skills live in the same
    directory as built-in ones.
-10. **Observation is honest.** "No observed use" is not "unused": a capability a provider cannot reliably
+10. **Observation is honest.** Static bytes are never called tokens, and provider context-loading
+    behavior is adapter data with `unknown` left explicit. "No observed use" is not "unused": a capability a provider cannot reliably
     show is *unobservable*, never dormant. Provider observability lives in each adapter's
     `capabilities.observability`; core aggregation never branches on a provider id. Doctor recommendations must never combine
     sessions from incompatible harness baselines: only sessions stamped with the current *installed*

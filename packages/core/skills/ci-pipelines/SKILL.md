@@ -1,6 +1,6 @@
 ---
 name: ci-pipelines
-description: Build pipelines that are fast, reproducible and trusted.
+description: Fast, reproducible, trusted CI. Use when creating or changing build, test or release workflows.
 ---
 
 # Continuous integration

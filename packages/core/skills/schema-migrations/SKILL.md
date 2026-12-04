@@ -1,6 +1,6 @@
 ---
 name: schema-migrations
-description: Evolve a live schema without downtime or data loss.
+description: Evolve a live schema without downtime or data loss. Use when writing or running a database migration or backfill.
 ---
 
 # Schema migrations

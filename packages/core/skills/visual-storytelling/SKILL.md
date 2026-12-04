@@ -1,6 +1,6 @@
 ---
 name: visual-storytelling
-description: Demonstrate product ideas visually through diagrams, real output, states and transformations instead of replacing every explanation with feature cards.
+description: Demonstrate product ideas visually through diagrams, real output, states and transformations instead of replacing every explanation with feature cards. Use when a page must explain how something works.
 ---
 
 # Visual storytelling

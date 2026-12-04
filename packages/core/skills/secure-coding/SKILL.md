@@ -1,6 +1,6 @@
 ---
 name: secure-coding
-description: Apply input validation, output encoding and least privilege by default.
+description: Input validation, output encoding and least privilege. Use when handling untrusted input, queries, commands, paths or rendered output.
 ---
 
 # Secure coding

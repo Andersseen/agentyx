@@ -583,6 +583,16 @@ them, call declared MCP servers, or infer relationships from package dependencie
 package manager is clear; none are selected by default, and non-interactive init does not
 synthesize context.
 
+## Context audit
+
+```sh
+pnpm dlx @agentyx/cli audit          # what is resident, discoverable and lazy
+pnpm dlx @agentyx/cli audit --json
+```
+
+Read-only and offline. Sizes are bytes, never tokens, and provider loading behavior comes from
+provider documentation. See [docs/audit.md](docs/audit.md).
+
 ## Project report
 
 `agentyx report` writes one self-contained HTML file describing this project's current harness:

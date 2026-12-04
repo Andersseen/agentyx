@@ -14,6 +14,8 @@ import {
   renderProjectGraphSvg,
   resolveAgentyxConfig,
 } from "@agentyx/core";
+import type { AuditReport } from "../audit/model.js";
+import { buildAuditReport } from "../commands/audit.js";
 import {
   type DoctorLevel,
   type DoctorReport,
@@ -122,6 +124,8 @@ export interface ReportModel {
     readonly entries: readonly ReportOwnershipEntry[];
   };
   readonly graph: { readonly svg: string | undefined; readonly relations: number };
+  /** The `agentyx audit` model: sizes and classifications, never instruction bodies. */
+  readonly context: AuditReport;
 }
 
 const KINDS: readonly CapabilityKind[] = ["skill", "mcp", "tool", "hook", "agent"];
@@ -229,6 +233,7 @@ export async function buildReportModel(cwd: string): Promise<ReportModel> {
       summary: doctor.installation.summary,
       entries: await ownershipEntries(cwd, lockState.manifest?.entries ?? [], doctor),
     },
+    context: await buildAuditReport(cwd),
     graph: {
       svg: project.graph === undefined ? undefined : renderProjectGraphSvg(project.graph),
       relations: project.graph?.relations.length ?? 0,

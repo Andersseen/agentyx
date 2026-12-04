@@ -1,6 +1,6 @@
 ---
 name: structured-logging
-description: Emit machine-readable logs with the context needed to diagnose incidents.
+description: Queryable logs with correlation context and no sensitive data. Use when adding or changing logging.
 ---
 
 # Structured logging

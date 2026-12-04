@@ -59,12 +59,7 @@ export const PACKS: readonly [Pack, ...Pack[]] = [
     purpose: "Less context and tool overhead without weaker verification.",
     includes:
       "Focused exploration and verification Skills, observer hooks, plus optional RTK and codebase-memory.",
-    skills: [
-      "context-efficient-development",
-      "concise-output",
-      "targeted-exploration",
-      "focused-verification",
-    ],
+    skills: ["concise-output", "targeted-exploration", "verification"],
   },
   {
     name: "agentic",

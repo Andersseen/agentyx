@@ -5,6 +5,7 @@ import { agentyxAdaptersName } from "@agentyx/adapters";
 import { agentyxCoreName } from "@agentyx/core";
 import { Command } from "commander";
 import { z } from "zod";
+import { createAuditCommand } from "./commands/audit.js";
 import { createConfigureCommand } from "./commands/configure.js";
 import { createDoctorCommand } from "./commands/doctor.js";
 import { createGraphCommand } from "./commands/graph.js";
@@ -43,6 +44,7 @@ export function createAgentyxProgram(): Command {
     .addCommand(createInitCommand())
     .addCommand(createGraphCommand())
     .addCommand(createDoctorCommand())
+    .addCommand(createAuditCommand())
     .addCommand(createReportCommand())
     .addCommand(createConfigureCommand())
     .addCommand(createSyncCommand())

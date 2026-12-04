@@ -1,6 +1,6 @@
 ---
 name: dependency-security
-description: Vet, pin and update third-party dependencies deliberately.
+description: Vet, pin and update third-party packages. Use when adding or upgrading dependencies or responding to an advisory.
 ---
 
 # Dependency security

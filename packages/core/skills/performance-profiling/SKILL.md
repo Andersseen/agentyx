@@ -1,6 +1,6 @@
 ---
 name: performance-profiling
-description: Measure before optimizing and confirm the gain after.
+description: Measure, fix the dominant cost, confirm the gain. Use when something is slow or before optimizing.
 ---
 
 # Performance profiling
