@@ -160,8 +160,8 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@flowview/runtime':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.2.1
+        version: 0.2.1
       commander:
         specifier: ^14.0.0
         version: 14.0.3
@@ -1198,8 +1198,8 @@ packages:
   '@flowview/compiler@0.2.3':
     resolution: {integrity: sha512-poLYBnPGuJLLLDmej7N6D/cdBl45tF3pboXYETSrncEWhBZF8qX+3zg/9skktOavvOmLX4a8hMUFveEL5Bd4aA==}
 
-  '@flowview/runtime@0.2.0':
-    resolution: {integrity: sha512-vz0Kr4EHnEPgsaoiSiksb0IMrMOfHr4PmpPjPUuSsb9g4Mi3Ba+pwaXOgmueoGGx1KWVap+2muw/smlG8QR2ew==}
+  '@flowview/runtime@0.2.1':
+    resolution: {integrity: sha512-CY/go/tCp25KaH8mTJE5+zXz7UGA/awylQVMUSmyzVmC2ZbNfSEQfFjB3B4hiq2fG1Lfc6TiCRA5FMW9xXwuIw==}
 
   '@harperfast/extended-iterable@1.0.3':
     resolution: {integrity: sha512-sSAYhQca3rDWtQUHSAPeO7axFIUJOI6hn1gjRC5APVE1a90tuyT8f5WIgRsFhhWA7htNkju2veB9eWL6YHi/Lw==}
@@ -4547,6 +4547,9 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
   type-fest@5.10.0:
     resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
     engines: {node: '>=20'}
@@ -5906,7 +5909,7 @@ snapshots:
 
   '@flowview/compiler@0.2.3': {}
 
-  '@flowview/runtime@0.2.0': {}
+  '@flowview/runtime@0.2.1': {}
 
   '@harperfast/extended-iterable@1.0.3':
     optional: true
@@ -8897,6 +8900,9 @@ snapshots:
       - vue-tsc
 
   tslib@2.9.1: {}
+
+  tslib@2.9.1:
+    optional: true
 
   type-fest@5.10.0:
     dependencies:
