@@ -1,6 +1,6 @@
 ---
 name: creative-direction
-description: Decide what an expressive website should feel and look like before writing components, by choosing one idea from contrasting directions.
+description: Decide what an expressive website should feel and look like before writing components, by choosing one idea from contrasting directions. Use before a meaningful new website, landing page or expressive redesign.
 ---
 
 # Creative direction

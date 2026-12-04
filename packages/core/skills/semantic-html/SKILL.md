@@ -1,6 +1,6 @@
 ---
 name: semantic-html
-description: Use native elements and structure so accessibility works by default.
+description: Native elements and structure so accessibility works by default. Use when writing or reviewing markup, forms or headings.
 ---
 
 # Semantic markup

@@ -1,6 +1,6 @@
 ---
 name: interaction-design
-description: Define clear, resilient component behavior and state transitions for product interfaces.
+description: Component states and transitions in product interfaces. Use when building forms, async actions, dialogs, menus or navigation.
 ---
 
 # Interaction design

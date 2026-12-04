@@ -1,6 +1,6 @@
 ---
 name: ui-visual-design
-description: Shape a product interface's visual language around its purpose, audience and content.
+description: Product-interface visual language: hierarchy, spacing, type and color. Use when designing or restyling a product screen.
 ---
 
 # UI visual design

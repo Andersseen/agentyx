@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Clarify ambiguous feature work before committing to an implementation path.
+description: Clarify ambiguous feature work. Use before implementing when requirements, constraints or the approach are still open; skip for clear small edits.
 ---
 
 # Brainstorming

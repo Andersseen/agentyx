@@ -1,6 +1,6 @@
 ---
 name: aria-patterns
-description: Apply ARIA only where native semantics fall short, and keep state accurate.
+description: ARIA only where native semantics fall short, with accurate state. Use when building dialogs, menus, tabs, comboboxes or live regions.
 ---
 
 # ARIA patterns

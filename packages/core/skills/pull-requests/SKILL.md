@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Size and present changes so they can actually be reviewed.
+description: Size and describe changes for review. Use when preparing or splitting a pull request.
 ---
 
 # Pull requests

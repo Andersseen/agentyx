@@ -107,6 +107,7 @@ export class FooterComponent {
         { label: "Getting started", route: "/docs/getting-started" },
         { label: "Configuration", route: "/docs/configuration" },
         { label: "Observability", route: "/docs/guides/observability" },
+        { label: "Context audit", route: "/docs/guides/context-audit" },
         { label: "Reproducibility", route: "/docs/guides/reproducibility" },
         { label: "CLI reference", route: "/docs/reference/cli" },
         { label: "Compatibility", route: "/docs/reference/compatibility" },

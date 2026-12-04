@@ -1,6 +1,6 @@
 ---
 name: transactions-and-consistency
-description: Choose transaction boundaries and handle concurrent writes correctly.
+description: Transaction boundaries and concurrent writes. Use when writes must succeed together or can race or be retried.
 ---
 
 # Transactions and consistency

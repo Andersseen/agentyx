@@ -1,6 +1,6 @@
 ---
 name: secrets-handling
-description: Keep credentials out of source, logs and client bundles.
+description: Keep credentials out of source, logs and client bundles. Use when code or configuration touches keys, tokens or passwords.
 ---
 
 # Secrets handling

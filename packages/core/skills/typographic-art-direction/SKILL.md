@@ -1,6 +1,6 @@
 ---
 name: typographic-art-direction
-description: Treat type as visual identity for web pages, covering display and reading roles, scale contrast, measure, rhythm and deliberate line breaks.
+description: Treat type as visual identity for web pages, covering display and reading roles, scale contrast, measure, rhythm and deliberate line breaks. Use when a site's character depends on type.
 ---
 
 # Typographic art direction

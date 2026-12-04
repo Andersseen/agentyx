@@ -119,7 +119,7 @@ describe("agentyx install <pack>", () => {
       cwd: projectDir,
     });
 
-    expect(output).toContain("context-efficient-development");
+    expect(output).toContain("targeted-exploration");
     expect(output).toContain(".codex/config.toml (codebase-memory)");
   });
 });
@@ -477,7 +477,7 @@ describe("shared .agents/skills directory", () => {
   it("never replaces a repository skill that shares a built-in name", async () => {
     const mine = [
       "---",
-      "name: context-efficient-development",
+      "name: targeted-exploration",
       "description: How this repository is developed.",
       "---",
       "",
@@ -485,11 +485,11 @@ describe("shared .agents/skills directory", () => {
       "",
     ].join("\n");
     await writeConfig({ packs: ["efficiency"], targets: ["codex", "kimi"] });
-    await mkdir(join(projectDir, ".agents", "skills", "context-efficient-development"), {
+    await mkdir(join(projectDir, ".agents", "skills", "targeted-exploration"), {
       recursive: true,
     });
     await writeFile(
-      join(projectDir, ".agents", "skills", "context-efficient-development", "SKILL.md"),
+      join(projectDir, ".agents", "skills", "targeted-exploration", "SKILL.md"),
       mine,
       "utf8",
     );
@@ -500,13 +500,11 @@ describe("shared .agents/skills directory", () => {
 
     expect(
       await readFile(
-        join(projectDir, ".agents", "skills", "context-efficient-development", "SKILL.md"),
+        join(projectDir, ".agents", "skills", "targeted-exploration", "SKILL.md"),
         "utf8",
       ),
     ).toBe(mine);
-    expect(await readdir(join(projectDir, ".agents", "skills"))).toEqual([
-      "context-efficient-development",
-    ]);
+    expect(await readdir(join(projectDir, ".agents", "skills"))).toEqual(["targeted-exploration"]);
   });
 
   it("names the conflicting file in the error", async () => {

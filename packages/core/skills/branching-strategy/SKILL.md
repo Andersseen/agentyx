@@ -1,6 +1,6 @@
 ---
 name: branching-strategy
-description: Keep branches short-lived and integrate continuously.
+description: Short-lived branches and continuous integration. Use when deciding how to branch, merge, rebase or gate unfinished work.
 ---
 
 # Branching strategy

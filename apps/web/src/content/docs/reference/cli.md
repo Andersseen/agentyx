@@ -33,6 +33,9 @@ and nothing else.
 
 `resolve` prints identifiers only, never Skill contents.
 
+`agentyx audit` (and `audit --json`) shows the harness's context footprint without writing, calling a
+model or starting a process. See [Context audit](/docs/guides/context-audit).
+
 ## Writing commands
 
 | Command | Purpose |

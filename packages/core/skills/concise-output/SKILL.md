@@ -1,6 +1,6 @@
 ---
 name: concise-output
-description: Communicate technical progress and results compactly without losing important details.
+description: Compact progress and result reporting without losing risks or failures. Use when writing status updates or final summaries.
 ---
 
 # Concise output

@@ -38,6 +38,8 @@ agentyx source show superpowers
 agentyx source inspect superpowers
 agentyx graph
 agentyx report
+agentyx audit          # context footprint; read-only, sizes are bytes, not tokens
+agentyx audit --json
 agentyx graph --format mermaid
 agentyx graph owner authentication
 ```

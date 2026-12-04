@@ -1,6 +1,6 @@
 ---
 name: angular-modern
-description: Use current Angular APIs for standalone components, control flow, inputs, outputs, and DI.
+description: Current Angular APIs for standalone components, control flow, inputs, outputs and DI. Use when writing or modernizing Angular components or templates.
 ---
 
 # Modern Angular

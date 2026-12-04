@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: Design small explicit APIs with stable contracts and useful errors.
+description: Small explicit contracts and useful errors. Use when adding or changing a public function, CLI flag, file format, endpoint or exported type.
 ---
 
 # API design

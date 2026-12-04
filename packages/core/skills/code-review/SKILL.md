@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review meaningful changes for correctness, regressions, security, tests, and complexity.
+description: Find correctness, regression, security, test and complexity problems. Use when asked to review a diff or pull request.
 ---
 
 # Code review

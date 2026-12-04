@@ -351,6 +351,7 @@ for (const expected of [
   "Readiness",
   "Project graph",
   "Smoke API",
+  "Context efficiency",
   "<svg",
 ])
   if (!reportHtml.includes(expected)) throw new Error(`The report omitted ${expected}.`);
@@ -366,6 +367,14 @@ await run(CLI, ["report", "--overwrite"], projectDir, { env: reportEnv });
 if ((await readFile(reportPath, "utf8")) !== reportHtml)
   throw new Error("The packaged report is not byte-deterministic.");
 await rm(reportPath);
+
+// --- Context audit: packaged, read-only, versioned and free of instruction bodies. ---
+assertIncludes(await run(CLI, ["audit"], projectDir), "sizes are static bytes, not tokens");
+const audit = JSON.parse((await run(CLI, ["audit", "--json"], projectDir)).stdout);
+if (audit.schemaVersion !== 1 || audit.skills.count < 1 || audit.providers.length !== 4)
+  throw new Error("The packaged audit report is incomplete.");
+if (JSON.stringify(audit).includes(projectDir))
+  throw new Error("The packaged audit report leaked an absolute path.");
 
 // --- Machine-readable output: parseable JSON with the semantic fields consumers need. ---
 const parseJson = async (args, cwd = projectDir) => {

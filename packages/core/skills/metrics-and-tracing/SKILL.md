@@ -1,6 +1,6 @@
 ---
 name: metrics-and-tracing
-description: Instrument systems so failures are visible before users report them.
+description: Metrics, traces and actionable alerts. Use when instrumenting a service or defining alerts.
 ---
 
 # Metrics and tracing

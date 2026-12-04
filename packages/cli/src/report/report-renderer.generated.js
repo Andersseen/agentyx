@@ -89,7 +89,7 @@ export function render(context) {
         output += '\n';
       output += '</header>';
       output += '\n';
-      output += '<nav class="sections" aria-label="Report sections">\n  <div class="wrap">\n    <ul>\n      <li><a href="#overview">Overview</a></li>\n      <li><a href="#harness">Harness</a></li>\n      <li><a href="#providers">Providers</a></li>\n      <li><a href="#readiness">Readiness</a></li>\n      <li><a href="#reproducibility">Reproducibility</a></li>\n      <li><a href="#installation">Installation</a></li>\n      <li><a href="#graph">Project graph</a></li>\n    </ul>\n  </div>\n</nav>';
+      output += '<nav class="sections" aria-label="Report sections">\n  <div class="wrap">\n    <ul>\n      <li><a href="#overview">Overview</a></li>\n      <li><a href="#harness">Harness</a></li>\n      <li><a href="#context">Context efficiency</a></li>\n      <li><a href="#providers">Providers</a></li>\n      <li><a href="#readiness">Readiness</a></li>\n      <li><a href="#reproducibility">Reproducibility</a></li>\n      <li><a href="#installation">Installation</a></li>\n      <li><a href="#graph">Project graph</a></li>\n    </ul>\n  </div>\n</nav>';
       output += '\n';
       output += '<main';
       output += ' id="main"';
@@ -448,6 +448,326 @@ export function render(context) {
         output += '\n\n';
         output += '<section';
         output += ' class="block"';
+        output += ' id="context"';
+        output += ' aria-labelledby="h-context"';
+        output += '>';
+          output += '\n  ';
+          output += '<h2 id="h-context">Context efficiency</h2>';
+          output += '\n  ';
+          output += '<p class="lede">Static sizes are bytes of local files, not tokens. Loading behavior comes from provider documentation. Only values marked provider-reported were measured by a provider.</p>';
+          output += '\n  ';
+          output += '<h3>Static footprint</h3>';
+          output += '\n  ';
+          output += '<dl';
+          output += ' class="kv"';
+          output += '>';
+            output += '\n    ';
+            const __flowview_items8 = Array.from((context.efficiency.footprint) ?? []);
+            if (__flowview_items8.length === 0) {
+            } else {
+              for (const row of __flowview_items8) {
+                output += '\n      ';
+                output += '<dt';
+                output += '>';
+                  output += renderValue(row.label);
+                output += '</dt>';
+                output += '<dd';
+                output += '>';
+                  output += renderValue(row.value);
+                output += '</dd>';
+                output += '\n    ';
+              }
+            }
+            output += '\n  ';
+          output += '</dl>';
+          output += '\n  ';
+          output += '<h3>Project instructions</h3>';
+          output += '\n  ';
+          if (context.efficiency.instructions.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Project instructions</caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">Loading</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items9 = Array.from((context.efficiency.instructions) ?? []);
+                  if (__flowview_items9.length === 0) {
+                  } else {
+                    for (const file of __flowview_items9) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(file.path);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(file.size);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(file.loading);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          } else {
+            output += '\n    ';
+            output += '<p class="empty">None.</p>';
+            output += '\n  ';
+          }
+          output += '\n  ';
+          output += '<h3>Provider loading model</h3>';
+          output += '\n  ';
+          if (context.efficiency.providers.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Provider loading model</caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">Provider</th><th scope="col">Resident instructions</th><th scope="col">Skill catalog</th><th scope="col">Skill bodies</th><th scope="col">MCP definitions</th><th scope="col">Context visibility</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items10 = Array.from((context.efficiency.providers) ?? []);
+                  if (__flowview_items10.length === 0) {
+                  } else {
+                    for (const row of __flowview_items10) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(row.name);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.resident);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.catalog);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.bodies);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.mcp);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.visibility);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          } else {
+            output += '\n    ';
+            output += '<p class="empty">None.</p>';
+            output += '\n  ';
+          }
+          output += '\n  ';
+          output += '<h3>Context measurements</h3>';
+          output += '\n  ';
+          if (context.efficiency.measurements.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Context measurements</caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">Provider</th><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items11 = Array.from((context.efficiency.measurements) ?? []);
+                  if (__flowview_items11.length === 0) {
+                  } else {
+                    for (const item of __flowview_items11) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(item.provider);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(item.metric);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(item.value);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(item.note);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          } else {
+            output += '\n    ';
+            output += '<p class="empty">None.</p>';
+            output += '\n  ';
+          }
+          output += '\n  ';
+          output += '<h3>Observations</h3>';
+          output += '\n  ';
+          if (context.efficiency.observations.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Observations</caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">Subject</th><th scope="col">Result</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items12 = Array.from((context.efficiency.observations) ?? []);
+                  if (__flowview_items12.length === 0) {
+                  } else {
+                    for (const observation of __flowview_items12) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(observation.subject);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(observation.result);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          } else {
+            output += '\n    ';
+            output += '<p class="empty">None.</p>';
+            output += '\n  ';
+          }
+          output += '\n  ';
+          output += '<h3>Context recommendations</h3>';
+          output += '\n  ';
+          if (context.efficiency.recommendations.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Context recommendations</caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">Code</th><th scope="col">Reason</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items13 = Array.from((context.efficiency.recommendations) ?? []);
+                  if (__flowview_items13.length === 0) {
+                  } else {
+                    for (const advice of __flowview_items13) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(advice.code);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(advice.message);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          } else {
+            output += '\n    ';
+            output += '<p class="empty">None.</p>';
+            output += '\n  ';
+          }
+          output += '\n';
+        output += '</section>';
+        output += '\n\n';
+        output += '<section';
+        output += ' class="block"';
         output += ' id="providers"';
         output += ' aria-labelledby="h-providers"';
         output += '>';
@@ -472,10 +792,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items8 = Array.from((context.providers) ?? []);
-                  if (__flowview_items8.length === 0) {
+                  const __flowview_items14 = Array.from((context.providers) ?? []);
+                  if (__flowview_items14.length === 0) {
                   } else {
-                    for (const provider of __flowview_items8) {
+                    for (const provider of __flowview_items14) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -565,10 +885,10 @@ export function render(context) {
           output += ' class="cards"';
           output += '>';
             output += '\n    ';
-            const __flowview_items9 = Array.from((context.readiness.rows) ?? []);
-            if (__flowview_items9.length === 0) {
+            const __flowview_items15 = Array.from((context.readiness.rows) ?? []);
+            if (__flowview_items15.length === 0) {
             } else {
-              for (const row of __flowview_items9) {
+              for (const row of __flowview_items15) {
                 output += '\n      ';
                 output += '<li';
                 output += ' class="card"';
@@ -645,10 +965,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items10 = Array.from((context.readiness.diagnostics) ?? []);
-                  if (__flowview_items10.length === 0) {
+                  const __flowview_items16 = Array.from((context.readiness.diagnostics) ?? []);
+                  if (__flowview_items16.length === 0) {
                   } else {
-                    for (const item of __flowview_items10) {
+                    for (const item of __flowview_items16) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -799,10 +1119,10 @@ export function render(context) {
             output += '<ul';
             output += '>';
               output += '\n      ';
-              const __flowview_items11 = Array.from((context.reproducibility.differences) ?? []);
-              if (__flowview_items11.length === 0) {
+              const __flowview_items17 = Array.from((context.reproducibility.differences) ?? []);
+              if (__flowview_items17.length === 0) {
               } else {
-                for (const difference of __flowview_items11) {
+                for (const difference of __flowview_items17) {
                   output += '\n        ';
                   output += '<li';
                   output += '>';
@@ -854,10 +1174,10 @@ export function render(context) {
           output += '\n  ';
           if (context.installation.total > 0) {
             output += '\n    ';
-            const __flowview_items12 = Array.from((context.installation.groups) ?? []);
-            if (__flowview_items12.length === 0) {
+            const __flowview_items18 = Array.from((context.installation.groups) ?? []);
+            if (__flowview_items18.length === 0) {
             } else {
-              for (const group of __flowview_items12) {
+              for (const group of __flowview_items18) {
                 output += '\n      ';
                 if (group.entries.length > 0) {
                   output += '\n        ';
@@ -884,10 +1204,10 @@ export function render(context) {
                       output += '<tbody';
                       output += '>';
                         output += '\n              ';
-                        const __flowview_items13 = Array.from((group.entries) ?? []);
-                        if (__flowview_items13.length === 0) {
+                        const __flowview_items19 = Array.from((group.entries) ?? []);
+                        if (__flowview_items19.length === 0) {
                         } else {
-                          for (const entry of __flowview_items13) {
+                          for (const entry of __flowview_items19) {
                             output += '\n                ';
                             output += '<tr';
                             output += '>';

@@ -1,6 +1,6 @@
 ---
 name: web-composition
-description: Compose pages as a sequence of designed experiences instead of stacked containers, with intentional rhythm, tension and responsive recomposition.
+description: Compose pages as a sequence of designed experiences instead of stacked containers, with intentional rhythm, tension and responsive recomposition. Use when laying out a landing, product or editorial page.
 ---
 
 # Web composition

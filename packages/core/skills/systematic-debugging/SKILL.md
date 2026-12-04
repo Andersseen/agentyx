@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Find the root cause from evidence instead of guessing at fixes.
+description: Find the root cause from evidence. Use when something fails, errors or behaves unexpectedly, before editing.
 ---
 
 # Systematic debugging

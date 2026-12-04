@@ -1,6 +1,6 @@
 ---
 name: commit-hygiene
-description: Make each commit a single reviewable change with a useful message.
+description: One reviewable change per commit with a useful message. Use when committing or tidying local history.
 ---
 
 # Commit hygiene

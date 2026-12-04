@@ -1,6 +1,6 @@
 ---
 name: ux-writing
-description: Write clear, consistent product interface copy that helps people act and recover.
+description: Clear, consistent interface copy. Use when writing labels, errors, empty states, confirmations or onboarding text.
 ---
 
 # UX writing

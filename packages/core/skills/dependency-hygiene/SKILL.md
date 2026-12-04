@@ -1,6 +1,6 @@
 ---
 name: dependency-hygiene
-description: Keep the dependency graph small, current and pointing one way.
+description: Small, current, one-way dependency graph. Use when adding or removing a dependency or untangling module cycles.
 ---
 
 # Dependency hygiene

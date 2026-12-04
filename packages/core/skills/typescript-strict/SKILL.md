@@ -1,6 +1,6 @@
 ---
 name: typescript-strict
-description: Use TypeScript strictness, narrowing, and validation for safe boundaries.
+description: Strictness, narrowing and boundary validation. Use when handling unknown data, nullability or type errors in TypeScript.
 ---
 
 # TypeScript strictness

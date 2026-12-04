@@ -1,6 +1,6 @@
 ---
 name: decision-records
-description: Record significant technical decisions with their context and consequences.
+description: Record costly-to-reverse decisions with context and consequences. Use when choosing a datastore, protocol, boundary or major dependency.
 ---
 
 # Decision records

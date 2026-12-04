@@ -1,6 +1,6 @@
 ---
 name: ux-usability
-description: Improve interfaces by organizing the path from a user's goal to a clear outcome.
+description: Organize the path from a user's goal to an outcome. Use when designing or fixing a user flow, empty state or error state.
 ---
 
 # UX usability

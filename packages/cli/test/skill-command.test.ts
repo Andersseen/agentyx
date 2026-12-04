@@ -19,7 +19,7 @@ describe("agentyx skill show", () => {
     const [name, description, blank, ...body] = output.split("\n");
 
     expect(name).toBe("angular-modern");
-    expect(description).toMatch(/^Use current Angular APIs/);
+    expect(description).toMatch(/^Current Angular APIs/);
     expect(blank).toBe("");
     expect(body.join("\n")).toContain("# Modern Angular");
   });

@@ -1,6 +1,6 @@
 ---
 name: test-strategy
-description: Choose the right test level and scope before writing tests.
+description: Choose test level and scope. Use before writing tests for new behavior or when a suite is slow or brittle.
 ---
 
 # Test strategy

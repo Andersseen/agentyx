@@ -2,6 +2,7 @@ import type {
   AgentDefinition,
   HookDefinition,
   McpServerDefinition,
+  ProviderContextLoading,
   SkillDefinition,
 } from "@agentyx/core";
 import type { HookPayloadNormalizer } from "./hook-observer.js";
@@ -17,6 +18,8 @@ export interface AdapterCapabilities {
   readonly agents: boolean;
   /** Absent means the adapter declares nothing observable. */
   readonly observability?: AdapterObservability;
+  /** Absent means nothing is known about how the provider loads context. */
+  readonly context?: ProviderContextLoading;
 }
 
 /**

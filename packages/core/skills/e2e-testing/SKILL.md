@@ -1,6 +1,6 @@
 ---
 name: e2e-testing
-description: Write end-to-end tests that are few, critical and stable.
+description: Few, critical, stable end-to-end tests. Use when writing or fixing browser or full-system tests.
 ---
 
 # End-to-end testing

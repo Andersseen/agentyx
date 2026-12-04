@@ -93,6 +93,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
     <ul>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#harness">Harness</a></li>
+      <li><a href="#context">Context efficiency</a></li>
       <li><a href="#providers">Providers</a></li>
       <li><a href="#readiness">Readiness</a></li>
       <li><a href="#reproducibility">Reproducibility</a></li>
@@ -210,6 +211,97 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   }
   <p class="meta" id="harness-empty" hidden>No capability matches the current filter.</p>
   <p class="note">Provider support means Agentyx can render the capability for that provider. It does not show that the provider loaded or used it.</p>
+</section>
+
+<section class="block" id="context" aria-labelledby="h-context">
+  <h2 id="h-context">Context efficiency</h2>
+  <p class="lede">Static sizes are bytes of local files, not tokens. Loading behavior comes from provider documentation. Only values marked provider-reported were measured by a provider.</p>
+  <h3>Static footprint</h3>
+  <dl class="kv">
+    @for (row of context.efficiency.footprint) {
+      <dt>{{ row.label }}</dt><dd>{{ row.value }}</dd>
+    }
+  </dl>
+  <h3>Project instructions</h3>
+  @if (context.efficiency.instructions.length > 0) {
+    <div class="scroll">
+      <table>
+        <caption>Project instructions</caption>
+        <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">Loading</th></tr></thead>
+        <tbody>
+          @for (file of context.efficiency.instructions) {
+            <tr><th scope="row">{{ file.path }}</th><td>{{ file.size }}</td><td>{{ file.loading }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">None.</p>
+  }
+  <h3>Provider loading model</h3>
+  @if (context.efficiency.providers.length > 0) {
+    <div class="scroll">
+      <table>
+        <caption>Provider loading model</caption>
+        <thead><tr><th scope="col">Provider</th><th scope="col">Resident instructions</th><th scope="col">Skill catalog</th><th scope="col">Skill bodies</th><th scope="col">MCP definitions</th><th scope="col">Context visibility</th></tr></thead>
+        <tbody>
+          @for (row of context.efficiency.providers) {
+            <tr><th scope="row">{{ row.name }}</th><td>{{ row.resident }}</td><td>{{ row.catalog }}</td><td>{{ row.bodies }}</td><td>{{ row.mcp }}</td><td>{{ row.visibility }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">None.</p>
+  }
+  <h3>Context measurements</h3>
+  @if (context.efficiency.measurements.length > 0) {
+    <div class="scroll">
+      <table>
+        <caption>Context measurements</caption>
+        <thead><tr><th scope="col">Provider</th><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          @for (item of context.efficiency.measurements) {
+            <tr><th scope="row">{{ item.provider }}</th><td>{{ item.metric }}</td><td>{{ item.value }}</td><td>{{ item.note }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">None.</p>
+  }
+  <h3>Observations</h3>
+  @if (context.efficiency.observations.length > 0) {
+    <div class="scroll">
+      <table>
+        <caption>Observations</caption>
+        <thead><tr><th scope="col">Subject</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          @for (observation of context.efficiency.observations) {
+            <tr><th scope="row">{{ observation.subject }}</th><td>{{ observation.result }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">None.</p>
+  }
+  <h3>Context recommendations</h3>
+  @if (context.efficiency.recommendations.length > 0) {
+    <div class="scroll">
+      <table>
+        <caption>Context recommendations</caption>
+        <thead><tr><th scope="col">Code</th><th scope="col">Reason</th></tr></thead>
+        <tbody>
+          @for (advice of context.efficiency.recommendations) {
+            <tr><th scope="row">{{ advice.code }}</th><td>{{ advice.message }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">None.</p>
+  }
 </section>
 
 <section class="block" id="providers" aria-labelledby="h-providers">

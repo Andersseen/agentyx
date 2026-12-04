@@ -1,6 +1,6 @@
 ---
 name: targeted-exploration
-description: Explore codebases through search, relevant ranges, and module ownership.
+description: Explore by search, relevant ranges and module ownership. Use when orienting in a codebase or locating where a change belongs.
 ---
 
 # Targeted exploration

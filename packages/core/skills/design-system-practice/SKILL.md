@@ -1,6 +1,6 @@
 ---
 name: design-system-practice
-description: Extend an existing UI system through discovery, semantic reuse and deliberate new primitives.
+description: Extend an existing UI system through discovery, semantic reuse and deliberate new primitives. Use before adding or changing UI components, tokens or styles.
 ---
 
 # Design-system practice
