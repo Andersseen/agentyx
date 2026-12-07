@@ -796,3 +796,32 @@ Branch `feat/0.27-context-efficiency-audit`, starting `main` `0d434f5`, packages
   authorization, not addressed here).
 - Benchmark v3 remains historical failed evidence and does not validate this treatment. R100-03 and
   R100-04 remain pending; the 1.0 scope is not frozen.
+
+## Independent audit correctness and release hardening (minor; not part of R100)
+
+Branch `feat/0.28-audit-hardening`, starting `main` `e1918a1`, packages `0.27.0`.
+
+Baseline: an independent technical and product audit of commit `e1918a1` (source `0.27.0`, npm
+`0.24.0`). Its verdict was "practically useful now" for small multi-provider teams and **not ready**
+for 1.0, with no P0, one P1 and seven P2 findings. Every actionable finding was reproduced on
+`e1918a1` before it was changed.
+
+| Finding | Status | Record |
+| --- | --- | --- |
+| AGX-AUD-001 shared Codex/Kimi targeted uninstall | fixed | Ownership releases are planned separately from deletions; lock `targets` are exact after every removal. `sync` also no longer removes a shared file a live target now wants when only a retired target was recorded for it — a second defect the new invariant tests found. |
+| AGX-AUD-002 `graph show/owner --json` | fixed | The merged Commander options are read; a sweep now parses the output of every command that advertises `--json`. |
+| AGX-AUD-003 observation byte cap | fixed | The cap is measured in the UTF-8 bytes written; oversized histories compact on the next write. |
+| AGX-AUD-004 report tables on narrow screens | fixed | Tables keep a minimum width inside labelled, keyboard-scrollable regions; Playwright and Axe checks at 320, 390, 768 and desktop. |
+| AGX-AUD-005 website dependency advisories | remediated | `pnpm audit --prod`: 12 advisories (8 high, 4 moderate) before, 0 after. Angular stays on the 21 line (`21.2.19` → `21.2.27`); `js-yaml` `3.15.1` → `3.15.3`. Exploitability on the static site was never established, so this is advisory remediation, not a fixed vulnerability. |
+| AGX-AUD-006 publication | repository side complete; **npm configuration pending** | `release.yml` publishes with npm Trusted Publishing (OIDC) and no long-lived token. A maintainer still has to add the Trusted Publisher on npmjs.com for each package ([releasing](../releasing.md)). Not closed until a publish succeeds and the registry is verified. |
+| AGX-AUD-007 current provider activation evidence | **pending** | Evidence gap, not a code defect. No provider session was launched in this development. |
+| AGX-AUD-008 behavioral usefulness and token savings | **pending** | Evidence gap, not a code defect. No behavioral study was run; documentation was narrowed so it does not claim either. |
+
+- Stale-lock repair for locks written by 0.27 and earlier is documented in
+  [reproducibility](../reproducibility.md#targets-that-share-a-directory); Doctor reports
+  `stale_lock_ownership`.
+- No provider, pack, Skill, MCP server or agent was added.
+- Benchmark v3 remains historical failed evidence (84 valid runs; Codex baseline 18/21, Codex with
+  Agentyx 17/21; Claude 21/21 in both; no benefit category; no critical failure). R100-03 and
+  R100-04 remain pending, the 1.0 scope is not frozen, and Agentyx is not declared 1.0-ready. The
+  next dedicated development is current provider activation and behavioral-value evidence.

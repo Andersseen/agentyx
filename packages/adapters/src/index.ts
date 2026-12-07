@@ -57,6 +57,7 @@ export type {
   InstallPlanSummary,
   McpInstallOperation,
   ObservedFileState,
+  ReleaseOperation,
 } from "./plan.js";
 export {
   collectConfigEntryConflicts,

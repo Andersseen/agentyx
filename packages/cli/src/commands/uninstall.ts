@@ -8,6 +8,7 @@ import {
 import { AgentyxError, loadInstallManifest } from "@agentyx/core";
 import { Command } from "commander";
 import { emit, section, toJson } from "../output.js";
+import { releaseReport, renderReleaseLine } from "./install.js";
 
 export interface UninstallCommandInput {
   /** `--target`, repeatable. Limits the removal to these targets. */
@@ -79,13 +80,14 @@ function renderText(input: UninstallCommandInput, plans: readonly InstallPlan[])
   const summary = summarizeInstallPlans(plans);
   const conflicts = collectInstallConflicts(plans);
   const blocks = plans.map((plan) =>
-    section(
-      plan.target,
-      plan.deletions
+    section(plan.target, [
+      ...plan.deletions
         .filter((operation) => operation.usedBy[0] === plan.target)
         .map((operation) => `${operation.status.padEnd(9)} ${operation.relativePath}`),
-    ),
+      ...plan.releases.map(renderReleaseLine),
+    ]),
   );
+  const released = new Set(plans.flatMap((plan) => plan.releases.map((op) => op.relativePath)));
   const conflictBlock =
     conflicts.length > 0
       ? [
@@ -93,9 +95,13 @@ function renderText(input: UninstallCommandInput, plans: readonly InstallPlan[])
           "These have been edited since Agentyx wrote them, so they were left in place.",
         ]
       : [];
+  const shared =
+    released.size > 0
+      ? ` ${released.size} shared file(s) ${input.dryRun ? "would stay" : "stay"} for other targets.`
+      : "";
   const footer = input.dryRun
-    ? `Dry run: ${summary.delete} to remove, ${summary.conflict} kept. Nothing was removed.`
-    : `Uninstalled: ${summary.delete} removed, ${summary.conflict} kept.`;
+    ? `Dry run: ${summary.delete} to remove, ${summary.conflict} kept.${shared} Nothing was removed.`
+    : `Uninstalled: ${summary.delete} removed, ${summary.conflict} kept.${shared}`;
 
   return [
     input.dryRun ? "Agentyx uninstall (dry run)" : "Agentyx uninstall",
@@ -120,6 +126,8 @@ function renderJson(input: UninstallCommandInput, plans: readonly InstallPlan[])
         path: operation.relativePath,
         usedBy: operation.usedBy,
       })),
+      // Shared files kept for other targets; only the lock entry's `targets` changes.
+      releases: plan.releases.map(releaseReport),
       mcpOperations: plan.mcpOperations.map((operation) => ({
         status: operation.status,
         servers: operation.servers,

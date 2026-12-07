@@ -380,6 +380,11 @@ export async function runDoctorCommand(input: DoctorCommandInput): Promise<Docto
     try {
       plans = await planInstall({
         targets: resolved.targets,
+        // Targets the lock still names but the configuration dropped: planned with nothing
+        // desired, which is what `agentyx sync` would do with them.
+        retiredTargets: [...new Set(manifest.entries.flatMap((entry) => entry.targets))].filter(
+          (target) => !resolved.targets.includes(target) && builtInAdapterRegistry.has(target),
+        ),
         projectDir: input.cwd,
         skills: resolved.skills.map((name) =>
           (configState.project?.skillRegistry ?? builtInSkillRegistry).get(name),
@@ -418,6 +423,22 @@ export async function runDoctorCommand(input: DoctorCommandInput): Promise<Docto
       level: "warning",
       code: "stale_managed_files",
       message: `${stale.length} installed file(s) are no longer resolved by this configuration: ${stale.join(", ")}. Run agentyx sync to remove them.`,
+    });
+  }
+
+  const releasedPaths = [
+    ...new Set(plans?.flatMap((plan) => plan.releases.map((op) => op.relativePath)) ?? []),
+  ].sort();
+
+  if (releasedPaths.length > 0) {
+    const targets = [
+      ...new Set(plans?.filter((plan) => plan.releases.length > 0).map((plan) => plan.target)),
+    ].sort();
+
+    diagnostics.push({
+      level: "warning",
+      code: "stale_lock_ownership",
+      message: `.agentyx.lock.json still records ${targets.join(", ")} as an owner of ${releasedPaths.length} file(s) this configuration only installs for other targets: ${releasedPaths.join(", ")}. Run agentyx sync to correct the lock; the files stay in place.`,
     });
   }
 

@@ -44,6 +44,8 @@ export interface ReportView {
     readonly groups: readonly {
       readonly kind: CapabilityKind;
       readonly title: string;
+      /** The table's caption, also the accessible name of its scroll region. */
+      readonly tableLabel: string;
       readonly active: number;
       readonly entries: readonly {
         readonly kind: CapabilityKind;
@@ -90,6 +92,8 @@ export interface ReportView {
     readonly total: number;
     readonly groups: readonly {
       readonly title: string;
+      /** The table's caption, also the accessible name of its scroll region. */
+      readonly tableLabel: string;
       readonly entries: readonly {
         readonly path: string;
         readonly names: string;
@@ -328,6 +332,7 @@ export function createReportView(model: ReportModel): ReportView {
     return {
       kind,
       title: KIND_TITLES[kind],
+      tableLabel: `${KIND_TITLES[kind]}: selection state, reason and origin`,
       active: entries.filter((entry) => entry.active).length,
       entries: entries.map((entry) => {
         const reason = REASONS[entry.reason];
@@ -476,6 +481,7 @@ export function createReportView(model: ReportModel): ReportView {
       total: model.installation.entries.length,
       groups: (["skill", "agent", "mcp", "hook"] as const).map((kind) => ({
         title: OWNERSHIP_TITLES[kind],
+        tableLabel: `${OWNERSHIP_TITLES[kind]} recorded in the lock`,
         entries: model.installation.entries
           .filter((entry) => entry.kind === kind)
           .map((entry) => ({

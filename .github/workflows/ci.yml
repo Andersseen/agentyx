@@ -63,6 +63,35 @@ jobs:
       - name: Package smoke test
         run: pnpm smoke:pack
 
+  # The standalone HTML report, opened from file:// with the network off, at 320, 390, 768 and
+  # desktop widths: readable tables, keyboard-scrollable regions, no external requests, no Axe
+  # violations.
+  report-browser:
+    name: report browser checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @agentyx/cli exec playwright install --with-deps chromium
+
+      - name: Build
+        run: pnpm build
+
+      - name: Report browser checks
+        run: pnpm --filter @agentyx/cli e2e
+
   # The check job runs the full gate and smoke:pack on Linux with Node 22 and 24. This job proves the
   # packed CLI installs, syncs, prunes and uninstalls on the other claimed platforms.
   platform-smoke:

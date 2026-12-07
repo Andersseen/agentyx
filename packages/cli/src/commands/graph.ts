@@ -10,7 +10,7 @@ import {
   renderProjectGraphText,
 } from "@agentyx/core";
 import { Command } from "commander";
-import { emit } from "../output.js";
+import { emit, toJson } from "../output.js";
 
 type GraphFormat = "text" | "json" | "mermaid" | "svg";
 
@@ -77,6 +77,60 @@ class GraphOutputError extends AgentyxError {
   }
 }
 
+export interface GraphShowCommandInput {
+  readonly cwd: string;
+  readonly id: string;
+  readonly json: boolean;
+}
+
+/** Details for one related project: the configured relation as JSON, or a text rendering. */
+export async function runGraphShowCommand(input: GraphShowCommandInput): Promise<string> {
+  const project = await loadAgentyxProject(input.cwd);
+  const relation = (project.config.relations ?? []).find((item) => item.id === input.id);
+  if (relation === undefined) throw new GraphOutputError(`Unknown related project "${input.id}".`);
+  return input.json ? toJson(relation) : renderRelation(relation);
+}
+
+export interface GraphOwnerCommandInput {
+  readonly cwd: string;
+  readonly capability: string;
+  readonly json: boolean;
+}
+
+/** Projects that declare ownership of a capability: the current project and related ones. */
+export async function runGraphOwnerCommand(input: GraphOwnerCommandInput): Promise<string> {
+  const { capability } = input;
+  const project = await loadAgentyxProject(input.cwd);
+  if (project.graph === undefined) throw new ProjectGraphNotConfiguredError();
+  const current = project.graph.project.owns.includes(capability) ? [project.graph.project] : [];
+  const related = project.graph.relations.filter((item) => item.owns.includes(capability));
+  if (input.json) {
+    return toJson({ capability, currentProject: current, relatedProjects: related });
+  }
+  if (current.length === 0 && related.length === 0) {
+    return `${capability}\nNo configured project declares ownership.`;
+  }
+  const lines = [capability];
+  for (const owner of current) lines.push(`\n${owner.name}\n  current project`);
+  for (const owner of related)
+    lines.push(
+      `\n${owner.name}\n  relationship: ${owner.type}\n  role: ${owner.role}${owner.repository ? `\n  repository: ${owner.repository}` : ""}`,
+    );
+  return lines.join("\n");
+}
+
+/**
+ * Whether `--json` was given anywhere on the command line.
+ *
+ * `graph` and its subcommands both declare `--json`, so that each one's help shows it. Commander
+ * parses a parent's options wherever they appear, which means `graph show api --json` stores the
+ * flag on `graph` and leaves the subcommand's own copy at its default. Reading the merged options
+ * is the one source that is right for every flag position.
+ */
+function wantsJson(command: Command): boolean {
+  return command.optsWithGlobals<{ json?: boolean }>().json === true;
+}
+
 export function createGraphCommand(): Command {
   const graph = new Command("graph")
     .description("Show this project's direct architectural relationships.")
@@ -102,13 +156,8 @@ export function createGraphCommand(): Command {
     .description("Show details for one related project.")
     .argument("<id>", "related project identifier")
     .option("--json", "print machine-readable JSON", false)
-    .action(async (id: string, options: { json: boolean }) => {
-      await emit(async () => {
-        const project = await loadAgentyxProject();
-        const relation = (project.config.relations ?? []).find((item) => item.id === id);
-        if (relation === undefined) throw new GraphOutputError(`Unknown related project "${id}".`);
-        return options.json ? `${JSON.stringify(relation, null, 2)}\n` : renderRelation(relation);
-      });
+    .action(async (id: string, _options: unknown, command: Command) => {
+      await emit(() => runGraphShowCommand({ cwd: process.cwd(), id, json: wantsJson(command) }));
     });
 
   graph
@@ -116,27 +165,10 @@ export function createGraphCommand(): Command {
     .description("Find projects that declare ownership of a capability.")
     .argument("<capability>", "capability identifier")
     .option("--json", "print machine-readable JSON", false)
-    .action(async (capability: string, options: { json: boolean }) => {
-      await emit(async () => {
-        const project = await loadAgentyxProject();
-        if (project.graph === undefined) throw new ProjectGraphNotConfiguredError();
-        const current = project.graph.project.owns.includes(capability)
-          ? [project.graph.project]
-          : [];
-        const related = project.graph.relations.filter((item) => item.owns.includes(capability));
-        const result = { capability, currentProject: current, relatedProjects: related };
-        if (options.json) return `${JSON.stringify(result, null, 2)}\n`;
-        if (current.length === 0 && related.length === 0) {
-          return `${capability}\nNo configured project declares ownership.`;
-        }
-        const lines = [capability];
-        for (const owner of current) lines.push(`\n${owner.name}\n  current project`);
-        for (const owner of related)
-          lines.push(
-            `\n${owner.name}\n  relationship: ${owner.type}\n  role: ${owner.role}${owner.repository ? `\n  repository: ${owner.repository}` : ""}`,
-          );
-        return lines.join("\n");
-      });
+    .action(async (capability: string, _options: unknown, command: Command) => {
+      await emit(() =>
+        runGraphOwnerCommand({ cwd: process.cwd(), capability, json: wantsJson(command) }),
+      );
     });
   return graph;
 }

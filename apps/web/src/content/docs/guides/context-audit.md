@@ -5,8 +5,9 @@ group: Guides
 order: 30
 ---
 
-`doctor` answers whether the harness is healthy. `audit` answers whether it is context-efficient and
-structured sensibly.
+`doctor` answers whether the harness is healthy. `audit` shows how much static context the harness
+carries and whether it is structured sensibly. It measures files in bytes; it does not measure
+tokens, and it is not evidence that a configuration saves any.
 
 ```sh
 agentyx audit          # readable summary
