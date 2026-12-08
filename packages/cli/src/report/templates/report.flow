@@ -45,12 +45,20 @@ h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0 0 1rem;padding:0}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.15rem .6rem;font-size:.9rem}
 table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.92rem}
+table.t2{min-width:22rem}
+table.t3{min-width:30rem}
+table.t5{min-width:46rem}
 caption{text-align:left;color:var(--muted);padding:.25rem 0 .5rem;caption-side:top}
 th,td{text-align:left;vertical-align:top;padding:.55rem .75rem;border-top:1px solid var(--line)}
 thead th{border-top:0;background:var(--soft);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
 tbody th{font-weight:600}
 code,.mono{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
-.scroll{overflow-x:auto}
+table code,tbody th{overflow-wrap:break-word;word-break:normal}
+.scroll{overflow-x:auto;border-radius:10px;margin:0 0 1rem}
+.swipe{display:none;font-size:.85rem}
+@media (max-width:23.9rem){.t2 .swipe{display:block}}
+@media (max-width:31.9rem){.t3 .swipe{display:block}}
+@media (max-width:47.9rem){.t5 .swipe{display:block}}
 .controls{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end;margin:0 0 1rem}
 .controls label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:.2rem}
 input,select,button{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
@@ -68,7 +76,7 @@ dl.kv dd{margin:0;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;font-size:.9rem}
 @media (max-width:40rem){th,td{padding:.45rem .5rem}dl.kv{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media print{nav.sections,.controls,#theme-toggle{display:none}}
+@media print{nav.sections,.controls,#theme-toggle,.swipe{display:none!important}table.t2,table.t3,table.t5{min-width:0}.scroll{overflow:visible}}
 </style>
 </head>
 <body>
@@ -182,9 +190,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   @for (group of context.harness.groups) {
     <h3>{{ group.title }} <span class="meta">({{ group.active }} active of {{ group.entries.length }})</span></h3>
     @if (group.entries.length > 0) {
-      <div class="scroll">
-        <table>
-          <caption>{{ group.title }}: selection state, reason and origin</caption>
+      <div class="scroll" role="region" tabindex="0" aria-label="{{ group.tableLabel }}">
+        <table class="t5">
+          <caption>{{ group.tableLabel }}<span class="swipe">Scroll sideways for every column.</span></caption>
           <thead><tr><th scope="col">Name</th><th scope="col">State</th><th scope="col">Why</th><th scope="col">Origin</th><th scope="col">Provider support</th></tr></thead>
           <tbody>
             @for (entry of group.entries) {
@@ -224,9 +232,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   </dl>
   <h3>Project instructions</h3>
   @if (context.efficiency.instructions.length > 0) {
-    <div class="scroll">
-      <table>
-        <caption>Project instructions</caption>
+    <div class="scroll" role="region" tabindex="0" aria-label="Project instructions">
+      <table class="t3">
+        <caption>Project instructions<span class="swipe">Scroll sideways for every column.</span></caption>
         <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">Loading</th></tr></thead>
         <tbody>
           @for (file of context.efficiency.instructions) {
@@ -240,9 +248,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   }
   <h3>Provider loading model</h3>
   @if (context.efficiency.providers.length > 0) {
-    <div class="scroll">
-      <table>
-        <caption>Provider loading model</caption>
+    <div class="scroll" role="region" tabindex="0" aria-label="Provider loading model">
+      <table class="t5">
+        <caption>Provider loading model<span class="swipe">Scroll sideways for every column.</span></caption>
         <thead><tr><th scope="col">Provider</th><th scope="col">Resident instructions</th><th scope="col">Skill catalog</th><th scope="col">Skill bodies</th><th scope="col">MCP definitions</th><th scope="col">Context visibility</th></tr></thead>
         <tbody>
           @for (row of context.efficiency.providers) {
@@ -256,9 +264,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   }
   <h3>Context measurements</h3>
   @if (context.efficiency.measurements.length > 0) {
-    <div class="scroll">
-      <table>
-        <caption>Context measurements</caption>
+    <div class="scroll" role="region" tabindex="0" aria-label="Context measurements">
+      <table class="t5">
+        <caption>Context measurements<span class="swipe">Scroll sideways for every column.</span></caption>
         <thead><tr><th scope="col">Provider</th><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>
         <tbody>
           @for (item of context.efficiency.measurements) {
@@ -272,9 +280,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   }
   <h3>Observations</h3>
   @if (context.efficiency.observations.length > 0) {
-    <div class="scroll">
-      <table>
-        <caption>Observations</caption>
+    <div class="scroll" role="region" tabindex="0" aria-label="Observations">
+      <table class="t2">
+        <caption>Observations<span class="swipe">Scroll sideways for every column.</span></caption>
         <thead><tr><th scope="col">Subject</th><th scope="col">Result</th></tr></thead>
         <tbody>
           @for (observation of context.efficiency.observations) {
@@ -288,9 +296,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   }
   <h3>Context recommendations</h3>
   @if (context.efficiency.recommendations.length > 0) {
-    <div class="scroll">
-      <table>
-        <caption>Context recommendations</caption>
+    <div class="scroll" role="region" tabindex="0" aria-label="Context recommendations">
+      <table class="t2">
+        <caption>Context recommendations<span class="swipe">Scroll sideways for every column.</span></caption>
         <thead><tr><th scope="col">Code</th><th scope="col">Reason</th></tr></thead>
         <tbody>
           @for (advice of context.efficiency.recommendations) {
@@ -308,9 +316,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   <h2 id="h-providers">Providers</h2>
   <p class="lede">What Agentyx knows about each targeted provider. Nothing here is read from the provider or verified at runtime.</p>
   @if (context.providers.length > 0) {
-    <div class="scroll">
-      <table>
-        <caption>Targeted providers and what Agentyx can render for them</caption>
+    <div class="scroll" role="region" tabindex="0" aria-label="Targeted providers and what Agentyx can render for them">
+      <table class="t5">
+        <caption>Targeted providers and what Agentyx can render for them<span class="swipe">Scroll sideways for every column.</span></caption>
         <thead><tr><th scope="col">Provider</th><th scope="col">Skills location</th><th scope="col">MCP</th><th scope="col">Hooks</th><th scope="col">Agents</th><th scope="col">Observed sessions</th></tr></thead>
         <tbody>
           @for (provider of context.providers) {
@@ -342,9 +350,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
   </ul>
   <h3>Diagnostics</h3>
   @if (context.readiness.diagnostics.length > 0) {
-    <div class="scroll">
-      <table>
-        <caption>Diagnostics reported by Doctor</caption>
+    <div class="scroll" role="region" tabindex="0" aria-label="Diagnostics reported by Doctor">
+      <table class="t3">
+        <caption>Diagnostics reported by Doctor<span class="swipe">Scroll sideways for every column.</span></caption>
         <thead><tr><th scope="col">Level</th><th scope="col">Code</th><th scope="col">Message</th></tr></thead>
         <tbody>
           @for (item of context.readiness.diagnostics) {
@@ -396,9 +404,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
     @for (group of context.installation.groups) {
       @if (group.entries.length > 0) {
         <h3>{{ group.title }}</h3>
-        <div class="scroll">
-          <table>
-            <caption>{{ group.title }} recorded in the lock</caption>
+        <div class="scroll" role="region" tabindex="0" aria-label="{{ group.tableLabel }}">
+          <table class="t5">
+            <caption>{{ group.tableLabel }}<span class="swipe">Scroll sideways for every column.</span></caption>
             <thead><tr><th scope="col">Path</th><th scope="col">Names</th><th scope="col">Targets</th><th scope="col">State</th></tr></thead>
             <tbody>
               @for (entry of group.entries) {

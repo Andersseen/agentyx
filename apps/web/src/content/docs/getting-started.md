@@ -70,12 +70,19 @@ state and `sync` converges the installed state to it.
 
 Packs contribute provider-neutral capabilities:
 
-- **Skills** — installed as native `SKILL.md` files, so agents load relevant instructions on demand.
+- **Skills** — installed as native `SKILL.md` files, which each provider discovers and loads by its
+  own rules.
 - **MCP servers** — configured only when selected and active.
 - **Hooks** — lifecycle observers, installed only where the provider documents a project-local
   mechanism.
 - **Project agents** — optional native subagents, rendered per provider.
 - **Local tools** — detected and reported by `doctor`; Agentyx never installs executables.
+
+> [!NOTE]
+> Agentyx manages configuration state: what is desired, what is installed, and what it owns. It has
+> not been shown to make agents more correct or to save tokens, a file in the right place is not
+> proof that a provider loaded it, and a generated MCP entry is not proof the server runs. The
+> [compatibility reference](/docs/reference/compatibility) records what was verified per provider.
 
 Every provider receives byte-identical Skill content. The only thing that differs between them is
 where the files go. See [Providers](/docs/reference/providers) for the destinations.

@@ -8,16 +8,24 @@ concurrency:
   group: release
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+# Nothing is granted by default; the one job below asks for exactly what it uses.
+permissions: {}
 
 jobs:
   release:
-    # Requires an NPM_TOKEN repository secret with publish rights on the @agentyx scope.
-    # Without it, the version pull request is still opened; only publishing is skipped.
+    # Publishing uses npm Trusted Publishing: npm exchanges this job's GitHub OIDC token for a
+    # short-lived publish credential, so there is no long-lived NPM_TOKEN to expire or leak.
+    #
+    # That needs, on npmjs.com, a Trusted Publisher on each of @agentyx/core, @agentyx/adapters and
+    # @agentyx/cli naming this repository and this workflow file (release.yml) with "npm publish"
+    # allowed — see docs/releasing.md. Without it the version pull request is still opened; only
+    # the publish step fails.
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: write # push the version commit and tags
+      pull-requests: write # open and update the "chore: release" pull request
+      id-token: write # OIDC token for npm Trusted Publishing and provenance
 
     steps:
       - uses: actions/checkout@v4
@@ -26,11 +34,18 @@ jobs:
 
       - uses: pnpm/action-setup@v4
 
+      # No `registry-url`: it would write an .npmrc that authenticates with a placeholder token.
+      # No dependency cache either: a release build installs from the registry, not a cache.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing needs npm 11.5.1 or later and Node 22.14.0 or later. The npm bundled
+      # with Node 22 is 10.x, and `pnpm publish` hands the upload to whichever npm is on PATH.
+      - name: Use an npm that supports Trusted Publishing
+        run: |
+          npm install --global npm@^11.5.1
+          node scripts/assert-release-toolchain.mjs
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -50,5 +65,4 @@ jobs:
           title: "chore: release"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Deliberately no NPM_TOKEN or NODE_AUTH_TOKEN: the publish authenticates over OIDC.

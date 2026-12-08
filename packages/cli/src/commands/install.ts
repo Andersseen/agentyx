@@ -9,7 +9,7 @@ import {
   type InstallPlan,
   type InstallPlanSummary,
   planInstall,
-  planTargetInstall,
+  type ReleaseOperation,
   summarizeInstallPlans,
   validateFrozenPlans,
 } from "@agentyx/adapters";
@@ -210,11 +210,21 @@ export async function executeInstall(input: InstallCommandInput): Promise<Instal
     input.skillsOnly || input.mcpOnly
       ? []
       : environment.agents.map((name) => builtInAgentRegistry.get(name));
-  const activePlans =
-    environment.targets.length === 0 && input.pruneRemovedTargets === true
+  const staleTargets = input.pruneRemovedTargets
+    ? unique(manifest.entries.flatMap((entry) => entry.targets)).filter(
+        (target) => !environment.targets.includes(target) && builtInAdapterRegistry.has(target),
+      )
+    : [];
+  // Live and retired targets are planned as one run: a file a retired target shares with a live
+  // one is kept and re-attributed, and one nobody wants any more is removed.
+  const plans =
+    environment.targets.length === 0 &&
+    staleTargets.length === 0 &&
+    input.pruneRemovedTargets === true
       ? []
       : await planInstall({
           targets: environment.targets,
+          retiredTargets: staleTargets,
           projectDir: input.cwd,
           skills,
           mcpServers,
@@ -224,28 +234,6 @@ export async function executeInstall(input: InstallCommandInput): Promise<Instal
           prune: input.prune === true,
           force: input.force === true,
         });
-  const staleTargets = input.pruneRemovedTargets
-    ? unique(manifest.entries.flatMap((entry) => entry.targets)).filter(
-        (target) => !environment.targets.includes(target) && builtInAdapterRegistry.has(target),
-      )
-    : [];
-  const retiredPlans = await Promise.all(
-    staleTargets.map((target) =>
-      planTargetInstall({
-        target,
-        projectDir: input.cwd,
-        skills: [],
-        mcpServers: [],
-        hooks: [],
-        agents: [],
-        manifest,
-        prune: true,
-        force: input.force === true,
-        plannedTargets: [target],
-      }),
-    ),
-  );
-  const plans = [...activePlans, ...retiredPlans];
   const conflicts = collectInstallConflicts(plans);
 
   if (conflicts.length > 0 && !input.dryRun) {
@@ -756,6 +744,9 @@ function renderText(
             ),
           ]
         : []),
+      ...(plan.releases.length > 0
+        ? [section("Released", plan.releases.map(renderReleaseLine))]
+        : []),
     ].join("\n"),
   );
   const conflictBlock =
@@ -800,6 +791,11 @@ function renderLockLine(input: InstallCommandInput, lock: LockReport, conflicts:
   return input.dryRun || conflicts > 0
     ? "Lock: a complete resolution snapshot will be recorded."
     : "Lock: complete resolution snapshot recorded.";
+}
+
+/** A shared file this target let go of: it stays on disk for the targets still named. */
+export function renderReleaseLine(operation: ReleaseOperation): string {
+  return `${"kept".padEnd(9)} ${operation.relativePath} (still used by: ${operation.remaining.join(", ")})`;
 }
 
 function renderOperationLine(status: string, detail: string, usedBy: readonly string[]): string {
@@ -880,10 +876,23 @@ function buildInstallReport(
         path: operation.relativePath,
         usedBy: operation.usedBy,
       })),
+      releases: plan.releases.map(releaseReport),
       unsupportedMcp: plan.unsupportedMcp,
       unsupportedAgents: plan.unsupportedAgents,
     })),
     summary: summarizeInstallPlans(plans),
+  };
+}
+
+/** One ownership release as machine-readable output: the file stays, `remaining` still own it. */
+export function releaseReport(operation: ReleaseOperation) {
+  return {
+    type: operation.type,
+    kind: operation.kind,
+    skill: operation.skill,
+    ...(operation.agent === undefined ? {} : { agent: operation.agent }),
+    path: operation.relativePath,
+    remaining: operation.remaining,
   };
 }
 

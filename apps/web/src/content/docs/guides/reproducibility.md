@@ -21,6 +21,13 @@ Deletion is restricted to manifest-recorded paths. It uses `rm` on single files 
 server keys Agentyx added. This is what makes a shared directory such as `.agents/skills` safe to
 write into.
 
+A file can have more than one owner: Codex and Kimi Code both read `.agents/skills`. Its lock entry
+lists exactly the targets that still rely on it. `uninstall --target kimi` keeps the shared files,
+because Codex still needs them, and only takes `kimi` off their entries; the file goes when its last
+owner is uninstalled, and only while it still holds what Agentyx wrote. A lock written by 0.27 or
+earlier may still name a target that was already uninstalled — `doctor` reports it as
+`stale_lock_ownership` and an ordinary `sync` corrects it without rewriting or deleting the files.
+
 Provider config files that you also edit — MCP documents, hook documents — are never claimed as a
 whole. The lock records only the server and hook keys Agentyx added, so hand-editing `.mcp.json` or
 `.claude/settings.json` is expected, not a conflict.
@@ -86,6 +93,21 @@ To recover:
 4. Keep, move or restore each file deliberately. Use `--force` only after reviewing what it would
    replace.
 5. Run `agentyx sync` again. A deletion that already happened is treated as done and is not recreated.
+
+## Migrating a version-1 lock
+
+A lock written by an early release records ownership only. `install` and `sync` refuse to change the
+project until it is migrated, and migration is a reviewed full-project install rather than an
+automatic conversion. In order:
+
+1. `agentyx install --migrate-lock --dry-run` — inspect the plan; nothing is written.
+2. Resolve each conflict it names. Migration never adopts content it does not own, and `--force` is
+   not a migration step: it overwrites exactly what the dry run said is not Agentyx's.
+3. `agentyx install --migrate-lock` — write the version-2 lock.
+4. `agentyx sync --dry-run`, then `agentyx sync` — an old lock often still owns files the current
+   configuration no longer resolves; sync removes them.
+5. `agentyx doctor --locked --check` — verify.
+6. Commit the lock, and only then rely on `agentyx install --frozen`.
 
 ## Reproducing in a fresh checkout
 

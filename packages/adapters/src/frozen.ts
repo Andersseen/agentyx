@@ -71,6 +71,11 @@ export function validateFrozenPlans(
     for (const deletion of plan.deletions) {
       changes.add(deletion.relativePath);
     }
+
+    // A release rewrites the lock, which frozen mode never does.
+    for (const release of plan.releases) {
+      stale.add(release.relativePath);
+    }
   }
 
   for (const resource of resources) {

@@ -43,6 +43,7 @@ pnpm agentyx audit --json
 pnpm agentyx resolve angular            # run the built CLI (requires pnpm build first)
 pnpm --silent agentyx resolve --json    # --silent keeps pnpm's banner out of stdout
 pnpm smoke:pack                       # pack artifacts and smoke-test the packaged CLI externally
+pnpm e2e:report                       # browser checks for the HTML report (needs Playwright Chromium)
 ```
 
 Tests import from source via the `@agentyx/core` alias in `vitest.config.ts`, so `pnpm test` does
