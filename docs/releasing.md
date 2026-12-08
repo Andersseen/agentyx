@@ -85,8 +85,26 @@ token itself was not inspected, so the exact reason it stopped working is an inf
 observation. `id-token: write` was already granted, but npm `10.9.9` cannot use OIDC, so the job had
 no other way to authenticate.
 
-The repository-side correction is the Trusted Publishing design above. It is not complete until the
-maintainer action has been taken and a publish has actually succeeded.
+The repository-side correction is the Trusted Publishing design above. On 2026-12-08 the Trusted
+Publishers were added to the three packages and run `48088019070` published `0.28.0` over OIDC. Its
+first two attempts, made before the Trusted Publishers existed, failed with `ENEEDAUTH`, which is
+what a missing or mismatched Trusted Publisher looks like from the job.
+
+A version published this way is not installable at once: npm lists it as *Validating* until its
+automated review finishes, and the registry answers `version not found` meanwhile. `0.28.0` took a
+few minutes. Wait for that before running the checks under "After a release is published".
+
+## Git tags and GitHub releases
+
+The last tags and GitHub releases the workflow created were for `0.13.0` (2026-10-09). The same day
+`@changesets/cli` moved to v3 while the workflow stayed on `changesets/action@v1`. v1 learns what
+was published by reading `New tag:` lines from the CLI's output; CLI v3 does not print them, so
+every later release published to npm without a pushed tag or a GitHub release, and without failing.
+
+The workflow now uses `changesets/action@v2`, the major that pairs with CLI v3 and reads the
+published packages from the `CHANGESETS_OUTPUT` file instead. The `0.28.0` tags and releases were
+created by hand on the merge commit of its release pull request. `0.14.0` to `0.24.0` are on npm
+without them, and `0.25.0` to `0.27.0` were never published.
 
 ## Before handing a release candidate over
 

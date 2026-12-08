@@ -56,13 +56,18 @@ jobs:
       - name: Package smoke test
         run: pnpm smoke:pack
 
+      # changesets/action v2 is the major that pairs with @changesets/cli v3: it reads what was
+      # published from the CLI's CHANGESETS_OUTPUT file. v1 parsed "New tag:" lines from stdout,
+      # which CLI v3 no longer prints, so it published but pushed no tags and created no GitHub
+      # releases.
       - name: Create release pull request or publish
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: pnpm run version-packages
-          publish: pnpm exec changeset publish
-          commit: "chore: release"
-          title: "chore: release"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Deliberately no NPM_TOKEN or NODE_AUTH_TOKEN: the publish authenticates over OIDC.
+          version-script: pnpm run version-packages
+          publish-script: pnpm exec changeset publish
+          commit-message: "chore: release"
+          pr-title: "chore: release"
+          # Keep pushing the version commit and tags with git, as before.
+          push-with-git-cli: true
+        # Deliberately no NPM_TOKEN or NODE_AUTH_TOKEN: the publish authenticates over OIDC. The
+        # GitHub token is the action's `github-token` input, which defaults to the job token.
