@@ -34,6 +34,7 @@ import type {
   InstallPlan,
   McpInstallOperation,
   ObservedFileState,
+  ReleaseOperation,
 } from "./plan.js";
 import type { AdapterRegistry } from "./registry.js";
 
@@ -57,21 +58,19 @@ export interface PlanTargetInstallInput {
   readonly prune?: boolean;
   /** Overwrite files Agentyx does not own instead of reporting them as conflicts. */
   readonly force?: boolean;
-  /**
-   * Every target covered by the surrounding run.
-   *
-   * A file recorded for two providers — the `.agents/skills` directory Codex and
-   * Kimi share — may only be removed when both are part of the run. Defaults to
-   * this target alone, so planning one target in isolation never deletes what
-   * another still relies on.
-   */
-  readonly plannedTargets?: readonly string[];
   readonly registry?: AdapterRegistry;
 }
 
-export interface PlanInstallInput
-  extends Omit<PlanTargetInstallInput, "target" | "plannedTargets"> {
+export interface PlanInstallInput extends Omit<PlanTargetInstallInput, "target"> {
   readonly targets: readonly string[];
+  /**
+   * Targets the manifest still records but the project no longer wants.
+   *
+   * Each is planned with nothing desired and pruning on, in the same run as `targets`, so a file
+   * a retired target shares with a live one is settled once: kept and re-attributed while the live
+   * target wants it, removed when nobody does.
+   */
+  readonly retiredTargets?: readonly string[];
 }
 
 /**
@@ -86,10 +85,29 @@ export interface PlanInstallInput
  * record of writing is a `conflict`, never an `update`, so a skill directory
  * shared with hand-written skills is safe by default.
  *
+ * Planned alone, a target can only speak for itself: a managed file it shares with another
+ * recorded target is released, never deleted. Removing such a file takes a run that covers every
+ * recorded owner, which is what {@link planInstall} settles.
+ *
  * @throws {UnknownAdapterError} when no adapter is registered for the target.
  * @throws {InstallPathError} when the adapter asks for a file outside the directory it owns.
  */
 export async function planTargetInstall(input: PlanTargetInstallInput): Promise<InstallPlan> {
+  const [plan] = settleOwnership([await planTargetCandidates(input)]);
+
+  if (plan === undefined) {
+    throw new MissingInstallTargetsError();
+  }
+
+  return plan;
+}
+
+/**
+ * One target's plan before shared ownership is settled: every managed skill or agent file the
+ * target no longer wants is listed as a removal, whoever else the manifest records for it.
+ * {@link settleOwnership} turns those into real removals or ownership releases.
+ */
+async function planTargetCandidates(input: PlanTargetInstallInput): Promise<InstallPlan> {
   const adapter = (input.registry ?? builtInAdapterRegistry).get(input.target);
   const projectDir = resolve(input.projectDir);
   const skillsPath = adapter.skillsPath(projectDir);
@@ -172,7 +190,6 @@ export async function planTargetInstall(input: PlanTargetInstallInput): Promise<
           adapter,
           projectDir,
           desired: new Set(operations.map((operation) => operation.relativePath)),
-          plannedTargets: new Set(input.plannedTargets ?? [input.target]),
         })),
         ...mcp.deletions,
         ...hookConfig.deletions,
@@ -184,7 +201,6 @@ export async function planTargetInstall(input: PlanTargetInstallInput): Promise<
               projectDir,
               agentsPath,
               desired: new Set(agentOperations.map((op) => op.relativePath)),
-              plannedTargets: new Set(input.plannedTargets ?? [input.target]),
             })),
       ]
     : [];
@@ -201,6 +217,7 @@ export async function planTargetInstall(input: PlanTargetInstallInput): Promise<
     mcpOperations: mcp.operations,
     hookOperations: hookConfig.operations,
     deletions,
+    releases: [],
     unsupportedMcp:
       mcpServers.length > 0 && !adapter.capabilities.mcp.project
         ? mcpServers.map((server) => server.name)
@@ -221,17 +238,113 @@ export async function planTargetInstall(input: PlanTargetInstallInput): Promise<
  * @throws {MissingInstallTargetsError} when no target is supplied.
  */
 export async function planInstall(input: PlanInstallInput): Promise<InstallPlan[]> {
-  const targets = [...new Set(input.targets)];
+  const { retiredTargets, targets: requested, ...shared } = input;
+  const targets = [...new Set(requested)];
+  const retired = [...new Set(retiredTargets ?? [])].filter((target) => !targets.includes(target));
 
-  if (targets.length === 0) {
+  if (targets.length === 0 && retired.length === 0) {
     throw new MissingInstallTargetsError();
   }
 
-  const plans = await Promise.all(
-    targets.map((target) => planTargetInstall({ ...input, target, plannedTargets: targets })),
-  );
+  const plans = await Promise.all([
+    ...targets.map((target) => planTargetCandidates({ ...shared, target })),
+    ...retired.map((target) =>
+      planTargetCandidates({
+        ...shared,
+        target,
+        skills: [],
+        mcpServers: [],
+        hooks: [],
+        agents: [],
+        prune: true,
+      }),
+    ),
+  ]);
 
-  return annotateSharedOperations(plans);
+  return annotateSharedOperations(settleOwnership(plans));
+}
+
+/**
+ * Decides, for every managed skill or agent file some target in the run stopped wanting, whether
+ * the file goes or only its ownership changes.
+ *
+ * Deleting a file and updating who owns it are separate decisions. The owners left after the run
+ * are the recorded owners minus the targets letting go in it, plus any target in the run that
+ * writes the same path:
+ *
+ * - none left — the removal stands, still subject to the hash check that protects edited files;
+ * - some left — the file is needed elsewhere, so the removal becomes a {@link ReleaseOperation}
+ *   and the lock entry is rewritten to the remaining owners without touching the file.
+ *
+ * A recorded owner that is not part of the run keeps its claim: nothing here can tell whether it
+ * still relies on the file. That is also the repair path for a lock an earlier release left naming
+ * a target it had already uninstalled — uninstalling or syncing that target again releases it.
+ */
+function settleOwnership(plans: readonly InstallPlan[]): InstallPlan[] {
+  const lettingGo = new Map<string, Set<string>>();
+  const wanting = new Map<string, Set<string>>();
+  const note = (index: Map<string, Set<string>>, path: string, target: string) => {
+    index.set(path, (index.get(path) ?? new Set<string>()).add(target));
+  };
+
+  for (const plan of plans) {
+    for (const operation of plan.deletions) {
+      if (isOwnedFile(operation)) {
+        note(lettingGo, operation.path, plan.target);
+      }
+    }
+
+    // A path another target in this run writes is wanted, whatever the manifest recorded for it:
+    // a retired target must not take away the file a live target is about to rely on.
+    for (const operation of [...plan.operations, ...plan.agentOperations]) {
+      note(wanting, operation.path, plan.target);
+    }
+  }
+
+  return plans.map((plan) => {
+    const deletions: DeleteOperation[] = [];
+    const releases: ReleaseOperation[] = [...plan.releases];
+
+    for (const operation of plan.deletions) {
+      if (!isOwnedFile(operation)) {
+        deletions.push(operation);
+        continue;
+      }
+
+      const remaining = [
+        ...new Set([
+          ...operation.usedBy.filter(
+            (target) => lettingGo.get(operation.path)?.has(target) !== true,
+          ),
+          ...(wanting.get(operation.path) ?? []),
+        ]),
+      ];
+
+      if (remaining.length === 0) {
+        deletions.push(operation);
+        continue;
+      }
+
+      releases.push({
+        type: "release-ownership",
+        kind: operation.kind,
+        path: operation.path,
+        relativePath: operation.relativePath,
+        skill: operation.skill,
+        ...(operation.agent === undefined ? {} : { agent: operation.agent }),
+        remaining,
+      });
+    }
+
+    return { ...plan, deletions, releases };
+  });
+}
+
+/** A file written whole for one or more targets, as opposed to a provider config Agentyx merges into. */
+function isOwnedFile(
+  operation: DeleteOperation,
+): operation is DeleteOperation & { readonly kind: "skill" | "agent" } {
+  return operation.kind === "skill" || operation.kind === "agent";
 }
 
 /**
@@ -287,14 +400,12 @@ async function planAgentDeletions(input: {
   projectDir: string;
   agentsPath: string;
   desired: ReadonlySet<string>;
-  plannedTargets: ReadonlySet<string>;
 }): Promise<DeleteOperation[]> {
   const entries = input.manifest.entries.filter(
     (entry): entry is AgentManifestEntry =>
       entry.kind === "agent" &&
       entry.targets.includes(input.target) &&
-      !input.desired.has(entry.path) &&
-      entry.targets.every((target) => input.plannedTargets.has(target)),
+      !input.desired.has(entry.path),
   );
   return Promise.all(
     entries.map(async (entry) => {
@@ -883,28 +994,24 @@ interface PlanSkillDeletionsInput {
   readonly projectDir: string;
   /** Project-relative paths this target still wants. */
   readonly desired: ReadonlySet<string>;
-  readonly plannedTargets: ReadonlySet<string>;
 }
 
 /**
- * Proposes removals for managed skill files nothing wants any more.
+ * Lists the managed skill files this target no longer wants.
  *
- * Three conditions have to hold before a path is even considered: the manifest
- * records it, this target is one of the targets it was written for, and every
- * other target it was written for is part of this run. The last one is what
- * stops `--target codex` from deleting the files Kimi shares with it in
+ * Two conditions have to hold before a path is considered: the manifest records it, and this
+ * target is one of the targets it was written for. Whether the file is actually removed is not
+ * decided here — {@link settleOwnership} keeps it while any other recorded target still relies on
+ * it, which is what stops `--target codex` from deleting the files Kimi shares with it in
  * `.agents/skills`.
  */
 async function planSkillDeletions(
   input: PlanSkillDeletionsInput,
 ): Promise<readonly DeleteOperation[]> {
-  const { manifest, adapter, projectDir, desired, plannedTargets } = input;
+  const { manifest, adapter, projectDir, desired } = input;
   const candidates = manifest.entries.filter(
     (entry): entry is SkillManifestEntry =>
-      entry.kind === "skill" &&
-      entry.targets.includes(adapter.id) &&
-      !desired.has(entry.path) &&
-      entry.targets.every((target) => plannedTargets.has(target)),
+      entry.kind === "skill" && entry.targets.includes(adapter.id) && !desired.has(entry.path),
   );
 
   return Promise.all(

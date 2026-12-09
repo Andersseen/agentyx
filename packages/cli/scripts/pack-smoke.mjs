@@ -1,10 +1,21 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  realpath,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { runReleaseRegression } from "./release-regression.mjs";
 
 const repoRoot = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const packages = ["packages/core", "packages/adapters", "packages/cli"];
@@ -824,6 +835,18 @@ await readFile(join(corePackageRoot, "templates", "project-context.md"), "utf8")
 await readFile(join(corePackageRoot, "schema", "agentyx.schema.json"), "utf8");
 await readFile(join(cliPackageRoot, "dist", "index.mjs"), "utf8");
 await readFile(join(adaptersPackageRoot, "dist", "index.mjs"), "utf8");
+
+// The consumer must run the packed artifacts, never the workspace sources they were built from.
+for (const root of [cliPackageRoot, adaptersPackageRoot, corePackageRoot]) {
+  const real = await realpath(root);
+  if (real === repoRoot || real.startsWith(`${repoRoot}${sep}`))
+    throw new Error(`The external consumer resolved a workspace package: ${real}`);
+}
+
+// The defects fixed in 0.28, re-checked against the packed artifacts. The same checks run against
+// published artifacts with `release-regression.mjs --from-npm <version>`.
+for (const line of await runReleaseRegression({ cliEntry, home: fakeHome }))
+  console.log(`ok  ${line}`);
 
 await rm(fakeHome, { recursive: true, force: true });
 console.log(

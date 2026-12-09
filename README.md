@@ -1,7 +1,7 @@
 # Agentyx
 
-Agentyx is a provider-agnostic CLI for giving coding agents the same project-local development
-behavior across Codex, Claude Code, Kimi Code, and Qwen Code.
+Agentyx is a provider-agnostic CLI for giving coding agents the same reviewed, project-local
+configuration across Codex, Claude Code, Kimi Code, and Qwen Code.
 
 You choose composable capability **packs**:
 
@@ -15,9 +15,31 @@ You choose composable capability **packs**:
 
 Packs contribute provider-neutral capabilities:
 
-- **Skills**: installed as native `SKILL.md` files, so agents load relevant instructions on demand.
+- **Skills**: installed as native `SKILL.md` files, which each provider discovers and loads by its
+  own rules.
 - **MCP servers**: configured only when selected and active.
 - **Local tools**: detected and reported by doctor; Agentyx does not auto-install executables.
+
+## What Agentyx does, and what it has not been shown to do
+
+What it does is manage state: one reviewed desired configuration, project-local provider files
+rendered from it, a lock that records exactly what Agentyx owns, conflict protection for everything
+else, frozen restoration, and offline `audit` and `report` views that account for static context in
+bytes.
+
+What has **not** been established, and is not claimed:
+
+- that agents produce more correct work with Agentyx than without it — the one controlled benchmark
+  run so far (v3, 84 runs) did not pass its gate and showed no category of benefit;
+- that Agentyx saves tokens or reduces context use by any amount — sizes are static bytes, and no
+  provider token saving has been measured;
+- that every provider discovers, trusts and activates every installed Skill — generating a file in
+  the right place is not the same as a provider loading it, and current provider versions have not
+  been independently re-verified;
+- that a generated MCP configuration means the server starts, connects or is authorized at runtime.
+
+[docs/compatibility.md](docs/compatibility.md) records what was and was not verified per provider,
+and [the roadmap progress](docs/roadmap/progress.md) records the benchmark and audit results.
 
 ## Packs
 
@@ -469,6 +491,11 @@ unmanaged files still conflict and are never adopted, and the version-1 lock is 
 every change succeeded. It cannot be combined with pack arguments or other overrides. Agentyx does
 not coordinate concurrent installers: run one at a time.
 
+The full sequence is: inspect the dry run, resolve each conflict without blanket `--force`, migrate,
+run an ordinary `sync` (a version-1 lock often still owns files the configuration no longer
+resolves), then `doctor --locked --check`, and only then use `--frozen`. See
+[migrate a version-1 lock](docs/reproducibility.md#migrate-a-version-1-agentyx-lock).
+
 ### Locked comparison and frozen installation
 
 Two opt-in commands use the lock's `resolution` snapshot. Neither is a package manager. For these
@@ -529,8 +556,11 @@ does not touch provider files; use `sync --dry-run` to preview, then `sync` to s
 Agentyx-owned state.
 
 `uninstall` removes everything the manifest records and leaves `.agentyx.json` alone, so the project
-can be reinstalled afterwards. `--target <id>` limits it to one provider; a file two providers share
-in `.agents/skills` is only removed once both are gone.
+can be reinstalled afterwards. `--target <id>` limits it to one provider. A file two providers share
+in `.agents/skills` stays while either still needs it: uninstalling one of them only takes that
+target off the file's lock entry, and the file is removed when its last owner is uninstalled. See
+[targets that share a directory](docs/reproducibility.md#targets-that-share-a-directory), including
+how `sync` repairs a lock written by 0.27 or earlier.
 
 Provider MCP configuration is shared with you, so Agentyx never claims the whole file: pruning and
 uninstalling remove only the server entries Agentyx added, and the file itself is deleted only when

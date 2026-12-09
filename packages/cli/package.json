@@ -1,6 +1,6 @@
 {
   "name": "@agentyx/cli",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "Command-line interface for Agentyx.",
   "type": "module",
   "license": "MIT",
@@ -42,19 +42,22 @@
     "agentyx": "node dist/index.mjs",
     "build": "tsdown src/index.ts --dts --clean",
     "clean": "rm -rf dist",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p e2e/tsconfig.json",
     "report:generate": "node scripts/generate-report-renderer.mjs",
-    "report:check": "node scripts/generate-report-renderer.mjs --check"
+    "report:check": "node scripts/generate-report-renderer.mjs --check",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@agentyx/adapters": "workspace:*",
     "@agentyx/core": "workspace:*",
     "@clack/prompts": "^1.9.0",
-    "@flowview/runtime": "0.2.0",
+    "@flowview/runtime": "0.2.1",
     "commander": "^14.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@flowview/compiler": "0.2.3"
+    "@axe-core/playwright": "4.14.1",
+    "@flowview/compiler": "0.2.3",
+    "@playwright/test": "^1.64.0"
   }
 }

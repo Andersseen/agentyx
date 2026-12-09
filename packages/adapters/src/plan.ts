@@ -66,8 +66,9 @@ export interface InstallOperation {
  * One planned removal of a file Agentyx previously wrote.
  *
  * A removal is only ever proposed for a path the install manifest records, so
- * Agentyx cannot delete a file it did not create — and only when no target left
- * in the project still wants it.
+ * Agentyx cannot delete a file it did not create — and only when every target the
+ * manifest records for it has stopped wanting it. While another recorded target
+ * still relies on the file, the planner proposes a {@link ReleaseOperation} instead.
  */
 export interface DeleteOperation {
   readonly type: "delete-file";
@@ -87,6 +88,27 @@ export interface DeleteOperation {
   readonly observed: ObservedFileState;
   /** Targets the manifest recorded for this file. */
   readonly usedBy: readonly string[];
+}
+
+/**
+ * One planned change of ownership that leaves the file exactly where it is.
+ *
+ * A file recorded for several targets — the `.agents/skills` directory Codex and Kimi Code share —
+ * is still needed while any of them wants it. When one target stops wanting it, the file stays and
+ * only the lock changes: this target is taken off the entry, so the lock keeps naming exactly the
+ * targets that still rely on the file. Nothing is read, written or removed on disk; whether the
+ * file is later deleted is decided when its last owner lets go, under the usual hash check.
+ */
+export interface ReleaseOperation {
+  readonly type: "release-ownership";
+  readonly kind: "skill" | "agent";
+  readonly path: string;
+  readonly relativePath: string;
+  /** The skill the file was generated from, for `skill` entries. */
+  readonly skill: string | undefined;
+  readonly agent?: string;
+  /** Targets the lock still records for the file once this target has let go. Never empty. */
+  readonly remaining: readonly string[];
 }
 
 export interface McpInstallOperation {
@@ -157,6 +179,11 @@ export interface InstallPlan {
   readonly hookOperations: readonly HookInstallOperation[];
   /** Managed files that are no longer wanted. Empty unless pruning was asked for. */
   readonly deletions: readonly DeleteOperation[];
+  /**
+   * Shared files this target no longer wants but another recorded target still does: kept on disk,
+   * with this target removed from their lock entries. Empty unless pruning was asked for.
+   */
+  readonly releases: readonly ReleaseOperation[];
   /** MCP servers that could not be installed into the requested project scope. */
   readonly unsupportedMcp: readonly string[];
   readonly unsupportedAgents: readonly string[];

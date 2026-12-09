@@ -56,7 +56,7 @@ export const PACKS: readonly [Pack, ...Pack[]] = [
   {
     name: "efficiency",
     category: "efficiency",
-    purpose: "Less context and tool overhead without weaker verification.",
+    purpose: "Guidance for focused exploration, output and iteration without weaker verification.",
     includes:
       "Focused exploration and verification Skills, observer hooks, plus optional RTK and codebase-memory.",
     skills: ["concise-output", "targeted-exploration", "verification"],

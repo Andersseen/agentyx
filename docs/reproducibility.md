@@ -87,18 +87,83 @@ edit `resolution.agentyxVersion` manually.
 
 ## Migrate a version-1 Agentyx lock
 
-Version 1 records ownership only. Migrate through a reviewed full-project install, not by editing
-the lock JSON:
+Version 1 records ownership only. Migration is reviewed maintenance, not an automatic upgrade: it is
+a real full-project install whose plan you read first. Do the steps in this order.
 
-```sh
-pnpm exec agentyx install --migrate-lock --dry-run
-pnpm exec agentyx install --migrate-lock
-pnpm exec agentyx doctor --locked --check
-```
+1. **Inspect the dry run.** Nothing is written.
 
-The dry run previews the migration without writes. Existing unmanaged or edited content can still
-conflict; migration does not adopt it. Doctor and uninstall can inspect/use a v1 lock before
-migration.
+   ```sh
+   pnpm exec agentyx install --migrate-lock --dry-run
+   ```
+
+2. **Resolve every conflict it reports, one by one.** A conflict is content Agentyx does not own: a
+   file that predates it, a managed file edited by hand, or an MCP server or hook entry of your own
+   with the same name as one Agentyx defines. Migration does not adopt any of it. Keep your edit
+   under a name of its own, or restore the managed content, then rerun the dry run until it is
+   clean. Do not reach for `--force` to get past this step: it overwrites what the dry run just told
+   you is not Agentyx's.
+
+3. **Migrate the lock.**
+
+   ```sh
+   pnpm exec agentyx install --migrate-lock
+   ```
+
+4. **Run an ordinary sync.** A version-1 lock often still owns files the current configuration no
+   longer resolves — Skills renamed or dropped since it was written. Migration records them; sync is
+   what removes them.
+
+   ```sh
+   pnpm exec agentyx sync --dry-run
+   pnpm exec agentyx sync
+   ```
+
+5. **Verify against the lock.**
+
+   ```sh
+   pnpm exec agentyx doctor --locked --check
+   ```
+
+6. **Only now use frozen operation** (`agentyx install --frozen`) in CI or on other checkouts, after
+   committing the migrated lock.
+
+Doctor and uninstall can read a version-1 lock before migration; `install` and `sync` refuse to
+change the project until step 3 has run.
+
+## Targets that share a directory
+
+Codex and Kimi Code both read `.agents/skills`, so one file there can be owned by both. The lock
+entry's `targets` lists exactly the targets that still rely on the file, and two decisions are kept
+apart:
+
+- **Removing one owner changes ownership, not the file.** `agentyx uninstall --target kimi` leaves
+  the shared files where they are, because Codex still needs them, and rewrites their `targets` to
+  `["codex"]`. The plan reports each as `kept … (still used by: codex)`, and `--json` lists them
+  under `releases`.
+- **Removing the last owner removes the file**, under the usual rule: only while it still holds
+  exactly what Agentyx wrote. An edited file is reported as kept and Agentyx stops recording it.
+
+`--dry-run` shows the same plan the real run applies. A file you added to the shared directory
+yourself is never part of either decision.
+
+### Repairing a lock from 0.27 or earlier
+
+Releases up to 0.27 kept both targets on a shared entry after a targeted uninstall, which then
+blocked the removal when the second target was uninstalled. A lock in that state still says
+`"targets": ["codex", "kimi"]` for files only one of them uses. Nothing is deleted to fix it, and no
+`--force` is involved:
+
+- `agentyx doctor` reports it as `stale_lock_ownership` when the configuration no longer targets
+  one of the recorded owners.
+- `agentyx sync --dry-run`, then `agentyx sync`, corrects the entries to the targets the
+  configuration actually installs for. The files are not rewritten.
+- If the configuration still lists both targets, `sync` reinstalls for both and the lock is right
+  again. To really remove one, run `agentyx uninstall --target <id>` for it again — or take the
+  target out of `.agentyx.json` and sync.
+
+Agentyx cannot tell from the lock alone whether a recorded owner is stale, so it never drops an
+owner that is not part of the run, and never deletes a file while the lock still names another
+owner. Review the dry run as you would any other.
 
 ## Recovery
 

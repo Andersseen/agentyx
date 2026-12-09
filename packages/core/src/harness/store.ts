@@ -140,7 +140,7 @@ export async function recordObservation(
   const valid = harnessObservationSchema.parse(observation);
 
   await mkdir(dirname(file), { recursive: true });
-  await appendFile(file, `${JSON.stringify(valid)}\n`, "utf8");
+  await appendFile(file, serializeObservation(valid), "utf8");
 
   if (valid.event === "session-end" || (await stat(file)).size > COMPACTION_THRESHOLD_BYTES) {
     await compactUsageFile(file);
@@ -152,7 +152,8 @@ export async function recordObservation(
 /**
  * Collapses identical records into one with a `count`, keeps the most recent
  * {@link MAX_RETAINED_SESSIONS} sessions and drops the oldest sessions until the file fits
- * {@link MAX_USAGE_FILE_BYTES}.
+ * {@link MAX_USAGE_FILE_BYTES}, measured as the UTF-8 bytes written. A file an earlier release left
+ * over the cap is brought back under it by the next compaction; no migration is involved.
  */
 export async function compactUsageFile(file: string): Promise<void> {
   const text = await readFile(file, "utf8");
@@ -163,11 +164,34 @@ export async function compactUsageFile(file: string): Promise<void> {
       .map(parseObservationLine)
       .filter((observation) => observation !== undefined),
   );
-  const body = compacted.map((observation) => JSON.stringify(observation)).join("\n");
   const temporary = `${file}.${process.pid}.tmp`;
 
-  await writeFile(temporary, body === "" ? "" : `${body}\n`, "utf8");
+  await writeFile(temporary, compacted.map(serializeObservation).join(""), "utf8");
   await rename(temporary, file);
+}
+
+/**
+ * One observation exactly as it is stored: a JSON line and its newline.
+ *
+ * Appending, compacting and measuring all go through this, so the size the cap is checked against
+ * is the size of the text that reaches the file.
+ */
+export function serializeObservation(observation: HarnessObservation): string {
+  return `${JSON.stringify(observation)}\n`;
+}
+
+/**
+ * The size in bytes a list of observations takes on disk, as UTF-8.
+ *
+ * A string's `length` counts UTF-16 code units, which undercounts every character outside ASCII:
+ * one CJK character is one code unit and three bytes. The limits here are bytes, so the encoded
+ * size is what is measured.
+ */
+export function observationBytes(observations: readonly HarnessObservation[]): number {
+  return observations.reduce(
+    (total, observation) => total + Buffer.byteLength(serializeObservation(observation), "utf8"),
+    0,
+  );
 }
 
 /** Pure part of compaction, exported for tests. */
@@ -226,12 +250,10 @@ export function compactObservations(
       left.timestamp < right.timestamp ? -1 : left.timestamp > right.timestamp ? 1 : 0,
     );
 
-  // Size cap: drop the oldest sessions until the serialized records fit.
-  const sizeOf = (list: readonly HarnessObservation[]): number =>
-    list.reduce((total, observation) => total + JSON.stringify(observation).length + 1, 0);
+  // Size cap: drop the oldest sessions until the stored UTF-8 bytes fit.
   let result = retained;
 
-  while (result.length > 0 && sizeOf(result) > limits.bytes) {
+  while (result.length > 0 && observationBytes(result) > limits.bytes) {
     const oldest = result[0];
 
     if (oldest === undefined) {

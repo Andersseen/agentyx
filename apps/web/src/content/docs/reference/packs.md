@@ -25,7 +25,7 @@ lists exactly those three.
 | `typescript` | language | Strict, modeled and modern TypeScript. |
 | `rust` | language | Idiomatic Rust, safe filesystem work and Cargo checks. |
 | `angular` | framework | Modern Angular architecture, signals and tests. |
-| `efficiency` | efficiency | Less context and tool overhead without weaker verification. |
+| `efficiency` | efficiency | Guidance for focused exploration, output and iteration without weaker verification. |
 | `agentic` | workflow | Planning, debugging, review and substantial agent work. |
 | `testing` | engineering | Choose test levels and keep end-to-end suites stable. |
 | `ui-ux` | design | Make product interfaces clearer, more coherent and easier to verify. |

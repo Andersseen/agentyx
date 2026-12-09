@@ -444,9 +444,11 @@ async function sameAsOnDisk(path: string, content: string): Promise<boolean> {
 /**
  * The manifest as it stands after a run.
  *
- * Three groups make it up: entries this run rewrote, entries it removed (which
- * simply disappear), and everything else, which is carried through untouched so
- * that files left on disk without `prune` stay attributed to Agentyx.
+ * Four groups make it up: entries this run rewrote, entries it removed (which
+ * simply disappear), entries a target released (kept, minus that target), and
+ * everything else, which is carried through untouched so that files left on
+ * disk without `prune` stay attributed to Agentyx. The result is that every
+ * entry names exactly the targets that still rely on its file.
  *
  * A `conflict` contributes nothing — Agentyx wrote nothing, so it claims
  * nothing. A removal that turned out to be a conflict drops its entry instead:
@@ -460,11 +462,19 @@ function nextManifest(
   const plannedTargets = new Set(plans.map((plan) => plan.target));
   const previousByPath = manifestEntriesByPath(previous);
   const removed = new Set<string>();
+  const released = new Map<string, Set<string>>();
   const rewritten = new Map<string, InstallManifestEntry>();
 
   for (const plan of plans) {
     for (const operation of plan.deletions) {
       removed.add(operation.relativePath);
+    }
+
+    for (const operation of plan.releases) {
+      const targets = released.get(operation.relativePath) ?? new Set<string>();
+
+      targets.add(plan.target);
+      released.set(operation.relativePath, targets);
     }
 
     for (const operation of plan.operations) {
@@ -572,7 +582,23 @@ function nextManifest(
   }
 
   const entries = [
-    ...previous.entries.filter((entry) => !removed.has(entry.path) && !rewritten.has(entry.path)),
+    ...previous.entries.flatMap((entry): InstallManifestEntry[] => {
+      if (removed.has(entry.path) || rewritten.has(entry.path)) {
+        return [];
+      }
+
+      const lettingGo = released.get(entry.path);
+
+      if (lettingGo === undefined) {
+        return [entry];
+      }
+
+      // Ownership only: the file is still needed, so its bytes and recorded hash stay as they are
+      // and the entry now names exactly the targets that still rely on it.
+      const targets = entry.targets.filter((target) => !lettingGo.has(target));
+
+      return targets.length === 0 ? [] : [{ ...entry, targets }];
+    }),
     ...rewritten.values(),
   ];
 
