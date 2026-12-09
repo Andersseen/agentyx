@@ -14,7 +14,13 @@ import {
   recommendCapabilities,
   resolveAgentyxConfig,
 } from "@agentyx/core";
-import { autocompleteMultiselect, confirm, isCancel, multiselect } from "@clack/prompts";
+import {
+  autocompleteMultiselect,
+  type CANCEL_SYMBOL,
+  confirm,
+  isCancel,
+  multiselect,
+} from "@clack/prompts";
 import { Command } from "commander";
 import { emit, section, toJson } from "../output.js";
 import { packOptions, targetOptions } from "../prompts.js";
@@ -403,7 +409,7 @@ function renderInitJson(plan: InitPlan, install: InstallReport | undefined): str
   });
 }
 
-async function promptValue<T>(value: Promise<T | symbol>): Promise<T> {
+async function promptValue<T>(value: Promise<T | typeof CANCEL_SYMBOL>): Promise<T> {
   const resolved = await value;
 
   if (isCancel(resolved)) {

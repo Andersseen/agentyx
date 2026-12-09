@@ -21,7 +21,7 @@ import {
   recommendCapabilities,
   resolveAgentyxConfig,
 } from "@agentyx/core";
-import { confirm, isCancel, multiselect } from "@clack/prompts";
+import { type CANCEL_SYMBOL, confirm, isCancel, multiselect } from "@clack/prompts";
 import { Command } from "commander";
 import { emit, toJson } from "../output.js";
 import { targetOptions } from "../prompts.js";
@@ -358,7 +358,10 @@ function usageHint(
   return parts;
 }
 
-async function promptValues<T>(prompt: Promise<T | symbol>, fallback?: T): Promise<T> {
+async function promptValues<T>(
+  prompt: Promise<T | typeof CANCEL_SYMBOL>,
+  fallback?: T,
+): Promise<T> {
   const value = await prompt;
   if (isCancel(value))
     throw new ConfigureCommandError(

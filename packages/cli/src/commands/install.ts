@@ -31,7 +31,7 @@ import {
   resolveAgentyxConfig,
   type SkillRegistry,
 } from "@agentyx/core";
-import { autocompleteMultiselect, isCancel, multiselect } from "@clack/prompts";
+import { autocompleteMultiselect, type CANCEL_SYMBOL, isCancel, multiselect } from "@clack/prompts";
 import { Command } from "commander";
 import { emit, section, toJson } from "../output.js";
 import {
@@ -658,7 +658,7 @@ async function promptManualSelection(input: InstallCommandInput): Promise<Instal
   return { ...input, targets, skills, mcpServers };
 }
 
-async function promptValue<T>(value: Promise<T | symbol>): Promise<T> {
+async function promptValue<T>(value: Promise<T | typeof CANCEL_SYMBOL>): Promise<T> {
   const resolved = await value;
 
   if (isCancel(resolved)) {
