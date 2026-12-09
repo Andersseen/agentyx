@@ -1,5 +1,11 @@
 # @agentyx/adapters
 
+## 0.28.1
+
+### Patch Changes
+
+- @agentyx/core@0.28.1
+
 ## 0.28.0
 
 ### Minor Changes

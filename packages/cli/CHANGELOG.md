@@ -1,5 +1,13 @@
 # @agentyx/cli
 
+## 0.28.1
+
+### Patch Changes
+
+- Update the CLI dependencies @clack/prompts to 1.9.0 and @flowview/runtime to 0.2.1.
+- @agentyx/adapters@0.28.1
+  - @agentyx/core@0.28.1
+
 ## 0.28.0
 
 ### Minor Changes
