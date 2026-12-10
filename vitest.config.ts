@@ -14,6 +14,10 @@ export default defineConfig({
     coverage: {
       reportsDirectory: "coverage",
     },
-    include: ["packages/**/*.test.ts", "apps/web/test/**/*.test.ts"],
+    include: [
+      "packages/**/*.test.ts",
+      "apps/web/test/**/*.test.ts",
+      "evals/provider-runtime/test/**/*.test.ts",
+    ],
   },
 });

@@ -24,6 +24,12 @@ Three real-project pilots ran all six workflows and produced two release-blocker
 independent-operator pilot is pending, so R100-04 is not complete. The 1.0 feature scope is not
 frozen. See [progress](progress.md).
 
+**Current-state note (2026-12-10):** packages are at 0.28.1. The 1.0 promise is now explicitly
+governance-first ([decision](decision-1.0-value-proposition.md)). R100-03's benefit gate is withdrawn
+as a 1.0 requirement, not passed. Current provider runtime evidence exists for all four providers
+([matrix](../../evals/provider-runtime/2026-12-10/matrix.md)). R100-04 still waits on an independent
+operator. See [progress](progress.md).
+
 The [0.22 workflow and usefulness milestone](0.22-workflow-and-usefulness.md) improves everyday
 selection and prepares the next context-aware evaluation. Its automated checks do not replace
 provider trials or real-project pilots.

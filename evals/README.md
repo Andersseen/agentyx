@@ -14,3 +14,6 @@ not receive `creative-web` Skills. Passing proves pack/Skill selection only, nev
 
 When a Skill changes materially, add or update a scenario. The separate measured benchmark is
 documented in [behavior/README.md](behavior/README.md). The semantic suite remains provider-free.
+
+Provider runtime evidence (what current provider CLIs discover, open and use) is separate again:
+see [provider-runtime](provider-runtime/README.md).

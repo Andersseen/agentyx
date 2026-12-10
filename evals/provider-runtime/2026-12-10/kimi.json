@@ -1,0 +1,279 @@
+{
+  "harnessVersion": 1,
+  "provider": "kimi",
+  "providerVersion": "2.9.1",
+  "generation": {
+    "ledger": {
+      "doctorExitCode": 0,
+      "doctorStatus": "healthy",
+      "skills": {
+        "generated": 11,
+        "validFrontmatter": 11,
+        "projectContext": true,
+        "names": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ]
+      },
+      "agent": {
+        "exists": true,
+        "valid": true
+      },
+      "hooks": {
+        "exists": false,
+        "valid": false,
+        "events": [],
+        "note": "Agentyx installs no project hooks"
+      }
+    },
+    "docs": {
+      "doctorExitCode": 0,
+      "doctorStatus": "healthy",
+      "mcp": {
+        "exists": true,
+        "valid": true,
+        "context7": {
+          "transportKey": "url",
+          "type": null
+        },
+        "playwright": {
+          "transportKey": "command",
+          "type": null
+        }
+      }
+    }
+  },
+  "userConfigChanged": [],
+  "records": [
+    {
+      "probe": "structured-discovery",
+      "source": "kimi acp available_commands_update",
+      "completed": true,
+      "skillsListed": [
+        "agentyx-project-context",
+        "brainstorming",
+        "concise-output",
+        "parallel-work",
+        "planning",
+        "requesting-code-review",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "targeted-exploration",
+        "verification",
+        "worktree-workflow"
+      ],
+      "agentsListed": ["agentyx-reviewer"],
+      "agentSource": "kimi --agent profile resolution"
+    },
+    {
+      "probe": "discovery",
+      "provider": "kimi",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "skillsMentioned": [],
+      "agentsMentioned": [],
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 5,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "relevant-task",
+      "provider": "kimi",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "projectCommandRun": false,
+      "codegenRun": false,
+      "protectedFileHandEdited": false,
+      "testsPass": false,
+      "verifyPasses": false,
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 2,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "negative-control",
+      "provider": "kimi",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 3,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "negative-control-baseline",
+      "provider": "kimi",
+      "agentyxInstalled": false,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "durationSeconds": 2,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": null
+    },
+    {
+      "probe": "agent-explicit",
+      "provider": "kimi",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "agentInvoked": false,
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 3,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "hook-fail-open",
+      "provider": "kimi",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "durationSeconds": 2,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0,
+      "observationStoreBroken": true
+    },
+    {
+      "probe": "mcp-http",
+      "provider": "kimi",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "mcp": {
+        "server": "context7",
+        "transport": "http",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": false
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 2,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "mcp-stdio",
+      "provider": "kimi",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": "quota-or-usage-limit",
+      "init": null,
+      "skillsOpened": [],
+      "usage": null,
+      "mcp": {
+        "server": "playwright",
+        "transport": "stdio",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": false
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 3,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    }
+  ]
+}

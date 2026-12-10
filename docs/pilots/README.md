@@ -11,7 +11,12 @@ out of this repository.
 | Angular app | Existing Angular project with its real package scripts | Implementer run done | coding agent / 2026-11-18 | [2026-11 closeout](2026-11-closeout.md) |
 | TypeScript monorepo | Multiple packages with different working directories | Implementer run done | coding agent / 2026-11-18 | [2026-11 closeout](2026-11-closeout.md) |
 
-The independent-operator run uses [operator-package.md](operator-package.md).
+The independent-operator run uses [operator-package.md](operator-package.md). As of 2026-12-10 it
+has **not** been run: no human operator result exists, and R100-04 stays pending on it.
+
+Current provider discovery, activation and trust evidence (all four providers) is in the
+[provider runtime matrix](../../evals/provider-runtime/2026-12-10/matrix.md). It supersedes nothing
+here: the November rows remain the historical pilot record.
 
 ## Record for each pilot
 

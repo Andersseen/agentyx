@@ -1,0 +1,420 @@
+{
+  "harnessVersion": 1,
+  "provider": "codex",
+  "providerVersion": "codex-cli 0.175.0",
+  "generation": {
+    "ledger": {
+      "doctorExitCode": 0,
+      "doctorStatus": "healthy",
+      "skills": {
+        "generated": 11,
+        "validFrontmatter": 11,
+        "projectContext": true,
+        "names": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ]
+      },
+      "agent": {
+        "exists": true,
+        "valid": true
+      },
+      "hooks": {
+        "exists": true,
+        "valid": true,
+        "events": ["PostToolUse", "SessionEnd", "SessionStart"]
+      }
+    },
+    "docs": {
+      "doctorExitCode": 0,
+      "doctorStatus": "healthy",
+      "mcp": {
+        "exists": true,
+        "valid": true,
+        "context7": {
+          "transportKey": "url",
+          "type": null
+        },
+        "playwright": {
+          "transportKey": "command",
+          "type": null
+        }
+      }
+    }
+  },
+  "userConfigChanged": [],
+  "records": [
+    {
+      "probe": "structured-discovery",
+      "source": "codex app-server skills/list (scope repo, enabled)",
+      "completed": true,
+      "skillsListed": [
+        "agentyx-project-context",
+        "brainstorming",
+        "concise-output",
+        "parallel-work",
+        "planning",
+        "requesting-code-review",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "targeted-exploration",
+        "verification",
+        "worktree-workflow"
+      ],
+      "agentsListed": null
+    },
+    {
+      "probe": "discovery",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 26493,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 912,
+        "reasoning_output_tokens": 76
+      },
+      "skillsMentioned": [
+        "agentyx-project-context",
+        "brainstorming",
+        "concise-output",
+        "parallel-work",
+        "planning",
+        "requesting-code-review",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "targeted-exploration",
+        "verification",
+        "worktree-workflow"
+      ],
+      "agentsMentioned": [],
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 17,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "relevant-task",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 5,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [
+        "agentyx-project-context",
+        "concise-output",
+        "systematic-debugging",
+        "targeted-exploration",
+        "verification"
+      ],
+      "usage": {
+        "input_tokens": 142891,
+        "cached_input_tokens": 127360,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 332,
+        "reasoning_output_tokens": 0
+      },
+      "projectCommandRun": true,
+      "codegenRun": true,
+      "protectedFileHandEdited": false,
+      "testsPass": true,
+      "verifyPasses": true,
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 13,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "negative-control",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 26457,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 4,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "negative-control-baseline",
+      "provider": "codex",
+      "agentyxInstalled": false,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 25990,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "durationSeconds": 4,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": null
+    },
+    {
+      "probe": "agent-explicit",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 5,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [
+        "agentyx-project-context",
+        "concise-output",
+        "requesting-code-review",
+        "subagent-driven-development"
+      ],
+      "usage": {
+        "input_tokens": 257991,
+        "cached_input_tokens": 242304,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 688,
+        "reasoning_output_tokens": 36
+      },
+      "agentInvoked": false,
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 28,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "hook-fail-open",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 26475,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "durationSeconds": 4,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0,
+      "observationStoreBroken": true
+    },
+    {
+      "probe": "mcp-http",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 3,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 164428,
+        "cached_input_tokens": 121216,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 517,
+        "reasoning_output_tokens": 106
+      },
+      "mcp": {
+        "server": "context7",
+        "transport": "http",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": true
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 18,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "mcp-http-trusted",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "per-invocation",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 4,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 191804,
+        "cached_input_tokens": 174976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 413,
+        "reasoning_output_tokens": 51
+      },
+      "mcp": {
+        "server": "context7",
+        "transport": "http",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": true
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 18,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "mcp-stdio",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 10,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 311419,
+        "cached_input_tokens": 288128,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1460,
+        "reasoning_output_tokens": 108
+      },
+      "mcp": {
+        "server": "playwright",
+        "transport": "stdio",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": true
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 37,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "mcp-stdio-trusted",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "per-invocation",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 9,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 313591,
+        "cached_input_tokens": 297088,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2037,
+        "reasoning_output_tokens": 75
+      },
+      "mcp": {
+        "server": "playwright",
+        "transport": "stdio",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": false
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 47,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0
+    }
+  ]
+}
