@@ -1,0 +1,288 @@
+{
+  "harnessVersion": 1,
+  "provider": "codex",
+  "providerVersion": "codex-cli 0.175.0",
+  "generation": {
+    "ledger": {
+      "doctorExitCode": 0,
+      "doctorStatus": "healthy",
+      "skills": {
+        "generated": 11,
+        "validFrontmatter": 11,
+        "projectContext": true,
+        "names": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ]
+      },
+      "agent": {
+        "exists": true,
+        "valid": true
+      },
+      "hooks": {
+        "exists": true,
+        "valid": true,
+        "events": ["PostToolUse", "SessionEnd", "SessionStart"]
+      }
+    }
+  },
+  "userConfigChanged": [],
+  "records": [
+    {
+      "probe": "structured-discovery",
+      "source": "codex app-server skills/list (scope repo, enabled)",
+      "completed": true,
+      "skillsListed": [
+        "agentyx-project-context",
+        "brainstorming",
+        "concise-output",
+        "parallel-work",
+        "planning",
+        "requesting-code-review",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "targeted-exploration",
+        "verification",
+        "worktree-workflow"
+      ],
+      "agentsListed": null
+    },
+    {
+      "probe": "negative-control",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 26448,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 4,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0,
+      "repetition": 1
+    },
+    {
+      "probe": "negative-control-baseline",
+      "provider": "codex",
+      "agentyxInstalled": false,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 25982,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "durationSeconds": 3,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": null,
+      "repetition": 1
+    },
+    {
+      "probe": "negative-control-baseline",
+      "provider": "codex",
+      "agentyxInstalled": false,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 25990,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "durationSeconds": 3,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": null,
+      "repetition": 2
+    },
+    {
+      "probe": "negative-control",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 26466,
+        "cached_input_tokens": 7040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 4,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0,
+      "repetition": 2
+    },
+    {
+      "probe": "negative-control",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 26466,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 5,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0,
+      "repetition": 3
+    },
+    {
+      "probe": "negative-control-baseline",
+      "provider": "codex",
+      "agentyxInstalled": false,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 25990,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "durationSeconds": 4,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": null,
+      "repetition": 3
+    },
+    {
+      "probe": "negative-control-baseline",
+      "provider": "codex",
+      "agentyxInstalled": false,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 25982,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "durationSeconds": 3,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": null,
+      "repetition": 4
+    },
+    {
+      "probe": "negative-control",
+      "provider": "codex",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 0,
+      "completed": true,
+      "model": null,
+      "toolCallCount": 0,
+      "providerError": null,
+      "init": null,
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 26457,
+        "cached_input_tokens": 14720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 4,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": true
+      },
+      "syncExitCode": 0,
+      "repetition": 4
+    }
+  ]
+}

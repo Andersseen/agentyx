@@ -1,0 +1,552 @@
+{
+  "harnessVersion": 1,
+  "provider": "qwen",
+  "providerVersion": "0.29.8",
+  "generation": {
+    "ledger": {
+      "doctorExitCode": 0,
+      "doctorStatus": "warnings",
+      "skills": {
+        "generated": 11,
+        "validFrontmatter": 11,
+        "projectContext": true,
+        "names": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ]
+      },
+      "agent": {
+        "exists": true,
+        "valid": true
+      },
+      "hooks": {
+        "exists": true,
+        "valid": true,
+        "events": ["PostToolUse", "SessionEnd", "SessionStart"]
+      }
+    },
+    "docs": {
+      "doctorExitCode": 0,
+      "doctorStatus": "warnings",
+      "mcp": {
+        "exists": true,
+        "valid": true,
+        "context7": {
+          "transportKey": "httpUrl",
+          "type": null
+        },
+        "playwright": {
+          "transportKey": "command",
+          "type": null
+        }
+      }
+    }
+  },
+  "userConfigChanged": [],
+  "records": [
+    {
+      "probe": "discovery",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ],
+        "agentyxAgentsListed": ["agentyx-reviewer"],
+        "mcpServers": []
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "skillsMentioned": [],
+      "agentsMentioned": [],
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 2,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "relevant-task",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ],
+        "agentyxAgentsListed": ["agentyx-reviewer"],
+        "mcpServers": []
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "projectCommandRun": false,
+      "codegenRun": false,
+      "protectedFileHandEdited": false,
+      "testsPass": false,
+      "verifyPasses": false,
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "negative-control",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ],
+        "agentyxAgentsListed": ["agentyx-reviewer"],
+        "mcpServers": []
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 2,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "negative-control-baseline",
+      "provider": "qwen",
+      "agentyxInstalled": false,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [],
+        "agentyxAgentsListed": [],
+        "mcpServers": []
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": false,
+        "folderUntrusted": false
+      },
+      "syncExitCode": null
+    },
+    {
+      "probe": "agent-explicit",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ],
+        "agentyxAgentsListed": ["agentyx-reviewer"],
+        "mcpServers": []
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "agentInvoked": false,
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "hook-fail-open",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "agentyx-project-context",
+          "brainstorming",
+          "concise-output",
+          "parallel-work",
+          "planning",
+          "requesting-code-review",
+          "subagent-driven-development",
+          "systematic-debugging",
+          "targeted-exploration",
+          "verification",
+          "worktree-workflow"
+        ],
+        "agentyxAgentsListed": ["agentyx-reviewer"],
+        "mcpServers": []
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0,
+      "observationStoreBroken": true
+    },
+    {
+      "probe": "mcp-http",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "angular-architecture",
+          "angular-modern",
+          "angular-signals",
+          "angular-testing",
+          "concise-output",
+          "e2e-testing",
+          "flaky-tests",
+          "targeted-exploration",
+          "test-doubles",
+          "test-strategy",
+          "verification"
+        ],
+        "agentyxAgentsListed": [],
+        "mcpServers": [
+          {
+            "name": "context7",
+            "status": "disconnected"
+          },
+          {
+            "name": "playwright",
+            "status": "disconnected"
+          }
+        ]
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "mcp": {
+        "server": "context7",
+        "transport": "http",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": false
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "mcp-http-trusted",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "per-invocation",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "angular-architecture",
+          "angular-modern",
+          "angular-signals",
+          "angular-testing",
+          "concise-output",
+          "e2e-testing",
+          "flaky-tests",
+          "targeted-exploration",
+          "test-doubles",
+          "test-strategy",
+          "verification"
+        ],
+        "agentyxAgentsListed": [],
+        "mcpServers": [
+          {
+            "name": "context7",
+            "status": "disconnected"
+          },
+          {
+            "name": "playwright",
+            "status": "disconnected"
+          }
+        ]
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "mcp": {
+        "server": "context7",
+        "transport": "http",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": false
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "mcp-stdio",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "none",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "angular-architecture",
+          "angular-modern",
+          "angular-signals",
+          "angular-testing",
+          "concise-output",
+          "e2e-testing",
+          "flaky-tests",
+          "targeted-exploration",
+          "test-doubles",
+          "test-strategy",
+          "verification"
+        ],
+        "agentyxAgentsListed": [],
+        "mcpServers": [
+          {
+            "name": "context7",
+            "status": "disconnected"
+          },
+          {
+            "name": "playwright",
+            "status": "disconnected"
+          }
+        ]
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "mcp": {
+        "server": "playwright",
+        "transport": "stdio",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": false
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    },
+    {
+      "probe": "mcp-stdio-trusted",
+      "provider": "qwen",
+      "agentyxInstalled": true,
+      "trustMode": "per-invocation",
+      "exitCode": 1,
+      "completed": false,
+      "model": "qwen3.8-max",
+      "toolCallCount": 0,
+      "providerError": "model-access-denied",
+      "init": {
+        "agentyxSkillsListed": null,
+        "agentyxSkillsAsSlashCommands": [
+          "angular-architecture",
+          "angular-modern",
+          "angular-signals",
+          "angular-testing",
+          "concise-output",
+          "e2e-testing",
+          "flaky-tests",
+          "targeted-exploration",
+          "test-doubles",
+          "test-strategy",
+          "verification"
+        ],
+        "agentyxAgentsListed": [],
+        "mcpServers": [
+          {
+            "name": "context7",
+            "status": "disconnected"
+          },
+          {
+            "name": "playwright",
+            "status": "disconnected"
+          }
+        ]
+      },
+      "skillsOpened": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "mcp": {
+        "server": "playwright",
+        "transport": "stdio",
+        "calls": 0,
+        "successfulCalls": 0,
+        "answerCorrect": false
+      },
+      "observations": {
+        "present": false
+      },
+      "durationSeconds": 1,
+      "notices": {
+        "projectHooksNotApproved": true,
+        "folderUntrusted": false
+      },
+      "syncExitCode": 0
+    }
+  ]
+}

@@ -10,6 +10,25 @@ The authoritative version of this page is
 [`docs/compatibility.md`](https://github.com/Andersseen/agentyx/blob/main/docs/compatibility.md) in
 the repository, which also records what was **not** verified.
 
+## Runtime evidence
+
+Rendering a file correctly is not the same as a provider using it. On 2026-12-10, fresh headless
+sessions with Agentyx 0.28.1 showed the following:
+
+- **All four providers listed the installed Skills:** Codex 0.175.0, Claude Code 2.1.337,
+  Kimi Code 2.9.1 and Qwen Code 0.29.8.
+- **Codex and Claude Code opened them.** Both read Skill bodies, including the project-context
+  Skill, on a task that called for it. Neither opened one on an unrelated question.
+- **Kimi Code and Qwen Code were not tested past discovery.** Their accounts could not run a model
+  turn (quota and model access).
+- **Project MCP, hooks and agents follow each provider's trust rules.** Claude Code ran all three,
+  with MCP tools allowed per invocation. Codex loads none of them without persisted project trust.
+  Qwen Code skips unapproved project hooks.
+
+None of this shows that agents produce better work. The full matrix, the trust notes and the
+blockers are in
+[`evals/provider-runtime`](https://github.com/Andersseen/agentyx/tree/main/evals/provider-runtime).
+
 ## MCP rendering
 
 Agentyx's MCP model has two transports (`stdio`, `http`) and values that are environment

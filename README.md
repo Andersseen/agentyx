@@ -34,12 +34,17 @@ What has **not** been established, and is not claimed:
 - that Agentyx saves tokens or reduces context use by any amount — sizes are static bytes, and no
   provider token saving has been measured;
 - that every provider discovers, trusts and activates every installed Skill — generating a file in
-  the right place is not the same as a provider loading it, and current provider versions have not
-  been independently re-verified;
+  the right place is not the same as a provider loading it. Current runs saw all four providers
+  *list* the installed Skills, but only Codex and Claude Code were observed *opening* them, and
+  project MCP, hooks and agents depend on each provider's trust rules;
 - that a generated MCP configuration means the server starts, connects or is authorized at runtime.
 
-[docs/compatibility.md](docs/compatibility.md) records what was and was not verified per provider,
-and [the roadmap progress](docs/roadmap/progress.md) records the benchmark and audit results.
+Agentyx 1.0 deliberately promises governance (reviewed state, ownership, reproduction, honest
+inspection), not model improvement: see [the value decision](docs/roadmap/decision-1.0-value-proposition.md).
+The [provider runtime matrix](evals/provider-runtime/2026-12-10/matrix.md) records what each current
+provider was observed to discover, open and use. [docs/compatibility.md](docs/compatibility.md)
+records rendering rules and trust behavior, and [the roadmap progress](docs/roadmap/progress.md)
+records the benchmark (v3, failed gate) and audit results.
 
 ## Packs
 

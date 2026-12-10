@@ -825,3 +825,65 @@ for 1.0, with no P0, one P1 and seven P2 findings. Every actionable finding was 
   Agentyx 17/21; Claude 21/21 in both; no benefit category; no critical failure). R100-03 and
   R100-04 remain pending, the 1.0 scope is not frozen, and Agentyx is not declared 1.0-ready. The
   next dedicated development is current provider activation and behavioral-value evidence.
+
+## Provider and behavioral evidence closeout (evidence; not a feature)
+
+Branch `eval/provider-evidence-closeout`, starting `main` `a9b4f28`, packages `0.28.1` (published
+`0.28.1` matches source; no pending Changesets). Purpose: independent-audit findings AGX-AUD-007 and
+AGX-AUD-008, and the independent-operator requirement. AGX-AUD-001…006 were re-confirmed rather than
+reworked: the shared-owner uninstall, graph JSON, UTF-8 observation cap and report tests pass, and
+`pnpm audit --prod` reports 0 advisories. Release run `48374576773` published 0.28.1 with tags.
+
+Provider runtime evidence ([matrix](../../evals/provider-runtime/2026-12-10/matrix.md),
+[summary](../../evals/provider-runtime/2026-12-10/summary.md), [harness](../../evals/provider-runtime/README.md)):
+
+- CLIs updated or installed at user level from official npm packages: Codex 0.175.0, Claude Code
+  2.1.337, Kimi Code 2.9.1, Qwen Code 0.29.8 (new). Fresh headless sessions, disposable Git
+  fixtures, packed candidate. No trust was persisted, and user config hashes were unchanged.
+- **Skill discovery verified for all four**, through structured provider lists: Codex app-server
+  `skills/list`, Claude init, Kimi ACP commands, Qwen init slash commands. Codex and Kimi were
+  listed without any model call.
+- **Skill body opened, project context used, constraint kept: verified for Codex and Claude Code.**
+  Both opened `agentyx-project-context` on the relevant task, ran the configured command, and
+  regenerated instead of hand-editing. Neither opened a Skill on the negative control. This is the
+  first current evidence that Codex opens the project-context Skill.
+- Claude Code: agent invoked on request; hooks ran (lifecycle plus PostToolUse `mcp-used`),
+  metadata-only and fail-open; HTTP (context7) and stdio (Playwright) MCP tool calls succeeded
+  with per-invocation tool permission. The servers connected without approval, but tool calls were
+  refused until allowed.
+- Codex 0.175: project `.codex/` MCP, hooks and agents do not load without persisted
+  `codex exec --trust`, and the per-invocation `-c` override is ignored. Not granted, so those
+  cells are `unknown`. Codex answered the MCP prompts by calling the services with curl and Python;
+  the answers were correct but are not counted as MCP evidence.
+- Kimi Code: model turns blocked by an exhausted monthly quota. Qwen Code: every configured model
+  returned `403 Access to model denied`, and project hooks were refused until approved
+  interactively. Both are recorded as `unavailable`, with the exact blocker.
+- Provider-reported context, 4 alternating pairs: Codex `input_tokens` +458…+484 with this
+  configuration (a resident cost), Claude not distinguishable from about 2.7k run-to-run
+  variation. No token saving was observed or claimed.
+- Harness defects found and fixed before the final records: Codex reads several Skills in one
+  brace-expanded `cat`, and Qwen and Kimi report errors outside the stream. The affected providers
+  were rerun.
+- Observation gap (documented, not changed): the observer records Skill use only for built-in
+  catalog Skills, so the generated `agentyx-project-context` Skill is not recorded even on Claude.
+  Doctor never reports it as unused.
+
+Decisions:
+
+- **1.0 promise: governance first** ([decision](decision-1.0-value-proposition.md)). Behavioral and
+  token benefits are deliberately unclaimed. The R100-03 benefit gate is **withdrawn as a 1.0
+  requirement, not passed**, and the 1.0 gate table was changed in the open. Benchmark v3 stays as
+  recorded (84 valid runs; Codex 18/21 → 17/21; Claude 21/21 both; gate failed). No new behavioral
+  study was run.
+- **AGX-AUD-008:** closed as a claims and positioning decision. Correctness improvement and token
+  savings remain unproven.
+- **AGX-AUD-007:** current, dated evidence exists for every provider at the level each one
+  reached. Claims are narrowed to match: README, compatibility and site say all four *list*
+  Skills and only Codex and Claude Code were observed *opening* them. Kimi and Qwen activation,
+  and Codex trusted-project MCP/hooks/agents, remain open and externally blocked.
+- **R100-03:** closed by the governance-first decision (gate not passed; requirement withdrawn).
+- **R100-04:** **pending.** The three pilots and current discovery for every provider exist. The
+  independent-operator run has not happened: the package was updated to the published 0.28.1, and
+  no human result exists. The 1.0 scope is not frozen and Agentyx is not declared 1.0-ready.
+
+No product behavior changed: no Changeset.
