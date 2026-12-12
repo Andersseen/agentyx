@@ -37,10 +37,10 @@ importers:
     dependencies:
       '@analogjs/content':
         specifier: 2.9.2
-        version: 2.9.2(39570ece58b628e43b6bb50c9151e90d)
+        version: 2.9.2(b583175b538d15f99c4f1cbaabfaf69e)
       '@analogjs/router':
         specifier: 2.9.2
-        version: 2.9.2(@analogjs/content@2.9.2(39570ece58b628e43b6bb50c9151e90d))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
+        version: 2.9.2(@analogjs/content@2.9.2(b583175b538d15f99c4f1cbaabfaf69e))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))
       '@angular/animations':
         specifier: 21.2.27
         version: 21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))
@@ -73,7 +73,7 @@ importers:
         version: 21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       '@doqs/analog':
         specifier: 0.11.0
-        version: 0.11.0(da117ffd2e9f37ca48057edbedf7a3e3)
+        version: 0.11.0(0ff9df785f4903e54e8caa96af64b427)
       '@voltui/components':
         specifier: 1.3.3
         version: 1.3.3(c4b80484a82b1859caadd49e9804bb84)
@@ -87,14 +87,14 @@ importers:
         specifier: 0.2.0
         version: 0.2.0(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))
       marked:
-        specifier: ^18.1.2
-        version: 18.1.2
+        specifier: ^18.4.1
+        version: 18.4.1
       marked-gfm-heading-id:
         specifier: ^4.1.3
-        version: 4.1.4(marked@18.1.2)
+        version: 4.1.4(marked@18.4.1)
       marked-mangle:
         specifier: ^1.1.14
-        version: 1.1.14(marked@18.1.2)
+        version: 1.1.14(marked@18.4.1)
       prismjs:
         specifier: ^1.29.0
         version: 1.30.0
@@ -107,7 +107,7 @@ importers:
     devDependencies:
       '@analogjs/platform':
         specifier: 2.9.2
-        version: 2.9.2(@angular/build@21.2.32(b24aa1f739f7c3043cf281e59400f332))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@parcel/watcher@2.6.0)(marked-gfm-heading-id@4.1.4(marked@18.1.2))(marked-highlight@2.2.4(marked@18.1.2))(marked-mangle@1.1.14(marked@18.1.2))(marked@18.1.2)(prismjs@1.30.0)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))
+        version: 2.9.2(@angular/build@21.2.32(b24aa1f739f7c3043cf281e59400f332))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@parcel/watcher@2.6.0)(marked-gfm-heading-id@4.1.4(marked@18.4.1))(marked-highlight@2.2.4(marked@18.4.1))(marked-mangle@1.1.14(marked@18.4.1))(marked@18.4.1)(prismjs@1.30.0)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))
       '@analogjs/vite-plugin-angular':
         specifier: 2.9.2
         version: 2.9.2(@angular/build@21.2.32(b24aa1f739f7c3043cf281e59400f332))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))
@@ -128,7 +128,7 @@ importers:
         version: 26.6.5
       marked-highlight:
         specifier: ^2.2.3
-        version: 2.2.4(marked@18.1.2)
+        version: 2.2.4(marked@18.4.1)
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -3265,6 +3265,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globby@16.2.4:
     resolution: {integrity: sha512-c8B/VNLmxRcmqqenRA9t+9IyOjf9+V6lTxPaUJLqOCONdQkWZ0ETYgX0qbtJqPsgCNusT9MZ5Jeidw8Eb9tn2g==}
@@ -3683,8 +3684,8 @@ packages:
     peerDependencies:
       marked: '>=4 <19'
 
-  marked@18.1.2:
-    resolution: {integrity: sha512-DfOnvLAQ6WYeWxWO1u4RyFOeqyHup6dks5PPqnoFiooU7ipRvidO/2j8plhAHIiZg574E9ZlzSjUiPMLAzFkgg==}
+  marked@18.4.1:
+    resolution: {integrity: sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -4878,34 +4879,34 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@analogjs/content@2.9.2(39570ece58b628e43b6bb50c9151e90d)':
+  '@analogjs/content@2.9.2(b583175b538d15f99c4f1cbaabfaf69e)':
     dependencies:
       '@angular/common': 21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
       '@angular/core': 21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)
       '@angular/platform-browser': 21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))
       '@angular/router': 21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       front-matter: 4.0.2
-      marked: 18.1.2
-      marked-gfm-heading-id: 4.1.4(marked@18.1.2)
-      marked-highlight: 2.2.4(marked@18.1.2)
-      marked-mangle: 1.1.14(marked@18.1.2)
+      marked: 18.4.1
+      marked-gfm-heading-id: 4.1.4(marked@18.4.1)
+      marked-highlight: 2.2.4(marked@18.4.1)
+      marked-mangle: 1.1.14(marked@18.4.1)
       prismjs: 1.30.0
       rxjs: 7.8.2
       tslib: 2.9.1
 
-  '@analogjs/platform@2.9.2(@angular/build@21.2.32(b24aa1f739f7c3043cf281e59400f332))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@parcel/watcher@2.6.0)(marked-gfm-heading-id@4.1.4(marked@18.1.2))(marked-highlight@2.2.4(marked@18.1.2))(marked-mangle@1.1.14(marked@18.1.2))(marked@18.1.2)(prismjs@1.30.0)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))':
+  '@analogjs/platform@2.9.2(@angular/build@21.2.32(b24aa1f739f7c3043cf281e59400f332))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@parcel/watcher@2.6.0)(marked-gfm-heading-id@4.1.4(marked@18.4.1))(marked-highlight@2.2.4(marked@18.4.1))(marked-mangle@1.1.14(marked@18.4.1))(marked@18.4.1)(prismjs@1.30.0)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
       '@analogjs/vite-plugin-angular': 2.9.2(@angular/build@21.2.32(b24aa1f739f7c3043cf281e59400f332))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))
       '@analogjs/vite-plugin-nitro': 2.9.2(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@parcel/watcher@2.6.0)(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))
-      marked: 18.1.2
-      marked-gfm-heading-id: 4.1.4(marked@18.1.2)
-      marked-mangle: 1.1.14(marked@18.1.2)
+      marked: 18.4.1
+      marked-gfm-heading-id: 4.1.4(marked@18.4.1)
+      marked-mangle: 1.1.14(marked@18.4.1)
       nitropack: 2.13.4(@parcel/watcher@2.6.0)(oxc-parser@0.121.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3))(rolldown@1.2.13)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))
       oxc-parser: 0.121.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       vite: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1)
       vitefu: 1.1.3(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.3)(terser@5.51.2)(yaml@2.9.1))
     optionalDependencies:
-      marked-highlight: 2.2.4(marked@18.1.2)
+      marked-highlight: 2.2.4(marked@18.4.1)
       prismjs: 1.30.0
     transitivePeerDependencies:
       - '@angular-devkit/build-angular'
@@ -4951,9 +4952,9 @@ snapshots:
       - webpack
       - xml2js
 
-  '@analogjs/router@2.9.2(@analogjs/content@2.9.2(39570ece58b628e43b6bb50c9151e90d))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))':
+  '@analogjs/router@2.9.2(@analogjs/content@2.9.2(b583175b538d15f99c4f1cbaabfaf69e))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/router@21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))':
     dependencies:
-      '@analogjs/content': 2.9.2(39570ece58b628e43b6bb50c9151e90d)
+      '@analogjs/content': 2.9.2(b583175b538d15f99c4f1cbaabfaf69e)
       '@angular/core': 21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)
       '@angular/router': 21.2.27(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       tslib: 2.9.1
@@ -5494,9 +5495,9 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
-  '@doqs/analog@0.11.0(da117ffd2e9f37ca48057edbedf7a3e3)':
+  '@doqs/analog@0.11.0(0ff9df785f4903e54e8caa96af64b427)':
     dependencies:
-      '@analogjs/content': 2.9.2(39570ece58b628e43b6bb50c9151e90d)
+      '@analogjs/content': 2.9.2(b583175b538d15f99c4f1cbaabfaf69e)
       '@angular/common': 21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
       '@angular/core': 21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)
       '@angular/platform-browser': 21.2.27(@angular/animations@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@21.2.27(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@21.2.27(@angular/compiler@21.2.27)(rxjs@7.8.2)(zone.js@0.15.1))
@@ -7743,20 +7744,20 @@ snapshots:
       '@babel/types': 7.29.8
       source-map-js: 1.2.2
 
-  marked-gfm-heading-id@4.1.4(marked@18.1.2):
+  marked-gfm-heading-id@4.1.4(marked@18.4.1):
     dependencies:
       github-slugger: 2.0.0
-      marked: 18.1.2
+      marked: 18.4.1
 
-  marked-highlight@2.2.4(marked@18.1.2):
+  marked-highlight@2.2.4(marked@18.4.1):
     dependencies:
-      marked: 18.1.2
+      marked: 18.4.1
 
-  marked-mangle@1.1.14(marked@18.1.2):
+  marked-mangle@1.1.14(marked@18.4.1):
     dependencies:
-      marked: 18.1.2
+      marked: 18.4.1
 
-  marked@18.1.2: {}
+  marked@18.4.1: {}
 
   merge2@1.4.1: {}
 
