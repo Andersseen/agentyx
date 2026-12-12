@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@flowview/compiler": "0.2.3",
-    "@playwright/test": "^1.64.0"
+    "@flowview/compiler": "0.2.4",
+    "@playwright/test": "^1.65.2"
   }
 }
