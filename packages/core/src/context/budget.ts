@@ -5,10 +5,7 @@ import type { ContextBudget } from "../config/schema.js";
  * here reads a file, and a size that could not be determined stays `unknown` instead of passing.
  */
 export type BudgetMetric =
-  | "catalogBytes"
-  | "skillBodyBytes"
-  | "totalSkillBodyBytes"
-  | "residentInstructionBytes";
+  "catalogBytes" | "skillBodyBytes" | "totalSkillBodyBytes" | "residentInstructionBytes";
 
 /**
  * `expected` is what the configuration resolves to, `installed` is what is on disk now, and
