@@ -67,7 +67,11 @@ describe("agentyx mcp show", () => {
 
 describe("mcp command wiring", () => {
   it("declares list, show and serve", () => {
-    expect(createMcpCommand().commands.map((command) => command.name())).toEqual(["list", "show", "serve"]);
+    expect(createMcpCommand().commands.map((command) => command.name())).toEqual([
+      "list",
+      "show",
+      "serve",
+    ]);
   });
 
   it("is registered on the agentyx program", () => {
