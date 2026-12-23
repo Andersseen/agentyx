@@ -17,6 +17,7 @@ import { doctorExitCode, renderDoctorReport, runDoctorCommand } from "../src/com
 import { type InstallCommandInput, runInstallCommand } from "../src/commands/install.js";
 import { runSyncCommand } from "../src/commands/sync.js";
 import { cliVersion } from "../src/version.js";
+import { runCli } from "./cli-runner.js";
 
 const V1_FIXTURE = fileURLToPath(new URL("./fixtures/lock-v1", import.meta.url));
 const LOCK = ".agentyx.lock.json";
@@ -244,25 +245,11 @@ describe("doctor --locked", () => {
     expect(renderDoctorReport(report, false)).not.toMatch(/sha256/);
   });
 
-  it("rejects --hook with --locked", async () => {
-    const { createDoctorCommand } = await import("../src/commands/doctor.js");
-    const previous = process.exitCode;
-    const written: string[] = [];
-    const original = process.stderr.write.bind(process.stderr);
-    process.stderr.write = ((chunk: string) => {
-      written.push(String(chunk));
-      return true;
-    }) as typeof process.stderr.write;
+  it("rejects --hook with --locked without failing the session that ran it", async () => {
+    const result = await runCli(["doctor", "--hook", "--locked"], dir);
 
-    try {
-      await createDoctorCommand().parseAsync(["node", "doctor", "--hook", "--locked"]);
-    } finally {
-      process.stderr.write = original;
-    }
-
-    expect(process.exitCode).toBe(1);
-    expect(written.join("")).toMatch(/cannot be combined with --locked/);
-    process.exitCode = previous;
+    expect(result.exitCode).toBe(0);
+    expect(result.stderr).toMatch(/cannot be combined with --locked/);
   });
 });
 

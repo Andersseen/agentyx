@@ -923,3 +923,20 @@ as blocked. macOS, Windows and Node 22 packaged runs are left to CI.
 
 **R100-04 stays pending.** No independent operator has completed the workflow. This release does not make
 Agentyx 1.0-ready.
+
+## R1000-01 (partial) — Contract hardening before 1.0
+
+Branch `feat/1.0-contract-hardening`, starting `main` `9441528`, packages `0.28.1` with the 0.29 Changeset
+pending. Pulled forward from R1000-01 because exit codes and JSON shapes are cheaper to change before 1.0.
+
+- [The compatibility contract](../stability.md) records what 1.0 freezes and what it does not. The JavaScript
+  API of the three packages is explicitly outside it.
+- Exit code 1 now means only that a check failed; every refusal and usage error exits 2.
+- A failed `--json` command prints an error document with a stable code on stderr. Every document has
+  `schemaVersion`.
+- Generated hook command lines are a tested contract and never return a failing exit code.
+- The error codes in the CLI reference are checked against the source.
+- [The Skills over MCP decision](decision-remote-skills-mcp.md) was revised. Nothing was built.
+
+Still open in R1000-01: a documented-command smoke for every README example, and the migration review from a
+0.5 project. **R100-04 stays pending**, so this does not make Agentyx 1.0-ready.

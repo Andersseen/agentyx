@@ -59,7 +59,8 @@ package manager is unambiguous. Suggestions start unselected, are stored as inst
 are never run by Agentyx. Non-interactive `init` leaves context absent.
 
 `doctor --check` keeps normal human or JSON output, but exits with code 1 on warnings as well as
-errors so CI can fail before install drift turns into a broken run. Add `--quiet` (`-q`) to print
+errors so CI can fail before install drift turns into a broken run. Exit code 2 is different: the
+command could not run at all, for example because of an invalid flag or configuration. Add `--quiet` (`-q`) to print
 only the status line plus warnings and errors, so informational notes such as "runtime activity
 observation is not enabled" stop repeating in every CI log.
 
@@ -69,6 +70,9 @@ rejects symlinks that resolve outside the project.
 
 For exact CLI pinning, committed lockfiles, fresh-checkout verification, and lock recovery, see the
 [reproducibility guide](../../docs/reproducibility.md).
+
+Every inspection and lifecycle command except `report` accepts `--json`. Exit codes, JSON documents and
+error codes are a documented contract: see [stability](../../docs/stability.md).
 
 Trusted external sources can be declared through `trustedSources` and inspected locally. The initial
 Superpowers integration validates the local `.codex-plugin/plugin.json` and Skill inventory, but

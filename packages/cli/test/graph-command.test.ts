@@ -113,6 +113,7 @@ describe("graph command", () => {
         JSON.parse(await runGraphOwnerCommand({ cwd, capability, json: true }));
 
       expect(await owner("nobody-owns-this")).toEqual({
+        schemaVersion: 1,
         capability: "nobody-owns-this",
         currentProject: [],
         relatedProjects: [],
@@ -164,13 +165,13 @@ describe("graph command", () => {
       const cwd = await project(config);
       const unknown = await runCli(["graph", "show", "nope", "--json"], cwd);
 
-      expect(unknown).toMatchObject({ exitCode: 1, stdout: "" });
-      expect(unknown.stderr).toContain('Unknown related project "nope"');
+      expect(unknown).toMatchObject({ exitCode: 2, stdout: "" });
+      expect(unknown.stderr).toContain('Unknown related project \\"nope\\"');
 
       const bare = await project({ packs: ["technical"] });
       const unconfigured = await runCli(["graph", "owner", "ui", "--json"], bare);
 
-      expect(unconfigured).toMatchObject({ exitCode: 1, stdout: "" });
+      expect(unconfigured).toMatchObject({ exitCode: 2, stdout: "" });
       expect(unconfigured.stderr).toContain("requires a project object");
     });
 

@@ -1,5 +1,5 @@
 import { Command } from "commander";
-import { emit, toJson } from "../output.js";
+import { emit, toJsonDocument } from "../output.js";
 import { executeInstall, type InstallCommandInput } from "./install.js";
 
 export interface SyncCommandInput {
@@ -25,7 +25,7 @@ export async function runSyncCommand(input: SyncCommandInput): Promise<string> {
   };
   const outcome = await executeInstall(install);
   return input.json
-    ? toJson(outcome.report)
+    ? toJsonDocument(outcome.report)
     : outcome.text.replaceAll("Agentyx install", "Agentyx sync");
 }
 

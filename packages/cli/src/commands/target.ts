@@ -1,10 +1,19 @@
 import { relative, sep } from "node:path";
 import { builtInAdapterRegistry } from "@agentyx/adapters";
 import { Command } from "commander";
-import { emit, toJson } from "../output.js";
+import { emit, toJsonDocument } from "../output.js";
 
 /** The installable target ids, one per line. */
-export function runTargetListCommand(): string {
+export function runTargetListCommand(input: { readonly json: boolean } = { json: false }): string {
+  if (input.json) {
+    return toJsonDocument({
+      targets: builtInAdapterRegistry.ids.map((id) => ({
+        id,
+        name: builtInAdapterRegistry.get(id).name,
+      })),
+    });
+  }
+
   return builtInAdapterRegistry.ids.join("\n");
 }
 
@@ -34,7 +43,7 @@ export async function runTargetShowCommand(input: TargetShowCommandInput): Promi
       : relative(input.cwd, adapter.hooksConfigPath(input.cwd)).split(sep).join("/");
 
   if (input.json) {
-    return toJson({
+    return toJsonDocument({
       id: adapter.id,
       name: adapter.name,
       skillsPath,
@@ -69,8 +78,9 @@ export function createTargetCommand(): Command {
   target
     .command("list")
     .description("List the installable target ids.")
-    .action(async () => {
-      await emit(() => runTargetListCommand());
+    .option("--json", "print machine-readable JSON only", false)
+    .action(async (options: { json: boolean }) => {
+      await emit(() => runTargetListCommand({ json: options.json }));
     });
 
   target

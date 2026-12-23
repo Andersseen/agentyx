@@ -25,7 +25,7 @@ import {
 import { Command } from "commander";
 import { type AuditAnalysis, type AuditReport, buildAuditModel } from "../audit/model.js";
 import { renderAuditText } from "../audit/text.js";
-import { emit, toJson } from "../output.js";
+import { EXIT_CODES, emit, toJson } from "../output.js";
 import { buildHarnessReports } from "./doctor-harness.js";
 
 export interface AuditCommandInput {
@@ -167,7 +167,7 @@ export async function runAudit(input: AuditCommandInput): Promise<AuditCommandRe
 
   return {
     output: input.json ? toJson(report) : renderAuditText(report),
-    exitCode: input.check === true && failed ? 1 : 0,
+    exitCode: input.check === true && failed ? EXIT_CODES.checkFailed : EXIT_CODES.success,
   };
 }
 

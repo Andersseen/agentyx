@@ -9,7 +9,7 @@ import {
   recommendCapabilities,
 } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 
 export interface RecommendCommandInput {
   readonly json: boolean;
@@ -27,7 +27,7 @@ export async function runRecommendCommand(input: RecommendCommandInput): Promise
   const result = recommendCapabilities(detection.signals, { configuredPacks });
 
   if (input.json) {
-    return toJson({
+    return toJsonDocument({
       signals: detection.signals,
       packs: result.packs,
       capabilities: result.capabilities,

@@ -409,6 +409,7 @@ describe("agentyx init --yes", () => {
     });
 
     expect(JSON.parse(output)).toEqual({
+      schemaVersion: 1,
       path: ".agentyx.json",
       installed: false,
       replaced: true,

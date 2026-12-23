@@ -177,7 +177,7 @@ export async function runReleaseRegression({ cliEntry, home }) {
   const failure = cli(graphDir, "graph", "show", "missing", "--json");
 
   assert(
-    failure.status === 1 && failure.stdout === "" && failure.stderr !== "",
+    failure.status === 2 && failure.stdout === "" && failure.stderr !== "",
     "errors use stderr",
   );
   passed.push("AGX-AUD-002 graph show/owner --json in every flag position");

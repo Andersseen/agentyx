@@ -7,7 +7,7 @@ import {
 } from "@agentyx/adapters";
 import { AgentyxError, loadInstallManifest } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 import { releaseReport, renderReleaseLine } from "./install.js";
 
 export interface UninstallCommandInput {
@@ -112,7 +112,7 @@ function renderText(input: UninstallCommandInput, plans: readonly InstallPlan[])
 }
 
 function renderJson(input: UninstallCommandInput, plans: readonly InstallPlan[]): string {
-  return toJson({
+  return toJsonDocument({
     dryRun: input.dryRun,
     targets: plans.map((plan) => plan.target),
     kept: collectInstallConflicts(plans),

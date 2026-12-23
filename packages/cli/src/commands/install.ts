@@ -33,7 +33,7 @@ import {
 } from "@agentyx/core";
 import { autocompleteMultiselect, type CANCEL_SYMBOL, isCancel, multiselect } from "@clack/prompts";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 import {
   mcpOptions,
   packOptions,
@@ -125,7 +125,7 @@ export class InstallCommandError extends AgentyxError {
 export async function runInstallCommand(input: InstallCommandInput): Promise<string> {
   const outcome = await executeInstall(input);
 
-  return input.json ? toJson(outcome.report) : outcome.text;
+  return input.json ? toJsonDocument(outcome.report) : outcome.text;
 }
 
 /** Both renderings of one installation, so a caller can compose either. */

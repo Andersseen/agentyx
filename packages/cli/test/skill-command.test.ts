@@ -28,6 +28,7 @@ describe("agentyx skill show", () => {
     const output = runSkillShowCommand({ name: "planning", json: true });
 
     expect(JSON.parse(output)).toEqual({
+      schemaVersion: 1,
       name: "planning",
       description: expect.any(String),
       content: expect.stringContaining("# Planning"),

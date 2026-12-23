@@ -80,26 +80,53 @@ It never stores prompts, tool arguments or output, commands, file names or secre
 
 ## Exit behavior
 
+| Exit | Meaning |
+| --- | --- |
+| 0 | The command did what was asked. |
+| 1 | A check ran and does not hold. Only `doctor` and `audit --check` return it. |
+| 2 | The command could not do what was asked: bad usage, invalid configuration, or a refusal. |
+
 | Situation | Exit |
 | --- | --- |
 | Successful command; healthy `doctor`; `doctor` with warnings | 0 |
+| `doctor` with errors; `doctor --locked` with a mismatch | 1 |
 | `doctor --check` with warnings or errors | 1 |
 | `audit`, whatever it finds; `optimize`, whatever it suggests | 0 |
 | `audit --check` with `contextBudget` exceeded and `onExceeded: "fail"` | 1 |
 | `audit --check` with no budget, `onExceeded: "warn"`, or an unknown result | 0 |
-| Missing or invalid `.agentyx.json`; unknown target; unknown capability | 1 |
-| `sync` / `install` conflict on an unmanaged or edited destination | 1, nothing written |
-| `stale_install_plan` — a destination changed after planning | 1, nothing at those paths written |
-| `incomplete_install` — a write failed after earlier changes | 1, earlier changes stay, lock not committed |
+| Unknown command, flag, target or capability; missing or invalid `.agentyx.json` | 2 |
+| `sync` / `install` conflict on an unmanaged or edited destination | 2, nothing written |
+| `stale_install_plan` — a destination changed after planning | 2, nothing at those paths written |
+| `incomplete_install` — a write failed after earlier changes | 2, earlier changes stay, lock not committed |
 
-Every refusal prints a readable message on **stderr**. An unhandled stack trace means an error escaped
-domain-error handling, which is a bug worth reporting.
+Every refusal prints a readable message on **stderr**. A stack trace means a bug worth reporting.
+
+## JSON output
+
+`--json` prints one object with a `schemaVersion` on stdout and nothing else. When the command fails,
+stdout stays empty and stderr carries one error document:
+
+```json
+{
+  "schemaVersion": 1,
+  "error": { "code": "unknown_pack", "message": "Unknown pack \"nope\". Known packs: …" }
+}
+```
+
+New fields can appear in a minor release, so ignore what you do not know. The full promise is in
+[`docs/stability.md`](https://github.com/Andersseen/agentyx/blob/main/docs/stability.md).
 
 ## Error codes
 
-Refusals carry stable codes rather than prose you have to parse: `unknown_adapter`,
-`unknown_pack`, `unknown_skill`, `unknown_mcp_server`, `shared_install_conflict`,
-`install_conflict`, `install_path_error`, `stale_install_plan`, `incomplete_install`,
-`unsupported_mcp_transport`, `unsupported_mcp_env_reference`, `provider_config_parse_error`,
-`frozen_stale_ownership`, `frozen_restore_not_owned`, `frozen_installation_change_required`,
-`hook_runtime_unavailable`.
+`error.code` is stable; the message is not. `usage_error` is a command line Agentyx could not parse, and
+`internal_error` is a bug.
+
+| Area | Codes |
+| --- | --- |
+| Command line | `config_mutation_capability_unavailable`, `config_mutation_contradictory_exclusion`, `configure_cancelled`, `configure_config_not_found`, `configure_confirmation_required`, `configure_sync_failed`, `doctor_hook_locked_conflict`, `doctor_quiet_conflict`, `init_cancelled`, `init_install_failed`, `init_pack_required`, `init_targets_required`, `install_cancelled`, `install_scope_conflict`, `internal_error`, `invalid_capability_selector`, `manual_install_empty`, `manual_install_with_packs`, `project_graph_not_configured`, `project_graph_output_error`, `report_output_exists`, `report_output_path_invalid`, `report_write_failed`, `usage_error` |
+| Configuration and selection | `agentyx_config_exists`, `agentyx_config_invalid`, `agentyx_config_not_found`, `agentyx_config_parse_error`, `circular_pack_dependency`, `contradictory_capability_selection`, `duplicate_adapter`, `duplicate_agent`, `duplicate_hook`, `duplicate_mcp_server`, `duplicate_pack`, `duplicate_skill`, `duplicate_tool`, `duplicate_trusted_source`, `invalid_adapter_configuration`, `invalid_agent`, `invalid_hook`, `invalid_mcp_server`, `invalid_skill`, `invalid_tool`, `local_skill_directory_error`, `missing_install_targets`, `project_context_path_error`, `trusted_source_load_error`, `unknown_adapter`, `unknown_agent`, `unknown_enabled_capability`, `unknown_excluded_capability`, `unknown_hook`, `unknown_mcp_server`, `unknown_pack`, `unknown_skill`, `unknown_tool`, `unknown_trusted_source` |
+| Lock and frozen mode | `agentyx_manifest_invalid`, `agentyx_manifest_parse_error`, `frozen_installation_change_required`, `frozen_lock_legacy`, `frozen_lock_missing`, `frozen_mode_conflict`, `frozen_project_unavailable`, `frozen_resolution_mismatch`, `frozen_resolution_missing`, `frozen_restore_not_owned`, `frozen_stale_ownership`, `legacy_lock_missing`, `legacy_lock_requires_migration`, `lock_migration_not_needed`, `lock_migration_requires_full_project` |
+| Planning and installation | `incomplete_install`, `install_conflict`, `install_path_escape`, `nothing_installed`, `provider_config_parse_error`, `shared_install_conflict`, `stale_install_plan`, `target_not_installed`, `unsupported_mcp_env_reference`, `unsupported_mcp_transport` |
+
+Diagnostics inside a `doctor`, `audit` or `optimize` result have codes of their own, such as
+`hook_runtime_unavailable`. They are findings, not failures.

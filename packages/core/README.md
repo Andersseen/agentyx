@@ -6,6 +6,11 @@ registries, project detection, JSON Schema generation, and provider-neutral reso
 This package has no dependency on Commander or terminal UI. CLI concerns live in `@agentyx/cli`, and
 provider filesystem writes live in `@agentyx/adapters`.
 
+**The JavaScript API is not covered by semantic versioning.** This package is published because
+`@agentyx/cli` is built from it, and its exports can change in any release. Pin an exact version if you
+import it. The JSON Schema it ships is stable; the rest of the contract is listed in
+[stability](https://github.com/Andersseen/agentyx/blob/main/docs/stability.md).
+
 ```ts
 import {
   builtInPacks,

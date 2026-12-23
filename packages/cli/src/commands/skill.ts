@@ -1,9 +1,13 @@
 import { builtInSkillRegistry, loadAgentyxProject, type SkillRegistry } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, toJson } from "../output.js";
+import { emit, toJsonDocument } from "../output.js";
 
-/** The built-in skill identifiers, one per line. Never reads a skill body. */
-export function runSkillListCommand(): string {
+/** The built-in skill identifiers, one per line or as JSON. Never reads a skill body. */
+export function runSkillListCommand(input: { readonly json: boolean } = { json: false }): string {
+  if (input.json) {
+    return toJsonDocument({ skills: builtInSkillRegistry.names.map((name) => ({ name })) });
+  }
+
   return builtInSkillRegistry.names.join("\n");
 }
 
@@ -22,7 +26,7 @@ export function runSkillShowCommand(input: SkillShowCommandInput): string {
   const skill = (input.skillRegistry ?? builtInSkillRegistry).get(input.name);
 
   if (input.json) {
-    return toJson(skill);
+    return toJsonDocument(skill);
   }
 
   return [skill.name, skill.description, "", skill.content].join("\n");
@@ -34,8 +38,9 @@ export function createSkillCommand(): Command {
   skill
     .command("list")
     .description("List the built-in skill identifiers.")
-    .action(async () => {
-      await emit(() => runSkillListCommand());
+    .option("--json", "print machine-readable JSON only", false)
+    .action(async (options: { json: boolean }) => {
+      await emit(() => runSkillListCommand({ json: options.json }));
     });
 
   skill

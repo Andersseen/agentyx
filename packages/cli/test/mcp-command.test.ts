@@ -49,6 +49,7 @@ describe("agentyx mcp show", () => {
 
   it("prints JSON", () => {
     expect(JSON.parse(runMcpShowCommand({ name: "context7", json: true }))).toEqual({
+      schemaVersion: 1,
       name: "context7",
       description: "Fetch up-to-date library documentation from Context7.",
       transport: "http",

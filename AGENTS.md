@@ -138,6 +138,10 @@ Dependencies point one way: `cli → core`, `adapters → core`. Core depends on
     registries, plugins, npm registry integration and an update system are all out of scope until
     asked for.
 
+12. **Keep the documented contract.** [docs/stability.md](docs/stability.md) lists what users rely on: exit
+    codes, `--json` documents, error codes and generated hook command lines. A top-level `--json` document
+    goes through `toJsonDocument`, and commands let failures reach `runAgentyx` instead of handling them.
+
 ## Code conventions
 
 - ESM with `NodeNext`: relative imports end in `.js` even when the file is `.ts`.

@@ -109,6 +109,7 @@ describe("agentyx target show", () => {
     const output = await runTargetShowCommand({ target: "claude", json: true, cwd: projectDir });
 
     expect(JSON.parse(output)).toEqual({
+      schemaVersion: 1,
       id: "claude",
       name: "Claude Code",
       skillsPath: ".claude/skills",
@@ -141,6 +142,7 @@ describe("agentyx target show", () => {
       "name",
       "present",
       "references",
+      "schemaVersion",
       "skillsPath",
     ]);
   });

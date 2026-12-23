@@ -23,7 +23,7 @@ import {
 } from "@agentyx/core";
 import { type CANCEL_SYMBOL, confirm, isCancel, multiselect } from "@clack/prompts";
 import { Command } from "commander";
-import { emit, toJson } from "../output.js";
+import { emit, toJsonDocument } from "../output.js";
 import { targetOptions } from "../prompts.js";
 import { runDoctorCommand } from "./doctor.js";
 import { runSyncCommand } from "./sync.js";
@@ -165,7 +165,7 @@ export async function runConfigureCommand(input: ConfigureCommandInput): Promise
           force: false,
           json: true,
         });
-        return toJson({ ...report, sync: JSON.parse(syncOutput) });
+        return toJsonDocument({ ...report, sync: JSON.parse(syncOutput) });
       } catch (cause) {
         if (cause instanceof AgentyxError) {
           throw syncFailure(cause);
@@ -173,7 +173,7 @@ export async function runConfigureCommand(input: ConfigureCommandInput): Promise
         throw cause;
       }
     }
-    return toJson(output);
+    return toJsonDocument(output);
   }
 
   let text = changed ? preview : "No configuration changes.";

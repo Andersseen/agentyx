@@ -366,7 +366,7 @@ if (/https?:\/\//.test(reportHtml.replaceAll("http://www.w3.org/2000/svg", "")))
 for (const forbidden of [projectDir, fakeHome, "smoke-secret-value-7431", "sha256"])
   if (reportHtml.includes(forbidden)) throw new Error("The report leaked local or secret data.");
 const reportFailure = runStatus(CLI, ["report"], projectDir);
-assertExit(reportFailure, 1, "report without --overwrite");
+assertExit(reportFailure, 2, "report without --overwrite");
 if ((await readFile(reportPath, "utf8")) !== reportHtml)
   throw new Error("A refused report run changed the existing report.");
 await run(CLI, ["report", "--overwrite"], projectDir, { env: reportEnv });
@@ -451,7 +451,7 @@ assertArrays(doctorJson, ["diagnostics"], "doctor --json");
 if (typeof doctorJson.status !== "string" || typeof doctorJson.installation !== "object")
   throw new Error("doctor --json lacks status/installation.");
 
-// --- Exit behavior: 0 on success, 1 on every refusal; nothing is written on a refusal. ---
+// --- Exit behavior: 0 on success, 1 on a failed check, 2 on every refusal, which writes nothing. ---
 const emptyDir = await mkdtemp(join(tmpdir(), "agentyx-empty-"));
 await run("git", ["init", "--quiet"], emptyDir);
 for (const args of [
@@ -461,19 +461,31 @@ for (const args of [
   ["configure", "--enable", "agentyx-reviewer", "--yes"],
   ["init", "--pack", "technical", "--target", "no-such-provider", "--yes"],
 ])
-  assertExit(runStatus(CLI, args, emptyDir), 1, `agentyx ${args.join(" ")} in an empty project`);
+  assertExit(
+    runStatus(CLI, args, emptyDir),
+    args[0] === "doctor" ? 1 : 2,
+    `agentyx ${args.join(" ")} in an empty project`,
+  );
 if ((await readdir(emptyDir)).filter((name) => name !== ".git").length > 0)
   throw new Error("A refused command left files behind in the empty project.");
 const beforeInvalid = await readFile(configPath, "utf8");
 assertExit(
   runStatus(CLI, ["configure", "--enable", "no-such-capability", "--yes"], projectDir),
-  1,
+  2,
   "configure with an unknown capability",
 );
 if ((await readFile(configPath, "utf8")) !== beforeInvalid)
   throw new Error("An invalid configure mutation changed .agentyx.json.");
 await writeFile(join(emptyDir, ".agentyx.json"), "{ not json");
-assertExit(runStatus(CLI, ["resolve"], emptyDir), 1, "resolve with invalid configuration");
+assertExit(runStatus(CLI, ["resolve"], emptyDir), 2, "resolve with invalid configuration");
+assertExit(runStatus(CLI, ["resolve", "--no-such-flag"], emptyDir), 2, "an unknown flag");
+assertExit(runStatus(CLI, ["hook", "observe"], emptyDir), 0, "a hook without its arguments");
+const jsonRefusal = runStatus(CLI, ["resolve", "--json"], emptyDir);
+if (
+  jsonRefusal.stdout !== "" ||
+  JSON.parse(jsonRefusal.stderr).error?.code !== "agentyx_config_parse_error"
+)
+  throw new Error("A refused --json command did not print one error document on stderr.");
 assertExit(runStatus(CLI, ["doctor", "--check"], emptyDir), 1, "doctor --check, invalid config");
 await rm(emptyDir, { recursive: true, force: true });
 
@@ -604,7 +616,7 @@ await rm(join(lifeDir, frozenSkill));
 const frozenMismatchBefore = await snapshot(lifeDir);
 assertExit(
   runStatus(CLI, ["install", "--frozen"], lifeDir),
-  1,
+  2,
   "install --frozen after a config change",
 );
 if (!sameSnapshot(frozenMismatchBefore, await snapshot(lifeDir)))
@@ -731,7 +743,7 @@ const migrateDir = await mkdtemp(join(tmpdir(), "agentyx-migrate-"));
 await cp(join(repoRoot, "packages/cli/test/fixtures/lock-v1"), migrateDir, { recursive: true });
 await run("git", ["init", "--quiet"], migrateDir);
 const v1Before = await snapshot(migrateDir);
-assertExit(runStatus(CLI, ["sync"], migrateDir), 1, "sync against a version-1 lock");
+assertExit(runStatus(CLI, ["sync"], migrateDir), 2, "sync against a version-1 lock");
 await run(CLI, ["install", "--migrate-lock", "--dry-run"], migrateDir);
 if (!sameSnapshot(v1Before, await snapshot(migrateDir)))
   throw new Error("Migration dry run or the refused sync changed files.");

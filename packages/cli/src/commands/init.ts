@@ -22,7 +22,7 @@ import {
   multiselect,
 } from "@clack/prompts";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 import { packOptions, targetOptions } from "../prompts.js";
 import { executeInstall, type InstallOutcome, type InstallReport } from "./install.js";
 import { detectedLabels } from "./recommend.js";
@@ -398,7 +398,7 @@ function renderInitText(plan: InitPlan, install: string | undefined): string {
 }
 
 function renderInitJson(plan: InitPlan, install: InstallReport | undefined): string {
-  return toJson({
+  return toJsonDocument({
     path: AGENTYX_CONFIG_FILENAME,
     replaced: plan.replaced,
     packs: plan.packs,
