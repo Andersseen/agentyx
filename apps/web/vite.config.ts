@@ -16,7 +16,15 @@ export default defineConfig(() => ({
       static: true,
       content: { highlighter: "prism" },
       prerender: {
-        routes: async () => ["/", "/packs", "/providers", ...doqPrerenderRoutes(doqPaths)],
+        // A top-level 404.html makes Cloudflare Pages answer unknown paths with a real 404 instead
+        // of the home page shell, so every real route must be listed here.
+        routes: async () => [
+          "/",
+          "/packs",
+          "/providers",
+          "/404.html",
+          ...doqPrerenderRoutes(doqPaths),
+        ],
       },
       include: ["/src/**/*.ts"],
       nitro: {

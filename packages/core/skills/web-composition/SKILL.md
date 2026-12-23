@@ -1,13 +1,12 @@
 ---
 name: web-composition
-description: Compose pages as a sequence of designed experiences instead of stacked containers, with intentional rhythm, tension and responsive recomposition. Use when laying out a landing, product or editorial page.
+description: Page rhythm, asymmetry and responsive recomposition. Use when laying out a landing, product or editorial page.
 ---
 
 # Web composition
 
-Use this when laying out a landing page, product site or editorial page. Do not design a section as a
-container; decide what experience that part of the story should produce, then choose the structure
-that delivers it.
+Do not design a section as a container. Decide what that part of the story should achieve, then
+choose the structure that delivers it.
 
 ## Start from the story, not the template
 
@@ -40,9 +39,9 @@ region rather than letting the page overflow.
 
 ## Boundaries
 
-Reading surfaces such as documentation articles and legal pages keep a calm, predictable column.
-Use native layout around existing design-system primitives instead of wrapping every region in the
-same card component.
+Reading surfaces such as documentation articles and legal pages keep a calm, predictable column. Use
+native layout around existing design-system primitives instead of wrapping every region in the same
+card component.
 
 ## Stop condition
 

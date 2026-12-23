@@ -1,6 +1,6 @@
 ---
 name: rust-idiomatic-development
-description: Write and review idiomatic Rust with clear ownership, expressive types, honest errors and a small public API. Use when adding or changing Rust types, functions, error handling or public items.
+description: Idiomatic Rust ownership, types, errors and public API. Use when adding or changing Rust types, functions, error handling or public items.
 ---
 
 # Idiomatic Rust

@@ -23,14 +23,23 @@ export interface TextOverlap {
   readonly sources: readonly string[];
   /** Characters of the repeated (normalized) text. */
   readonly characters: number;
+  /** UTF-8 bytes that would go away by keeping one copy, counted in the original text. */
+  readonly removableBytes: number;
 }
+
+const bytesOf = (text: string): number => Buffer.byteLength(text, "utf8");
 
 function normalize(text: string): string {
   return text.toLowerCase().replace(/\s+/g, " ").trim();
 }
 
+function paragraphs(text: string): string[] {
+  return text.split(/\r?\n\s*\r?\n/);
+}
+
 export function findTextOverlaps(sources: readonly OverlapSource[]): TextOverlap[] {
-  const blocks = new Map<string, Set<string>>();
+  /** Normalized block to the smallest original copy in each source. */
+  const blocks = new Map<string, Map<string, number>>();
   const lines = sources.map((source) => ({
     id: source.id,
     lines: new Set(
@@ -42,26 +51,35 @@ export function findTextOverlaps(sources: readonly OverlapSource[]): TextOverlap
   }));
 
   for (const source of sources) {
-    for (const block of source.text.split(/\r?\n\s*\r?\n/).map(normalize)) {
+    for (const raw of paragraphs(source.text)) {
+      const block = normalize(raw);
+
       if (block.length >= REPEATED_BLOCK_MIN_CHARACTERS) {
-        blocks.set(block, (blocks.get(block) ?? new Set()).add(source.id));
+        const copies = blocks.get(block) ?? new Map<string, number>();
+        const bytes = bytesOf(raw.trim());
+
+        blocks.set(block, copies.set(source.id, Math.min(bytes, copies.get(source.id) ?? bytes)));
       }
     }
   }
 
   const repeated = new Map<string, TextOverlap>();
 
-  for (const [block, ids] of blocks) {
-    if (ids.size < 2) continue;
+  for (const [block, copies] of blocks) {
+    if (copies.size < 2) continue;
 
-    const names = [...ids].sort();
+    const names = [...copies.keys()].sort();
     const key = names.join("\0");
     const previous = repeated.get(key)?.characters ?? 0;
+    const sizes = [...copies.values()];
+    // Whichever copy stays, at least this much goes.
+    const removable = sizes.reduce((total, size) => total + size, 0) - Math.max(...sizes);
 
     repeated.set(key, {
       kind: "repeated-block",
       sources: names,
       characters: previous + block.length,
+      removableBytes: (repeated.get(key)?.removableBytes ?? 0) + removable,
     });
   }
 
@@ -80,6 +98,7 @@ export function findTextOverlaps(sources: readonly OverlapSource[]): TextOverlap
           kind: "substantial-overlap",
           sources: [left.id, right.id].sort(),
           characters: shared.join("").length,
+          removableBytes: bytesOf(shared.join("")),
         });
       }
     }
@@ -87,5 +106,88 @@ export function findTextOverlaps(sources: readonly OverlapSource[]): TextOverlap
 
   return [...repeated.values(), ...substantial].sort((a, b) =>
     `${a.kind}${a.sources.join()}`.localeCompare(`${b.kind}${b.sources.join()}`, "en"),
+  );
+}
+
+export interface InternalRepeat {
+  readonly id: string;
+  /** Extra copies beyond the first. */
+  readonly copies: number;
+  readonly removableBytes: number;
+}
+
+/** Long paragraphs a single document contains more than once. */
+export function findInternalRepeats(sources: readonly OverlapSource[]): InternalRepeat[] {
+  return sources.flatMap((source): InternalRepeat[] => {
+    const seen = new Set<string>();
+    let copies = 0;
+    let removableBytes = 0;
+
+    for (const raw of paragraphs(source.text)) {
+      const block = normalize(raw);
+
+      if (block.length < REPEATED_BLOCK_MIN_CHARACTERS) continue;
+      if (seen.has(block)) {
+        copies += 1;
+        removableBytes += bytesOf(raw.trim());
+      }
+      seen.add(block);
+    }
+
+    return copies === 0 ? [] : [{ id: source.id, copies, removableBytes }];
+  });
+}
+
+/** Fewer shared commands than this is ordinary: most projects name their test command twice. */
+export const SHARED_VERIFICATION_COMMANDS = 3;
+
+const COMMAND =
+  /^(?:pnpm|npm|npx|yarn|bun|deno|node|cargo|go|make|just|task|python3?|pytest|uv|tox|dotnet|mvn|gradle|\.\/\S+|bundle|rake|mix|composer)\s+\S/;
+const VERIFIES =
+  /\b(?:test|tests|check|checks|lint|typecheck|build|format|fmt|clippy|verify|e2e)\b/;
+
+export interface VerificationOverlap {
+  readonly sources: readonly [string, string];
+  readonly commands: number;
+}
+
+/**
+ * Pairs of documents that spell out the same verification commands.
+ *
+ * It compares exact commands, never prose: two documents that both say "run the tests and check the
+ * types" share vocabulary, not a workflow.
+ */
+export function findVerificationOverlaps(sources: readonly OverlapSource[]): VerificationOverlap[] {
+  const commands = sources.map((source) => ({
+    id: source.id,
+    commands: verificationCommands(source.text),
+  }));
+
+  return commands.flatMap((left, index) =>
+    commands.slice(index + 1).flatMap((right): VerificationOverlap[] => {
+      const shared = [...left.commands].filter((command) => right.commands.has(command)).length;
+
+      return left.id !== right.id && shared >= SHARED_VERIFICATION_COMMANDS
+        ? [{ sources: [left.id, right.id], commands: shared }]
+        : [];
+    }),
+  );
+}
+
+function verificationCommands(text: string): Set<string> {
+  const fenced = [...text.matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)].flatMap((match) =>
+    (match[1] ?? "").split(/\r?\n/),
+  );
+  const inline = [...text.matchAll(/`([^`\n]+)`/g)].map((match) => match[1] ?? "");
+
+  return new Set(
+    [...fenced, ...inline]
+      .map((line) =>
+        line
+          .replace(/\s+#.*$/, "")
+          .replace(/\s+/g, " ")
+          .trim(),
+      )
+      .filter((line) => COMMAND.test(line) && VERIFIES.test(line)),
   );
 }

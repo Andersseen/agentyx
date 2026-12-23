@@ -1,34 +1,29 @@
 ---
 name: dependency-hygiene
-description: Small, current, one-way dependency graph. Use when adding or removing a dependency or untangling module cycles.
+description: A small, one-way dependency graph. Use when deciding whether to add or remove a package, or when untangling module cycles.
 ---
 
 # Dependency hygiene
 
-Every dependency is a commitment: to its API, its release cadence and its own dependencies.
+## Adding a package
 
-## Justify each addition
+Look first in the platform, the standard library and the packages already installed. If you add one,
+check its transitive tree, size, license and maintenance, and put it in the right group: runtime,
+development or peer. Do not add a second library for a job one already does.
 
-Prefer the standard library and existing project dependencies. Adding a package for a function you
-could write in a few lines trades a small cost now for an upgrade obligation forever.
+## Module direction
 
-## Keep direction one way
+Dependencies between modules form a graph without cycles. To break a cycle, move the shared part
+down or invert one side with an interface; a lazy import only hides it. Enforce the direction with a
+lint rule where the project has one.
 
-Module dependencies should form a directed acyclic graph. A cycle means the two modules are really
-one, and it blocks testing, reuse and independent change.
+Wrap a third-party client you may replace or need to fake in tests. Do not wrap every import.
 
-## Depend on abstractions at boundaries
+## Removing and updating
 
-Isolate third-party clients behind an interface you own so a replacement touches one place. Apply
-this where the risk is real, not to every import — an indirection layer for its own sake is cost
-without benefit.
+- Before removing a package, search code, scripts, configuration and build plugins; tools miss
+  indirect use.
+- Update in small batches, major versions alone, after reading the migration notes.
+- Commit the lockfile with the manifest and review unexpected changes in it.
 
-## Remove what is unused
-
-Unused dependencies still carry vulnerabilities, install time and upgrade noise. Prune them
-deliberately, since no tool will decide for you that a package is no longer wanted.
-
-## Watch the transitive graph
-
-Direct dependency count understates the real surface. Review what a package brings with it before
-adding it, and prefer libraries with a small, well-maintained tree.
+Run install from the lockfile, build and tests after any change.

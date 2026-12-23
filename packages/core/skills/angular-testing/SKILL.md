@@ -5,20 +5,20 @@ description: Angular unit, component and E2E test boundaries. Use when writing o
 
 # Angular testing
 
-Test behavior users and callers rely on.
+- **Level:** plain tests for functions and services, component tests for rendered behavior and
+  interaction, end to end for critical journeys.
+- **Use the runner the project already has.** Do not switch it as part of a feature.
+- **Components:** import the standalone component. Set inputs with
+  `fixture.componentRef.setInput()`, act through the DOM, then `await fixture.whenStable()` before
+  asserting. Prefer this to `detectChanges()`, which can hide a missing notification under `OnPush`.
+- **Queries:** role, label or text; component harnesses for library widgets. Not private fields or
+  generated classes.
+- **HTTP:** `provideHttpClient()` followed by `provideHttpClientTesting()`, then `verify()` that no
+  request is left over.
+- **Routing:** `RouterTestingHarness` with real routes instead of a mocked router.
+- **Dependencies:** replace them with `providers`. Override component-level ones explicitly.
+- **Injection context:** use `TestBed.runInInjectionContext()` for functional guards and
+  interceptors.
+- **Time:** control timers with the runner's fake clock, not real waits.
 
-## Scope
-
-Use plain unit tests for pure functions and services. Use component tests for rendered behavior,
-inputs, outputs, and template interaction. Use E2E tests for routing, browser integration, and
-critical user flows.
-
-## Coupling
-
-Avoid tests that depend on private fields, incidental component internals, or exact template
-structure unless that structure is the behavior. Prefer user-visible queries and meaningful state.
-
-## Modern APIs
-
-Use current Angular testing helpers and migrations for standalone components, router tests, and
-signals. Keep setup small so failures point at behavior, not ceremony.
+Break the behavior once to see the test fail.

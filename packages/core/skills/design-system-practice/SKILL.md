@@ -17,9 +17,10 @@ duplicate because the existing primitive needs a small extension.
 Introduce a primitive only when the requirement cannot be expressed clearly with the current system.
 Give it a narrow, reusable purpose, document its states and keep its API consistent with neighboring
 components. Prefer semantic variants such as intent or size over arbitrary styling escape hatches.
-Keep product-specific composition in the feature layer and avoid coupling this guidance to a
-framework or CSS library.
+Keep product-specific composition in the feature layer.
 
 When the system is incomplete, record the smallest missing token or primitive that would make the
 feature coherent. Preserve the established language while filling that gap; a redesign requires an
 explicit product decision, not a convenience refactor.
+
+Before handoff, search the diff for raw colors, sizes and durations where a token exists.

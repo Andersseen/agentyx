@@ -291,6 +291,46 @@ export async function runReleaseRegression({ cliEntry, home }) {
     await rm(fakeHome, { recursive: true, force: true });
   }
 
+  // 0.29 — context accounting looks at the installed files, and a budget can fail CI.
+  {
+    const dir = await project({
+      packs: ["ui-ux", "accessibility"],
+      targets: ["codex", "claude"],
+      contextBudget: { skillBodyBytes: 5000, onExceeded: "fail" },
+    });
+
+    ok(dir, "sync");
+    await stat(join(dir, ".claude/skills/aria-patterns/references/widget-contracts.md"));
+    const before = json(dir, "audit", "--check", "--json");
+    const skill = join(dir, ".claude/skills/ux-writing/SKILL.md");
+    const lockBefore = await readFile(join(dir, ".agentyx.lock.json"), "utf8");
+
+    await writeFile(skill, `${await readFile(skill, "utf8")}${"x".repeat(10_240)}`);
+    const edited = await readFile(skill, "utf8");
+    const after = json(dir, "audit", "--json");
+    const checked = cli(dir, "audit", "--check", "--json");
+    const suggestions = json(dir, "optimize", "--json").recommendations.map((item) => item.code);
+
+    assert(before.budget.status === "within", "an untouched installation is within the budget");
+    assert(
+      JSON.stringify(after.installed) !== JSON.stringify(before.installed) &&
+        JSON.stringify(after.skills) === JSON.stringify(before.skills),
+      "an edited installed Skill changes the installed section only",
+    );
+    assert(
+      checked.status === 1 && JSON.parse(checked.stdout).budget.status === "exceeded",
+      "audit --check fails with JSON when a budget set to fail is exceeded",
+    );
+    assert(suggestions.includes("context_budget_exceeded"), "optimize reports the budget");
+    assert(
+      (await readFile(skill, "utf8")) === edited &&
+        (await readFile(join(dir, ".agentyx.lock.json"), "utf8")) === lockBefore,
+      "audit and optimize change nothing",
+    );
+    await rm(dir, { recursive: true, force: true });
+  }
+  passed.push("0.29 installed context accounting, references and audit --check");
+
   return passed;
 }
 

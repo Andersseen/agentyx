@@ -5,32 +5,25 @@ description: ARIA only where native semantics fall short, with accurate state. U
 
 # ARIA patterns
 
-ARIA changes how assistive technology reports an element. It adds no behavior, so incorrect ARIA is
-worse than none.
+ARIA changes what assistive technology announces. It adds no behavior, so a wrong role is worse than
+none.
 
-## Prefer native semantics
+- **Native first.** Use `<button>`, `<details>`, `<dialog>`, `<select>` or a real input when one
+  fits.
+- **Implement the whole pattern.** A composite widget is roles, names, relationships, state and
+  keyboard behavior together. If you cannot supply all of them, use simpler markup.
+- **Keep state true.** Update `aria-expanded`, `aria-selected`, `aria-checked` and similar in the
+  same step as the visual state.
+- **Dialogs:** move focus in on open, keep it inside, close on Escape, return focus to the trigger,
+  and make the page behind inert. `<dialog>` opened with `showModal()` supplies most of this.
+- **Menus are for commands.** A list of site links is a `<nav>` with a list, not `role="menu"`.
+- **Live regions:** keep the empty region in the page before inserting text. Use polite for status
+  and assertive only for urgent errors.
+- Never put `aria-hidden="true"` on something focusable or on its ancestor.
 
-Reach for ARIA only when no native element expresses the pattern. The first rule of ARIA is not to
-use ARIA when markup can do the job.
+For tabs, menu buttons, comboboxes, listboxes, accordions, dialogs and tooltips, read
+[references/widget-contracts.md](references/widget-contracts.md) for the roles, state and keys each
+one must have. Only the section you are building is relevant.
 
-## Keep state synchronized
-
-Expanded, selected, checked, pressed and disabled states must update whenever the visual state
-changes. Stale ARIA state describes an interface the user is no longer looking at.
-
-## Implement the whole pattern
-
-A composite widget such as a menu, tab set, combobox or dialog has an expected set of roles,
-relationships and keyboard interactions. Adopting the role without the behavior leaves the control
-unusable.
-
-## Manage focus in overlays
-
-Move focus into a dialog when it opens, keep it inside while it is open, and return it to the
-trigger on close. Content behind a modal must be inert to assistive technology as well as to
-pointers.
-
-## Announce changes sparingly
-
-Use live regions for updates the user must know about, such as errors and completions. Announcing
-everything makes the page unusable with a screen reader.
+Check the result in the browser's accessibility tree and with the keyboard; an automated scan cannot
+confirm behavior.

@@ -16,8 +16,13 @@ can take it back.
 ## Run it without installing anything
 
 ```bash
+npx @agentyx/cli init
+# or
 pnpm dlx @agentyx/cli init
 ```
+
+> [!NOTE]
+> Always use the scoped name `@agentyx/cli`. The unscoped npm package `agentyx` is a different project.
 
 `init` detects your stack and the agents already used in the checkout, lets you choose packs, and
 writes `.agentyx.json`. Without `--install` it changes nothing else and prints the command to run
@@ -39,8 +44,8 @@ pnpm dlx @agentyx/cli doctor
 
 ## Add it as a dev dependency
 
-Persistent hooks run `npx --no-install agentyx …`, which resolves the project-local binary and never
-reaches the network. That means a hook requires `@agentyx/cli` as a real project dependency, not an
+Persistent hooks run `npx --no-install --offline --package=@agentyx/cli -- agentyx …`, which resolves
+the project-local binary and never reaches the network. That means a hook requires `@agentyx/cli` as a real project dependency, not an
 ad-hoc `pnpm dlx` invocation:
 
 ```bash
@@ -49,6 +54,10 @@ pnpm add -D @agentyx/cli
 
 `doctor` reports a missing local binary as `hook_runtime_unavailable` rather than letting a hook fail
 silently.
+
+With the dependency in place, `pnpm exec agentyx <command>` or `npx --no-install agentyx <command>` runs
+the version your project pinned. A session started inside a nested package that has its own
+`package.json` but no `@agentyx/cli` runs no hook and records nothing.
 
 ## The four commands you will actually use
 
@@ -91,4 +100,5 @@ where the files go. See [Providers](/docs/reference/providers) for the destinati
 
 - [Configuration](/docs/configuration) — every `.agentyx.json` field.
 - [Packs](/docs/reference/packs) — the capability catalogue.
+- [Keep context small](/docs/guides/minimal-context) — which packs to choose and how to set a limit.
 - [Observability](/docs/guides/observability) — what `doctor` can and cannot tell you.

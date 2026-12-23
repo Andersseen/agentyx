@@ -1,6 +1,6 @@
 ---
 name: rust-filesystem-safety
-description: Handle untrusted paths, symlinks and output directories safely in Rust. Use only when Rust code reads, walks, scans, generates, scaffolds or writes files whose names or locations come from users or repository contents; skip for code that never touches paths.
+description: Handle untrusted paths, symlinks and output directories safely in Rust. Use when Rust code reads, walks or writes files whose names or locations come from users or repository contents.
 ---
 
 # Rust filesystem safety

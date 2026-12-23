@@ -5,19 +5,24 @@ description: Strictness, narrowing and boundary validation. Use when handling un
 
 # TypeScript strictness
 
-Keep strict mode valuable by treating escapes as design decisions.
-
 ## Unknown data
 
-Use `unknown` for untrusted values, then narrow with control flow, discriminants, predicates, or a
-schema validator. Validate external input at the boundary before it enters domain code.
+Type untrusted values as `unknown`, including `JSON.parse`, `response.json()` and caught errors.
+Validate them at the boundary with the project's schema library or a type predicate, and pass only
+the narrowed type inward.
 
-## Avoid unsafe escapes
+## Escapes
 
-Avoid `any`, unsafe casts, and non-null assertions. If a value can be absent, model that possibility
-and handle it. Prefer checks that prove the value exists over assertions that silence the compiler.
+- Avoid `any`, `as` and `!`. Handle the missing case or restructure so it cannot occur.
+- `as const` and `satisfies` are checks, not escapes.
+- If an escape is unavoidable, isolate it in one small function with a comment stating why it is safe.
+  Prefer `@ts-expect-error` with a reason over `@ts-ignore`: it reports when it is no longer needed.
+- Never loosen `tsconfig` to make an error disappear.
 
-## Optional semantics
+## Absence
 
-When exact optional behavior matters, distinguish an omitted property from a property whose value is
-`undefined`. Do not use optional fields as a substitute for a clear variant model.
+With `noUncheckedIndexedAccess`, indexing yields `T | undefined`; handle it. With
+`exactOptionalPropertyTypes`, an omitted property and one set to `undefined` differ. Several optional
+fields that are only valid together are a missing discriminated union.
+
+Check with the project's type-check command, not only the editor or a transpile-only build.

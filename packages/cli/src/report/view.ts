@@ -125,6 +125,27 @@ export interface ReportView {
     }[];
     readonly observations: readonly { readonly subject: string; readonly result: string }[];
     readonly recommendations: readonly { readonly code: string; readonly message: string }[];
+    /** Expected against installed, per provider. */
+    readonly installed: readonly {
+      readonly provider: string;
+      readonly expected: string;
+      readonly onDisk: string;
+      readonly difference: string;
+      readonly state: string;
+    }[];
+    readonly installedDifferences: readonly {
+      readonly path: string;
+      readonly status: string;
+      readonly change: string;
+    }[];
+    readonly budget: readonly {
+      readonly limit: string;
+      readonly scope: string;
+      readonly badge: Badge;
+      readonly value: string;
+      readonly advice: string;
+    }[];
+    readonly budgetNote: string;
   };
   readonly graph: {
     readonly configured: boolean;
@@ -266,9 +287,16 @@ function efficiencyView(audit: ReportModel["context"]): ReportView["efficiency"]
 
   return {
     footprint: [
-      { label: "Skill catalog", value: `${skills.count} Skill(s)` },
-      { label: "Names and descriptions", value: `${skills.metadata.bytes} bytes` },
-      { label: "Skill bodies (loaded per provider)", value: `${skills.bodies.bytes} bytes` },
+      { label: "Skill catalog, expected", value: `${skills.count} Skill(s)` },
+      { label: "Names and descriptions, expected", value: `${skills.metadata.bytes} bytes` },
+      {
+        label: "Skill bodies, expected (loaded per provider)",
+        value: `${skills.bodies.bytes} bytes`,
+      },
+      {
+        label: "Installed Skill files, each path once",
+        value: `${audit.installed.physical.files} file(s) · ${known(audit.installed.physical)}`,
+      },
       {
         label: "MCP context surface",
         value: list(
@@ -315,7 +343,66 @@ function efficiencyView(audit: ReportModel["context"]): ReportView["efficiency"]
         })),
     ],
     recommendations: audit.recommendations.map(({ code, message }) => ({ code, message })),
+    installed: audit.installed.providers.map((provider) => ({
+      provider: audit.providers.find(({ id }) => id === provider.id)?.name ?? provider.id,
+      expected: `${provider.expected.metadataBytes} catalog · ${provider.expected.bodyBytes} body bytes`,
+      onDisk:
+        provider.skills === 0 && provider.metadata.complete
+          ? "none installed"
+          : `${known(provider.metadata)} catalog · ${known(provider.bodies)} body`,
+      difference:
+        provider.difference === null
+          ? "unknown"
+          : `${signed(provider.difference.metadataBytes)} catalog · ${signed(provider.difference.bodyBytes)} body bytes`,
+      state: Object.entries(provider.statuses)
+        .map(([status, count]) => `${count} ${status}`)
+        .join(", "),
+    })),
+    installedDifferences: audit.installed.files
+      .filter((file) => file.status !== "matching" && file.status !== "not-installed")
+      .map((file) => ({
+        path: file.path,
+        status: `${file.status}${file.reason === null ? "" : ` (${file.reason})`}`,
+        change:
+          file.installed === null
+            ? file.status === "missing"
+              ? "not on disk"
+              : "size unknown"
+            : file.expected === null
+              ? `${file.installed.fileBytes} bytes, not expected`
+              : `${signed(file.installed.fileBytes - file.expected.fileBytes)} bytes`,
+      })),
+    budget: (audit.budget?.checks ?? []).map((check) => ({
+      limit: check.metric,
+      scope: check.provider === null ? check.basis : `${check.basis} · ${check.provider}`,
+      badge: BUDGET[check.status],
+      value: `${check.actualBytes ?? "unknown"} of ${check.limitBytes} bytes`,
+      advice: [
+        ...check.affected.map((item) => `${item.name}: ${item.bytes} bytes.`),
+        check.action ?? "",
+      ]
+        .join(" ")
+        .trim(),
+    })),
+    budgetNote:
+      audit.budget === null
+        ? "No contextBudget is configured."
+        : `When a limit is exceeded, agentyx audit --check ${audit.budget.onExceeded === "fail" ? "fails" : "only warns"}.`,
   };
+}
+
+const BUDGET: Readonly<Record<"within" | "exceeded" | "unknown", Badge>> = {
+  within: { tone: "ok", symbol: "✓", label: "Within" },
+  exceeded: { tone: "warn", symbol: "!", label: "Exceeded" },
+  unknown: { tone: "unknown", symbol: "?", label: "Unknown" },
+};
+
+function known(total: { readonly bytes: number; readonly complete: boolean }): string {
+  return `${total.complete ? "" : "at least "}${total.bytes} bytes`;
+}
+
+function signed(bytes: number): string {
+  return bytes > 0 ? `+${bytes}` : String(bytes);
 }
 
 export function createReportView(model: ReportModel): ReportView {
@@ -479,7 +566,7 @@ export function createReportView(model: ReportModel): ReportView {
           ? "not planned"
           : `${summary.create} to create · ${summary.update} to update · ${summary.delete} to remove · ${summary.unchanged} unchanged · ${summary.conflict} conflict(s)`,
       total: model.installation.entries.length,
-      groups: (["skill", "agent", "mcp", "hook"] as const).map((kind) => ({
+      groups: (["skill", "agent", "mcp", "hook", "settings"] as const).map((kind) => ({
         title: OWNERSHIP_TITLES[kind],
         tableLabel: `${OWNERSHIP_TITLES[kind]} recorded in the lock`,
         entries: model.installation.entries

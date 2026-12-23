@@ -74,6 +74,12 @@ const cases: readonly Case[] = [
   },
   { command: "doctor", args: ["doctor", "--json"], keys: ["diagnostics", "targets"] },
   { command: "audit", args: ["audit", "--json"], keys: ["schemaVersion", "providers"] },
+  { command: "audit", args: ["audit", "--check", "--json"], keys: ["installed", "budget"] },
+  {
+    command: "optimize",
+    args: ["optimize", "--json"],
+    keys: ["schemaVersion", "recommendations", "notEvaluated"],
+  },
   { command: "graph", args: ["graph", "--json"], keys: ["project", "relations"] },
   { command: "graph", args: ["graph", "--format", "json"], keys: ["project", "relations"] },
   { command: "graph show", args: ["graph", "show", "api", "--json"], keys: ["id", "name", "type"] },

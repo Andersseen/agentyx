@@ -1,34 +1,22 @@
 ---
 name: engineering-principles
-description: Boundaries, coupling and correctness judgment. Use for design decisions where long-term maintenance is at stake.
+description: Boundaries, coupling and correctness judgment. Use when deciding where a responsibility, dependency or abstraction belongs.
 ---
 
 # Engineering principles
 
-Use these principles as judgment, not ceremony.
+- **Split on real boundaries only:** a different reason to change, lifetime or owner. Keep related
+  decisions together otherwise.
+- **Earn every indirection.** Composition over inheritance; add a framework, container, factory or
+  interface only when it removes complexity you can point to today.
+- **Pass the least.** Give a collaborator the smallest data it needs. Do not let storage, transport,
+  UI or provider details appear in domain signatures.
+- **Make invalid states unrepresentable** with schemas, discriminants, required fields and
+  exhaustive checks. Reject invalid input explicitly; never repair it silently.
+- **Prefer small duplication** to an abstraction that hides an important difference. Extract when a
+  third use shows what is really common.
 
-## Shape
+## Check the design
 
-Prefer simple designs with explicit responsibilities. Keep related decisions close together, and
-separate code only when the boundary is real: different reasons to change, different lifetimes, or
-different owners.
-
-Favor composition when it keeps behavior visible. Inheritance, frameworks, service containers, and
-factories earn their place only when they remove concrete complexity.
-
-## Coupling
-
-Minimize what modules need to know about each other. Pass the smallest data a collaborator needs,
-return predictable results, and avoid leaking storage, transport, UI, or provider details through
-domain APIs.
-
-## Correctness
-
-Make invalid states difficult to represent. Use schemas, discriminants, required fields, and
-exhaustive checks where they clarify the model. Fail explicitly when input is invalid instead of
-silently repairing it.
-
-## Maintainability
-
-Optimize for the next person reading the code. A small amount of duplication can be cheaper than an
-abstraction that hides the important difference.
+Name one likely future change and list the files it would touch. If unrelated modules are on the
+list, the boundary is in the wrong place. If a layer only forwards calls, remove it.

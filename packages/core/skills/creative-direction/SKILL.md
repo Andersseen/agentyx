@@ -1,13 +1,12 @@
 ---
 name: creative-direction
-description: Decide what an expressive website should feel and look like before writing components, by choosing one idea from contrasting directions. Use before a meaningful new website, landing page or expressive redesign.
+description: Choose one visual idea for an expressive website before writing components. Use before a new website, landing page or expressive redesign.
 ---
 
 # Creative direction
 
-Use this before a meaningful new website, landing page or redesign where expression matters. Skip it
-for routine product screens and for small edits inside an established look; there, preserve the
-existing brand and design system.
+Skip this for routine product screens and small edits inside an established look; there, preserve
+the existing brand and design system.
 
 ## Extract the brief
 

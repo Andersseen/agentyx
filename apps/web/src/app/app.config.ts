@@ -20,13 +20,19 @@ export const docsRoute: Route = {
   loadChildren: () => import("./docs.routes").then((module) => module.docsRoutes),
 };
 
+/** Skills are browsed inside their packs. `public/_redirects` covers a direct request to the host. */
+const skillsRedirect: Route = {
+  path: "skills",
+  children: [{ path: "**", redirectTo: "/packs" }],
+};
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     // Internal links are routerLinks, so fragment navigation and scroll restoration belong to the
     // router; without these options a `[fragment]` link changes the URL but never scrolls.
     provideFileRouter(
-      withExtraRoutes([docsRoute]),
+      withExtraRoutes([docsRoute, skillsRedirect]),
       withInMemoryScrolling({ anchorScrolling: "enabled", scrollPositionRestoration: "enabled" }),
     ),
     provideHttpClient(withInterceptors([requestContextInterceptor])),

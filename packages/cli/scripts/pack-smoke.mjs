@@ -59,17 +59,12 @@ await writeFile(
       dependencies: {
         "@agentyx/cli": fileSpec(cliTarball),
       },
-      pnpm: {
-        overrides: {
-          "@agentyx/core": fileSpec(coreTarball),
-          "@agentyx/adapters": fileSpec(adaptersTarball),
-        },
-      },
     },
     null,
     2,
   )}\n`,
 );
+await writeLocalOverrides(projectDir);
 await writeFile(join(projectDir, "tsconfig.json"), '{"compilerOptions":{"strict":true}}\n');
 
 await run("pnpm", ["install", "--ignore-scripts", "--store-dir", packageCacheDir], projectDir);
@@ -489,6 +484,8 @@ await writeFile(join(lifeDir, "package.json"), '{"name":"life","private":true}\n
 // Hooks run `npx --no-install agentyx`; Doctor only checks that a project-local bin exists.
 await mkdir(join(lifeDir, "node_modules", ".bin"), { recursive: true });
 await writeFile(join(lifeDir, "node_modules", ".bin", "agentyx"), "#!/bin/sh\n");
+await mkdir(join(lifeDir, "node_modules", "@agentyx", "cli"), { recursive: true });
+await writeFile(join(lifeDir, "node_modules", "@agentyx", "cli", "package.json"), "{}\n");
 await run(
   CLI,
   [
@@ -756,17 +753,12 @@ await writeFile(
       name: "agentyx-reproducibility-checkout",
       private: true,
       devDependencies: { "@agentyx/cli": fileSpec(cliTarball) },
-      pnpm: {
-        overrides: {
-          "@agentyx/core": fileSpec(coreTarball),
-          "@agentyx/adapters": fileSpec(adaptersTarball),
-        },
-      },
     },
     null,
     2,
   )}\n`,
 );
+await writeLocalOverrides(checkoutDir);
 await run("pnpm", ["install", "--offline", "--store-dir", packageCacheDir], checkoutDir);
 const checkoutPackage = JSON.parse(
   await readFile(join(checkoutDir, "node_modules/@agentyx/cli/package.json"), "utf8"),
@@ -976,6 +968,25 @@ async function assertAssets(coreRoot) {
   }
   for (const agent of ["agentyx-planner", "agentyx-reviewer", "agentyx-verifier"])
     await readFile(join(coreRoot, "agents", `${agent}.json`), "utf8");
+}
+
+/**
+ * Points the transitive packages at the tarballs under test. Written to pnpm-workspace.yaml because
+ * recent pnpm versions ignore `pnpm.overrides` in package.json, and would quietly install the
+ * published packages of the same version instead.
+ */
+async function writeLocalOverrides(directory) {
+  const overrides = {
+    "@agentyx/core": fileSpec(coreTarball),
+    "@agentyx/adapters": fileSpec(adaptersTarball),
+  };
+
+  await writeFile(
+    join(directory, "pnpm-workspace.yaml"),
+    `overrides:\n${Object.entries(overrides)
+      .map(([name, spec]) => `  ${JSON.stringify(name)}: ${JSON.stringify(spec)}\n`)
+      .join("")}`,
+  );
 }
 
 function assertPublishedDependency(packageJson, dependency) {

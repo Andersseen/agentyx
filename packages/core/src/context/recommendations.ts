@@ -143,7 +143,11 @@ export function recommendContextChanges(input: RecommendationInput): AuditRecomm
           : `${first} and ${rest.join(", ")} have substantial textual overlap. Review whether both are needed.`,
       evidence: {
         class: "exact-static",
-        details: { sources: overlap.sources, characters: overlap.characters },
+        details: {
+          sources: overlap.sources,
+          characters: overlap.characters,
+          removableBytes: overlap.removableBytes,
+        },
       },
     });
   }

@@ -464,7 +464,7 @@ describe("applyInstallPlans manifest", () => {
         hooks: [
           {
             type: "command",
-            command: "npx --no-install agentyx doctor --hook",
+            command: "npx --no-install --offline --package=@agentyx/cli -- agentyx doctor --hook",
             statusMessage: "agentyx:session-doctor-bootstrap",
           },
         ],

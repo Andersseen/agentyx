@@ -2,6 +2,7 @@ import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildReportModel } from "../src/report/model.js";
+import { renderReportHtml } from "../src/report/render.js";
 import {
   addLocalSkill,
   cleanupProjects,
@@ -168,6 +169,16 @@ describe("report model", () => {
     expect(recorded).toContain(dropped.path);
     expect(after.installation.entries.map((entry) => entry.path)).not.toContain(dropped.path);
     expect(after.harness.some((entry) => entry.name === dropped.skill && entry.active)).toBe(true);
+  });
+
+  it("shows a provider's combined settings document among the owned files", async () => {
+    const cwd = await reportProject({ packs: ["efficiency"], targets: ["qwen"] });
+    await sync(cwd);
+    const model = await buildReportModel(cwd);
+    const html = renderReportHtml(model);
+
+    expect(model.installation.entries.map((entry) => entry.path)).toContain(".qwen/settings.json");
+    expect(html).toContain("Provider settings (MCP + hooks)");
   });
 
   it("flags recorded files that are missing or edited", async () => {

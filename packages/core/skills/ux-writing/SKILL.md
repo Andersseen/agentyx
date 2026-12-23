@@ -5,9 +5,8 @@ description: Clear, consistent interface copy. Use when writing labels, errors, 
 
 # UX writing
 
-Write for the task in front of the person, not for marketing. Use familiar, consistent terminology
-and let labels reveal the action and its consequence. Prefer “Save API key” or “Remove member” to a
-vague “Continue” when the result is known. Useful beats clever; concise does not mean cryptic.
+Use familiar terms and let labels reveal the action and its consequence. Prefer “Save API key” or
+“Remove member” to a vague “Continue” when the result is known.
 
 Apply the same standard to every state:
 
@@ -24,3 +23,6 @@ Keep terminology stable across navigation, forms, notifications and documentatio
 localization and text expansion: do not encode meaning in truncation or assume every label fits in
 English. Use extra care for financial, medical, security and other high-stakes language; make scope,
 consequence and uncertainty explicit.
+
+Before handoff, search the interface for each new term: one concept, one name. Then read every
+message without its screen; it should still say what happened and what to do.

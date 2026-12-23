@@ -25,7 +25,7 @@ describe("Claude Code hook rendering", () => {
     const entry = JSON.parse(content).hooks.SessionStart[0].hooks[0];
 
     expect(entry.command).toBe(
-      "npx --no-install agentyx doctor --hook 'C:\\Program Files\\Agentyx'",
+      "npx --no-install --offline --package=@agentyx/cli -- agentyx doctor --hook 'C:\\Program Files\\Agentyx'",
     );
     expect(entry.args).toBeUndefined();
   });
@@ -55,7 +55,7 @@ describe("Claude Code hook rendering", () => {
         hooks: [
           {
             type: "command",
-            command: "npx --no-install agentyx doctor --hook",
+            command: "npx --no-install --offline --package=@agentyx/cli -- agentyx doctor --hook",
             statusMessage: "agentyx:session-doctor-bootstrap",
           },
         ],
@@ -80,7 +80,8 @@ describe("Claude Code hook rendering", () => {
               { type: "command", command: "echo", args: ["hi"] },
               {
                 type: "command",
-                command: "npx --no-install agentyx doctor --hook",
+                command:
+                  "npx --no-install --offline --package=@agentyx/cli -- agentyx doctor --hook",
                 statusMessage: "agentyx:session-doctor-bootstrap",
               },
             ],
@@ -110,7 +111,15 @@ describe("Claude Code hook rendering", () => {
               {
                 type: "command",
                 command: "npx",
-                args: ["--no-install", "agentyx", "doctor", "--hook"],
+                args: [
+                  "--no-install",
+                  "--offline",
+                  "--package=@agentyx/cli",
+                  "--",
+                  "agentyx",
+                  "doctor",
+                  "--hook",
+                ],
                 statusMessage: "agentyx:session-doctor-bootstrap",
               },
             ],

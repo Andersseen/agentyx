@@ -10,6 +10,8 @@ matrix, and the product documentation.
 | `/` | Landing: value proposition, workflow, doctor, provider teaser, interactive pack catalogue. |
 | `/packs` | The full pack catalogue with per-pack detail. |
 | `/providers` | The compatibility matrix: destinations and observability per provider, limits stated plainly. |
+| `/skills`, `/skills/…` | Redirect to `/packs`, where Skills are listed inside their packs. |
+| anything else | A not-found page with useful links, prerendered as `404.html`. |
 | `/docs/…` | Documentation region, rendered from Markdown by [`@doqs/analog`](https://www.npmjs.com/package/@doqs/analog). |
 
 Documentation content lives in `src/content/docs/**.md` with `title`, `description`, `group` and
@@ -58,7 +60,9 @@ documentation region on desktop and mobile widths, including a horizontal-overfl
 pnpm --filter @agentyx/web build
 ```
 
-Output is written to `dist/analog/public` and is ready for Cloudflare Pages.
+Output is written to `dist/analog/public` and is ready for Cloudflare Pages. The top-level `404.html`
+[turns off the single-page fallback](https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering),
+so a new route must be added to `prerender.routes` in `vite.config.ts` or the host answers 404.
 
 ## Deploy to Cloudflare Pages
 

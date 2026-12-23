@@ -1,19 +1,22 @@
-import { builtInAdapterRegistry } from "@agentyx/adapters";
+import { builtInAdapterRegistry, type InstalledSkillInspection } from "@agentyx/adapters";
 import {
   type AgentyxProject,
   type AuditRecommendation,
+  type BudgetReport,
   builtInAgentRegistry,
   builtInSkillRegistry,
   type ContextVisibility,
   deriveCapabilityProvenance,
   discoverInstructionFiles,
   type EvidenceClass,
+  evaluateContextBudget,
   findTextOverlaps,
   formatSkillMarkdown,
   type HarnessFootprint,
   type InstructionFile,
   type McpDefinitionLoading,
   measureText,
+  type OverlapSource,
   type ProviderContextLoading,
   type ResolvedAgentyxConfig,
   recommendContextChanges,
@@ -27,6 +30,12 @@ import {
 } from "@agentyx/core";
 import type { HarnessReports } from "../commands/doctor-harness.js";
 import { cliVersion } from "../version.js";
+import {
+  type AuditInstalled,
+  budgetMeasurements,
+  measureReferences,
+  summarizeInstalled,
+} from "./installed.js";
 
 /** Version of the `agentyx audit --json` contract. */
 export const AUDIT_SCHEMA_VERSION = 1;
@@ -43,6 +52,8 @@ export interface AuditSkill {
   readonly metadata: TextMeasure;
   /** The instruction body, loaded when the Skill is used (where the provider does so). */
   readonly body: TextMeasure;
+  /** Supporting files, read only when the body points to them. Not part of `body`. */
+  readonly references: { readonly count: number; readonly bytes: number };
 }
 
 export interface AuditProvider {
@@ -106,6 +117,7 @@ export interface AuditReport {
       readonly instructions: TextMeasure;
     };
   };
+  /** What the configuration resolves to, whatever is on disk. See `installed` for the files. */
   readonly skills: {
     readonly evidence: EvidenceClass;
     readonly count: number;
@@ -113,6 +125,10 @@ export interface AuditReport {
     readonly bodies: TextMeasure;
     readonly items: readonly AuditSkill[];
   };
+  /** The Skill files actually present, and how they differ from `skills`. */
+  readonly installed: AuditInstalled;
+  /** `null` when the project sets no `contextBudget`. */
+  readonly budget: BudgetReport | null;
   readonly mcp: {
     readonly evidence: EvidenceClass;
     readonly note: string;
@@ -148,9 +164,19 @@ export interface AuditModelInput {
   readonly recommendedPacks: readonly string[];
   readonly installation: InstallationState;
   readonly harness: HarnessReports;
+  readonly inspection: InstalledSkillInspection;
 }
 
-export async function buildAuditModel(input: AuditModelInput): Promise<AuditReport> {
+/** The report plus the texts it was measured from, which stay in the process. */
+export interface AuditAnalysis {
+  readonly report: AuditReport;
+  readonly project: AgentyxProject | undefined;
+  readonly harness: HarnessReports;
+  /** Never serialize these. */
+  readonly texts: readonly OverlapSource[];
+}
+
+export async function buildAuditModel(input: AuditModelInput): Promise<AuditAnalysis> {
   const { project, resolved, harness } = input;
   const targets = resolved?.targets ?? [];
   // Without configured targets every known provider is shown: instructions exist regardless.
@@ -189,17 +215,21 @@ export async function buildAuditModel(input: AuditModelInput): Promise<AuditRepo
       descriptionCharacters: [...skill.description].length,
       metadata: measureText(`${skill.name}\n${skill.description}`),
       body: measureText(skill.content),
+      references: measureReferences(skill.references),
     };
   });
 
   // Paths and Skill names are the only identifiers an overlap carries; the text never leaves here.
-  const overlaps = findTextOverlaps([
+  const texts = [
     ...[...instructions.contents].map(([path, text]) => ({ id: path, text })),
     ...definitions.map((skill) => ({
       id: `skill:${skill.name}`,
       text: formatSkillMarkdown(skill),
     })),
-  ]);
+  ];
+  const overlaps = findTextOverlaps(texts);
+  const installed = summarizeInstalled(input.inspection, known);
+  const budget = project?.config.contextBudget;
 
   const configured = new Set(project?.config.packs ?? []);
   const recommended = new Set(input.recommendedPacks);
@@ -277,7 +307,7 @@ export async function buildAuditModel(input: AuditModelInput): Promise<AuditRepo
   const footprint = resolved === undefined ? null : harness.harness.footprint;
   const utilization = harness.utilization;
 
-  return {
+  const report: AuditReport = {
     schemaVersion: AUDIT_SCHEMA_VERSION,
     agentyxVersion: cliVersion,
     project: {
@@ -306,6 +336,19 @@ export async function buildAuditModel(input: AuditModelInput): Promise<AuditRepo
       bodies: sumMeasures(skills.map((skill) => skill.body)),
       items: skills,
     },
+    installed,
+    budget:
+      budget === undefined
+        ? null
+        : evaluateContextBudget(
+            budget,
+            budgetMeasurements({
+              skills,
+              installed,
+              instructions: instructions.files,
+              providers: known,
+            }),
+          ),
     mcp: {
       evidence: "unavailable",
       note: "Tool definition sizes are not known without connecting; contextCost is a qualitative rating.",
@@ -340,4 +383,6 @@ export async function buildAuditModel(input: AuditModelInput): Promise<AuditRepo
       additionalPacks: footprint?.breadth.additional ?? [],
     }),
   };
+
+  return { report, project, harness, texts };
 }

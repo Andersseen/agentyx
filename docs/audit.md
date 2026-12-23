@@ -6,6 +6,7 @@ structured sensibly.
 ```sh
 agentyx audit          # readable summary
 agentyx audit --json   # versioned report (schemaVersion 1)
+agentyx audit --check  # exit 1 when a budget with onExceeded "fail" is exceeded
 ```
 
 The command is read-only and offline. It calls no model, starts no process, needs no provider CLI or
@@ -55,10 +56,124 @@ is not Agentyx's cost. Fresh-session ("cold-start") context is `unavailable`: th
 probe in this release, because the reviewed documentation does not settle the usage fields and their
 cache semantics for headless runs well enough to publish a number.
 
+## Expected and installed
+
+`audit` measures Skills twice, because they can differ:
+
+- **Expected** is what `.agentyx.json` resolves to with this Agentyx version. It is the `skills` section
+  and has the same meaning as in earlier releases.
+- **Installed** is what is on disk now, in the `installed` section. If someone adds 10 KB to
+  `.claude/skills/planning/SKILL.md`, only this section changes.
+
+Each installed Skill has a status:
+
+| Status | Meaning |
+| --- | --- |
+| `matching` | same content as expected |
+| `modified` | edited since Agentyx wrote it |
+| `outdated` | as Agentyx wrote it, but the expected content has changed; run `agentyx sync` |
+| `differs` | different from expected, and nothing records who wrote it |
+| `missing` | the lock says it was installed, but the file is gone |
+| `not-installed` | expected and never installed |
+| `stale` | managed, but no longer part of the configuration |
+| `extra` | a Skill in the provider's directory that Agentyx does not own |
+| `unreadable` | present but could not be read; its size is unknown, never zero |
+
+Three totals answer three questions. Do not add them together:
+
+- **On disk** counts each path once, even when two providers share it. Codex and Kimi Code both use
+  `.agents/skills`.
+- **Distinct content** counts identical copies once.
+- **Per provider** is what that provider can find in its own directory, including Skills Agentyx does
+  not own.
+
+How much of this reaches a model is reported as unknown.
+
+## Context budget
+
+A budget is your own limit, in bytes, on static context. It is optional:
+
+```json
+{
+  "packs": ["technical", "typescript"],
+  "targets": ["claude", "codex"],
+  "contextBudget": {
+    "catalogBytes": 2000,
+    "skillBodyBytes": 4000,
+    "totalSkillBodyBytes": 20000,
+    "residentInstructionBytes": 8192,
+    "onExceeded": "fail"
+  }
+}
+```
+
+| Field | What it limits |
+| --- | --- |
+| `catalogBytes` | names and descriptions of all Skills together |
+| `skillBodyBytes` | the body of any one Skill |
+| `totalSkillBodyBytes` | all Skill bodies together |
+| `residentInstructionBytes` | project instruction files the provider documents it loads at session start |
+| `onExceeded` | `"warn"` (default) or `"fail"` |
+
+Set at least one limit. Limits are whole numbers above zero, and a value equal to the limit is within
+it. Skill limits are checked against the expected Skills once and against the installed ones for each
+provider. Reference files are reported but do not count toward a body limit.
+
+`agentyx audit` shows the result and always exits 0. `agentyx audit --check` is for CI:
+
+| Result | `onExceeded: "warn"` | `onExceeded: "fail"` |
+| --- | --- | --- |
+| no budget, or within it | 0 | 0 |
+| exceeded | 0 | **1** |
+| unknown: a file could not be measured | 0 | 0, reported as unknown |
+
+If what could be measured is already over the limit, the result is exceeded even when something else is
+unknown. With `--json`, stdout is only the report, whatever the exit code. An invalid
+`.agentyx.json` exits 1.
+
+Agentyx suggests no default. Run `agentyx audit`, decide what is reasonable for the project and set the
+limits slightly above it. The budget is not part of the lock, so changing it does not make a lock stale.
+
+## Suggestions
+
+```sh
+agentyx optimize
+agentyx optimize --json   # versioned report (schemaVersion 1)
+```
+
+`optimize` turns the same measurements into suggestions. It is read-only and offline, and it always exits
+0 when the configuration is valid. Each suggestion has a stable `id` and `code`, the affected Skill, file
+or pack, the evidence, a reason, an action and a confidence. `estimatedReduction` is static bytes and is
+null when it cannot be calculated. Two suggestions can cover the same bytes, so do not add them up.
+
+Besides the audit codes, it reports `context_budget_exceeded`, `repeated_section`,
+`duplicate_verification_workflow`, `long_skill_description` (over 400 characters),
+`progressive_disclosure_candidate` and `large_skill_body` (over 8 KiB), `redundant_pack`,
+`stale_installed_skill` and `installed_skill_larger_than_expected`. The numeric thresholds are Agentyx
+review prompts, not provider limits.
+
+It never suggests removing a Skill because no use was observed on a provider that cannot show it, and it
+says what it did not evaluate. Shared vocabulary is not overlap: only literally repeated text or the
+same list of commands counts.
+
+## Reference files
+
+A Skill can keep detail that is needed only sometimes in Markdown files under `references/`, linked from
+its `SKILL.md`. Agentyx installs them beside it, records each one in the lock and treats edits, drift
+and removal as it does for `SKILL.md`. Two built-in Skills use them: `aria-patterns` and
+`schema-migrations`.
+
+All four providers document supporting files next to `SKILL.md`. Only Claude Code states plainly that they
+load on demand, so whether an agent opens one stays unknown. A Skill must therefore be usable without its
+references. Only regular `references/*.md` files are installed: no scripts, no other
+types, no subdirectories and no symbolic links.
+
 ## JSON contract
 
 Top level: `schemaVersion`, `agentyxVersion`, `project`, `providers`, `instructions`, `harness`,
-`skills`, `mcp`, `overlaps`, `observations`, `measurements`, `recommendations`. Each recommendation
+`skills`, `installed`, `budget`, `mcp`, `overlaps`, `observations`, `measurements`,
+`recommendations`. `installed`, `budget`, `skills.items[].references` and `overlaps[].removableBytes`
+are new in 0.29; nothing older changed. `budget` is null when none is configured. Each recommendation
 has a stable `code`, a `message` and `evidence` (`class`, `details`). Paths are project-relative.
 Instruction text and Skill bodies are never included.
 

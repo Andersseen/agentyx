@@ -5,25 +5,19 @@ description: Angular feature boundaries, DI, change detection and accessibility.
 
 # Angular architecture
 
-Keep Angular structure feature-oriented and explicit.
+- **Organize by feature:** components, services, routes and tests together. Lazy-load each feature
+  with `loadComponent` or `loadChildren`.
+- **State lives with its owner.** Keep local state in the component. Share it through a service
+  provided at the narrowest level: component, route `providers`, then root. A root service lives as
+  long as the app.
+- **Components** render and translate events; services hold data access and rules. Split container
+  from presentation only when it clarifies ownership or testing.
+- **Direction:** features do not import each other's internals. Move shared code down, not sideways.
+- **Change detection:** write for `OnPush` and zoneless. Update through signals, inputs, template
+  events or the async pipe. Mutating an object in place or setting a field in a timer does not
+  schedule a render.
+- **Cross-cutting behavior:** functional guards, resolvers and interceptors. A guard improves
+  navigation; it is not authorization.
+- **Accessibility:** after a route change, set the title and move focus to the new content.
 
-## Boundaries
-
-Group components, services, routes, and tests around features. Put state where it is owned: local
-component state stays local, shared state belongs in a focused service, and global services should
-be rare.
-
-## Components and DI
-
-Use services and dependency injection for reusable behavior and integration boundaries. Prefer
-presentational/container separation only when it clarifies ownership or testing.
-
-## Rendering
-
-Design for `OnPush` and zoneless-compatible updates: signals, async pipe, explicit events, and clear
-change notifications. Avoid code that depends on zone patching side effects.
-
-## Accessibility
-
-Preserve semantic HTML, labels, keyboard access, focus management, and ARIA only where semantics
-need help.
+Check with a production build: the feature lands in its own chunk and no shared code imports it.

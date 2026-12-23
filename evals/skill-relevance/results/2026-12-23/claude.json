@@ -1,0 +1,8 @@
+{
+  "relevanceVersion": 1,
+  "provider": "claude",
+  "status": "blocked",
+  "reason": "provider-cli-not-installed",
+  "runs": [],
+  "summary": null
+}

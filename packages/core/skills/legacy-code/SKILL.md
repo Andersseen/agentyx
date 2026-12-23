@@ -5,30 +5,16 @@ description: Work safely where tests are weak or missing. Use before changing un
 
 # Working with legacy code
 
-Legacy code is code you are afraid to change. The goal of each visit is to leave it slightly less
-frightening than you found it.
+1. **Understand first.** Read the callers and the history of the strange part. An odd condition
+   usually encodes a requirement or an old incident; ask or record it before removing it.
+2. **Characterize.** Write tests that capture what the code does today, even where it looks wrong,
+   because callers may depend on it. Report suspected bugs instead of fixing them silently.
+3. **Find a seam.** Pass in the clock, client or file access, or extract the piece you need, so it
+   can run in a test. Keep these enabling edits small and mechanical, since they are made without
+   cover.
+4. **Make the change** in the covered area.
+5. **Improve only what you touched:** a clearer name, a test, dead code you proved unused. Searches
+   miss dynamic calls, configuration and external consumers.
 
-## Characterize before changing
-
-When behavior is undocumented and untested, write tests that capture what the code does today, even
-where that looks wrong. Those tests describe reality, and reality is what callers depend on.
-
-## Find a seam
-
-Introduce a boundary where a dependency can be substituted, so a piece becomes testable without
-rewriting the whole. A narrow seam beats a broad refactor performed blind.
-
-## Assume the strangeness has a reason
-
-Odd conditionals and special cases usually encode a real requirement or an old incident. Find out why
-before deleting; unexplained code is not the same as unnecessary code.
-
-## Improve what you touch
-
-Leave the area you worked in better: a name clarified, a test added, dead code removed. Repository-
-wide cleanup campaigns stall, while incremental improvement compounds.
-
-## Do not rewrite by default
-
-A rewrite discards embedded knowledge and restarts the bug-discovery process from zero. Prefer
-strangling the old implementation behind a stable interface, one piece at a time.
+Do not rewrite by default. To replace a component, put an interface in front of it and move one
+behavior at a time, comparing old and new results, until the old one has no callers.

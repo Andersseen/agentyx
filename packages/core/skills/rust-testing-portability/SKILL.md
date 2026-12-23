@@ -1,6 +1,6 @@
 ---
 name: rust-testing-portability
-description: Write deterministic, portable Rust tests that cover regressions and user-visible behavior. Use when adding or fixing Rust tests, fixing a bug, or touching code that must run on Linux, macOS and Windows.
+description: Deterministic, portable Rust tests. Use when adding or fixing Rust tests, or touching Rust code that must run on Linux, macOS and Windows.
 ---
 
 # Rust testing and portability

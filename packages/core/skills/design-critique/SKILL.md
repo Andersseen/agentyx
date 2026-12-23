@@ -1,12 +1,12 @@
 ---
 name: design-critique
-description: Run one bounded critique of a finished creative web design, asking which choices belong to the concept and which are generic defaults. Use after implementing an expressive page.
+description: One bounded critique that separates concept from generic defaults. Use after implementing an expressive page.
 ---
 
 # Design critique
 
-Use this after implementing an expressive page and, ideally, after seeing it rendered. The core
-question: which parts of this design could I have produced for almost any startup?
+Critique the rendered page when possible. The core question: which parts of this design could belong
+to almost any product?
 
 ## Pass 1: concept test
 
@@ -17,14 +17,14 @@ centered, a highlighted word in the headline, a generic browser mockup, arbitrar
 meaningless arrows, identical fade-up entrances, icon tiles as filler, excess borders and uniform
 section rhythm.
 
-None of these are banned. For each, ask whether it belongs to the design concept. If yes, keep it. If
-not, replace it with something drawn from the product, or simplify it away.
+None of these are banned. For each, ask whether it belongs to the design concept. If yes, keep it.
+If not, replace it with something drawn from the product, or simplify it away.
 
 ## Pass 2: craft test
 
 Look for hierarchy that is flat or competing, density that is excessive or too sparse, weak
-transitions between sections, type that does not hold at narrow widths, composition that only
-stacks on mobile, decoration with no job and drift from the established brand or design system.
+transitions between sections, type that does not hold at narrow widths, composition that only stacks
+on mobile, decoration with no job and drift from the established brand or design system.
 
 ## Pass 3: floor test
 

@@ -5,30 +5,18 @@ description: Transaction boundaries and concurrent writes. Use when writes must 
 
 # Transactions and consistency
 
-Concurrency defects are rare in testing and constant in production. Decide the boundary and the
-isolation deliberately.
+- **Boundary:** cover exactly the writes that must succeed or fail together, and nothing slower.
+- **No external calls inside.** They cannot be rolled back and their latency becomes lock time. To
+  change data and publish a message, write the message to an outbox table in the same transaction
+  and send it afterwards.
+- **Read-then-write races.** Prefer one atomic statement (`SET n = n - 1 WHERE n > 0`), then check
+  the affected row count. Otherwise use a version column or a row lock. A transaction alone does not
+  prevent a lost update at common default isolation levels.
+- **Uniqueness** needs a constraint. Checking first and then inserting races.
+- **Know your isolation level.** Under serializable or snapshot isolation, expect conflict errors
+  and rerun the whole transaction, with a limit.
+- **Deadlocks:** lock rows in a consistent order, and retry the one that is aborted.
+- **Retries:** clients, queues and proxies all repeat requests. Store an idempotency key under a
+  unique constraint, in the same transaction as the effect.
 
-## Scope transactions tightly
-
-A transaction should cover exactly the writes that must succeed or fail together. Long transactions
-hold locks and connections, and turn one slow operation into a system-wide stall.
-
-## Keep external calls outside
-
-Never hold a transaction open across a network request to another service. The remote call cannot be
-rolled back, and its latency becomes lock duration.
-
-## Know your isolation level
-
-The default isolation of your database determines which anomalies are possible. Read-modify-write
-sequences need explicit locking or a compare-and-set, because reading and then writing is not atomic.
-
-## Make retries safe
-
-Give operations an idempotency key so a retried request cannot apply twice. Clients, queues and
-proxies all retry, and at-least-once delivery is the normal case.
-
-## Prefer atomic operations to read-then-write
-
-Let the database compute the new value in one statement instead of reading it into the application
-and writing it back. That closes the window where another writer intervenes.
+Test it with two real concurrent connections and with the same request sent twice.

@@ -5,30 +5,17 @@ description: Measure, fix the dominant cost, confirm the gain. Use when somethin
 
 # Performance profiling
 
-Optimization without measurement is guesswork that costs readability. Find the bottleneck, then fix
-the bottleneck.
+1. **Set the target:** the operation, the metric (a percentile, throughput or memory) and the value
+   that is good enough.
+2. **Reproduce** with a production build, realistic data and realistic concurrency. Record the
+   baseline over several runs and note the variation.
+3. **Profile** and find the largest contributor. Check whether time goes to CPU, waiting on I/O,
+   locks or garbage collection; a CPU profile does not show waiting.
+4. **Fix that one,** in this order: do less work, fewer round trips, better algorithm or data
+   structure, concurrency, caching, micro-optimization. A cache needs a key, a bound and an
+   invalidation rule.
+5. **Measure again** the same way. Keep the change only if the gain exceeds the noise; otherwise
+   revert it.
 
-## Measure first
-
-Profile under conditions that resemble production: realistic data volume, realistic concurrency, a
-production build. Development builds and toy datasets hide the actual cost.
-
-## Set a target
-
-Define what fast enough means before starting — a latency budget, a percentile, a throughput figure.
-Without a target, optimization has no finish line.
-
-## Fix the dominant cost
-
-Work on the largest contributor first. An improvement to code that accounts for two percent of
-runtime cannot matter, however large the factor.
-
-## Prefer algorithmic wins
-
-Removing repeated work, unnecessary round trips and quadratic behavior beats micro-optimization.
-Caching is a last resort, not a first move: it adds invalidation as a new class of bug.
-
-## Verify and keep the number
-
-Re-measure after the change and record the result. Track the metric so a regression is caught by the
-build rather than by users.
+Stop at the target. Report before and after numbers with the environment and method. Where the
+metric matters, add a benchmark or budget to the build so a regression is noticed.

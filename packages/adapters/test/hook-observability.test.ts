@@ -36,7 +36,8 @@ describe("hook rendering for observation", () => {
       hooks: [
         {
           type: "command",
-          command: "npx --no-install agentyx hook observe --provider claude",
+          command:
+            "npx --no-install --offline --package=@agentyx/cli -- agentyx hook observe --provider claude",
           statusMessage: "agentyx:observe-tool-use",
           async: true,
         },
@@ -60,7 +61,8 @@ describe("hook rendering for observation", () => {
     expect(Object.keys(hooks).sort()).toEqual(["PostToolUse", "SessionEnd", "SessionStart"]);
     expect(hooks.PostToolUse[0].hooks[0]).toMatchObject({
       type: "command",
-      command: "npx --no-install agentyx hook observe --provider codex",
+      command:
+        "npx --no-install --offline --package=@agentyx/cli -- agentyx hook observe --provider codex",
       statusMessage: "agentyx:observe-tool-use",
     });
     expect(hooks.PostToolUse[0].matcher).toBe("mcp__.*|Skill");

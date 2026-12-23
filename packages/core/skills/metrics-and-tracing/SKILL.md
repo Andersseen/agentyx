@@ -5,29 +5,22 @@ description: Metrics, traces and actionable alerts. Use when instrumenting a ser
 
 # Metrics and tracing
 
-Instrumentation should answer whether the system is healthy, and if not, where it broke.
+- **Measure at the boundary users touch:** request rate, errors and latency per operation. For
+  resources add utilization and saturation, such as queue depth or pool waits.
+- **Latency is a histogram.** Report p50, p95 and p99. Do not average percentiles across instances.
+- **Bound the labels.** Use route templates and status classes, never user identifiers, raw URLs or
+  messages; each combination is a stored series.
+- **Traces:** propagate the standard context across HTTP calls and queues, and create spans for
+  remote calls and expensive work. Put high-cardinality detail here. Sampling must keep errors and
+  slow requests.
 
-## Measure what users experience
+## Alerts
 
-Track request rate, error rate, latency and saturation at the boundaries users touch. Internal
-counters that no symptom maps to generate noise rather than signal.
+Page on symptoms users feel, preferably how fast the error budget is burning, not on causes such as
+CPU. Every alert has an owner, a threshold with a duration, and a first response. Remove those
+nobody acts on.
 
-## Use percentiles, never averages
+## Verify
 
-Averages conceal the tail where the damage is. Watch the high percentiles, because those are the
-requests people notice and complain about.
-
-## Trace across service boundaries
-
-Distributed traces show where time is spent in a request that crosses processes. In any system of
-more than a couple of services, this is the only practical way to locate latency.
-
-## Alert on symptoms, not causes
-
-Alert when users are affected, and let dashboards explain why. Cause-based alerts fire on conditions
-that are frequently harmless, and their volume trains people to ignore them.
-
-## Make every alert actionable
-
-An alert nobody can act on is noise that erodes attention. Each one needs an owner, a clear
-meaning and a documented first response.
+Generate a success, an error and a slow request, and see each in the metric and trace. Trigger a new
+alert once to prove that it fires and reaches someone.

@@ -5,29 +5,21 @@ description: Input validation, output encoding and least privilege. Use when han
 
 # Secure coding
 
-Treat every input crossing a trust boundary as hostile, including input from your own other services.
+Treat input crossing a trust boundary as hostile, including input from your own other services,
+files, headers and stored data.
 
-## Validate at the boundary
+- **Validate at the boundary:** structure, type, range and length. Allow-list what is valid.
+- **Never concatenate** input into SQL, shell commands, templates or paths. Use parameterized
+  queries and argument arrays without a shell.
+- **Paths:** resolve, then check that the result is still inside the intended directory, including
+  through links.
+- **Outbound requests** to user-supplied URLs: allow-list hosts and block internal addresses, also
+  after redirects.
+- **Encode at output** for the destination: HTML body, attribute, URL and SQL all differ. Avoid
+  raw-HTML escape hatches.
+- **Deserialize** untrusted data only into plain validated structures.
+- **Least privilege** for every process, token and database role, scoped per environment.
+- **Fail closed:** an exception must not fall through to permitted access. Return a generic error
+  and log the detail without secrets.
 
-Validate structure, type, range and length where untrusted data enters, and reject what does not
-conform. Allow-lists beat deny-lists: enumerate what is valid rather than guessing what is dangerous.
-
-## Never build queries or commands by concatenation
-
-Use parameterized queries and argument arrays. String interpolation into SQL, shell commands,
-templates or file paths is the root of injection.
-
-## Encode for the destination
-
-Escaping depends on where the value lands: HTML body, attribute, URL, SQL, shell and JSON all differ.
-Encode at the point of output, not on the way in.
-
-## Apply least privilege
-
-Give every process, token and database role the narrowest permissions that let it work. Scope
-credentials per environment so a leak in one does not compromise the others.
-
-## Fail closed
-
-On error, deny access and log the reason. An exception path that falls through to permitted access is
-a vulnerability, not a bug.
+Add a test with hostile input for each boundary you touched and see it refused.

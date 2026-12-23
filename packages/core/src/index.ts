@@ -61,6 +61,7 @@ export type {
   AgentyxConfig,
   AgentyxConfigInput,
   CapabilityExclusions,
+  ContextBudget,
   ProjectContext,
   ProjectMetadata,
   ProjectRelation,
@@ -69,6 +70,7 @@ export {
   agentyxConfigSchema,
   agentyxTargetSchema,
   capabilityExclusionsSchema,
+  contextBudgetSchema,
   enabledCapabilityNameSchema,
   projectContextSchema,
   projectMetadataSchema,
@@ -76,6 +78,13 @@ export {
   projectRelationTypeSchema,
   skillDirectorySchema,
 } from "./config/schema.js";
+export {
+  type BudgetCheck,
+  type BudgetItem,
+  type BudgetMeasurement,
+  type BudgetReport,
+  evaluateContextBudget,
+} from "./context/budget.js";
 export {
   discoverInstructionFiles,
   type InstructionDiscovery,
@@ -96,7 +105,18 @@ export {
   type SkillCatalogLoading,
   UNKNOWN_CONTEXT_LOADING,
 } from "./context/loading.js";
-export { findTextOverlaps, type OverlapSource, type TextOverlap } from "./context/overlap.js";
+export {
+  type Optimization,
+  type OptimizationResult,
+  suggestOptimizations,
+} from "./context/optimize.js";
+export {
+  findInternalRepeats,
+  findTextOverlaps,
+  findVerificationOverlaps,
+  type OverlapSource,
+  type TextOverlap,
+} from "./context/overlap.js";
 export {
   type AuditProviderInput,
   type AuditRecommendation,
@@ -104,7 +124,13 @@ export {
   type RecommendationInput,
   recommendContextChanges,
 } from "./context/recommendations.js";
-export { measureText, sumMeasures, type TextMeasure } from "./context/text.js";
+export {
+  measureSkillFile,
+  measureText,
+  type SkillFileMeasure,
+  sumMeasures,
+  type TextMeasure,
+} from "./context/text.js";
 export { AgentyxError } from "./errors.js";
 export type {
   BaselineCapability,
