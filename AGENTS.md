@@ -9,7 +9,8 @@ Agentyx is a provider-agnostic CLI for defining reusable development environment
 The current scope is deliberately narrow: a desired configuration model (`.agentyx.json`), pack and
 Skill registries, provider-agnostic MCP definitions, pack/Skill/MCP resolution, project detection,
 `init`, `configure`, `sync`, `audit` (read-only context footprint: instruction placement, Skill
-catalog against bodies, provider loading behavior), and `doctor` (configuration health, installed-state drift, harness
+catalog against bodies, expected against installed Skills, optional `contextBudget`, provider loading
+behavior), `optimize` (read-only, evidence-based reduction suggestions), and `doctor` (configuration health, installed-state drift, harness
 footprint, baseline-aware observations and conservative cleanup hints), provider-neutral lifecycle
 hooks (`SessionStart`, `SessionEnd`, `PostToolUse`), and
 provider adapters that install into Codex
@@ -40,6 +41,7 @@ pnpm agentyx configure --help
 pnpm agentyx sync --help
 pnpm agentyx doctor --help
 pnpm agentyx audit --json
+pnpm agentyx optimize
 pnpm agentyx resolve angular            # run the built CLI (requires pnpm build first)
 pnpm --silent agentyx resolve --json    # --silent keeps pnpm's banner out of stdout
 pnpm smoke:pack                       # pack artifacts and smoke-test the packaged CLI externally
@@ -83,6 +85,7 @@ packages/cli         Commander program and terminal output only (incl. the hidde
 packages/adapters    adapter contract, adapter registry, provider adapters,
                      install planning, filesystem executor
 examples/angular     .agentyx.json fixture, referenced by core, cli and adapter tests
+examples/context-budget  .agentyx.json with a contextBudget, checked by a cli test
 apps/web             the official website; consumes no workspace package
 ```
 

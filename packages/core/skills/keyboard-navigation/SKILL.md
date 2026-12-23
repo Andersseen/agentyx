@@ -5,30 +5,22 @@ description: Keyboard reachability, visible focus and escape routes. Use when bu
 
 # Keyboard navigation
 
-Anything achievable with a pointer must be achievable with a keyboard alone. This is the fastest
-accessibility check available: put the mouse away and use the feature.
+- **Reachable:** everything a pointer can do works with the keyboard, including actions shown on
+  hover.
+- **Order:** Tab follows reading order. Fix the document order; never use a positive `tabindex`.
+- **Visible focus:** do not remove an outline without a clear replacement, and check that sticky
+  headers do not cover the focused element. Prefer `:focus-visible`.
+- **No trap:** focus can leave every component except an open modal, which closes with Escape.
+- **Expected keys:** Enter and Space activate a button, Enter follows a link, Escape closes an
+  overlay, and arrows move inside composites such as tabs, menus and grids. A composite is one Tab
+  stop.
+- **Focus after change:** when content is removed, a dialog closes or a route changes, move focus
+  somewhere meaningful, never leave it on a deleted element.
+- **Skip link:** the first Tab stop on pages with repeated navigation.
+- Do not bind single-character shortcuts that cannot be turned off; they clash with assistive
+  technology.
 
-## Keep order logical
+## Check
 
-Tab order should follow the visual and logical reading order. Positive tab index values override
-document order and create sequences nobody can predict — leave them alone.
-
-## Make focus visible
-
-Every focusable element needs a clearly visible focus indicator with sufficient contrast. Removing
-default outlines without replacing them makes the interface unusable for keyboard users.
-
-## Never trap focus unintentionally
-
-Focus must be able to leave every component. Deliberate trapping belongs only in modal dialogs, and
-must always offer an escape.
-
-## Support the expected keys
-
-Enter and Space activate controls, Escape dismisses overlays, and arrow keys move within composite
-widgets such as menus, tabs and grids. Follow platform conventions rather than inventing shortcuts.
-
-## Offer a skip link
-
-Let users bypass repeated navigation to reach main content. Without it, every page begins with the
-same long traversal.
+Put the pointer away and complete the task: Tab forward and Shift+Tab back, operate every control,
+open and close each overlay. At every step you must be able to see where focus is.

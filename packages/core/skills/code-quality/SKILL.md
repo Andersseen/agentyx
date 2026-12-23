@@ -5,24 +5,14 @@ description: Clear, local, purposeful code. Use when editing existing code, nami
 
 # Code quality
 
-Write code that is easy to inspect and hard to misuse.
+- Match the naming, structure and error style of the module you are editing, even where you would
+  choose differently elsewhere.
+- Extract a helper when it names a useful idea or removes meaningful repetition, not to shorten a
+  function.
+- Remove what your change made dead. Leave unrelated cleanup out of the diff and mention it instead.
+- Add no option, parameter or export without a caller.
+- Comment why a choice exists, especially a surprising one. Do not restate the code.
+- Handle an error where something useful can be done about it. Preserve the original cause, and say
+  what failed and with which input. Never swallow one silently.
 
-## Local fit
-
-Match naming, structure, and error-handling style already used nearby. A change should look like it
-belongs in the module that owns it.
-
-## Purposeful units
-
-Keep functions and modules small enough to understand, but do not split code just to create layers.
-Each helper should name a useful idea or remove meaningful repetition.
-
-## Noise
-
-Delete dead code. Avoid speculative options, unused parameters, and exports nobody needs. Comments
-should explain why a choice exists, not restate what the code says.
-
-## Errors
-
-Handle errors where useful context exists. Preserve the original cause when it helps debugging, and
-return or throw errors with messages a caller can act on.
+Before finishing, reread the diff alone: every changed line should be explainable by the task.

@@ -10,6 +10,9 @@ pnpm dlx @agentyx/cli install --dry-run
 pnpm dlx @agentyx/cli install
 ```
 
+`npx @agentyx/cli init` works too. Use the scoped name: the unscoped npm package `agentyx` is a
+different project.
+
 Configuration is pack-first:
 
 ```json
@@ -40,6 +43,8 @@ agentyx graph
 agentyx report
 agentyx audit          # context footprint; read-only, sizes are bytes, not tokens
 agentyx audit --json
+agentyx audit --check  # exit 1 when a contextBudget set to "fail" is exceeded
+agentyx optimize       # suggestions with evidence; changes nothing
 agentyx graph --format mermaid
 agentyx graph owner authentication
 ```

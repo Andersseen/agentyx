@@ -5,30 +5,18 @@ description: Record costly-to-reverse decisions with context and consequences. U
 
 # Decision records
 
-Code shows what was built. A decision record preserves why, which is the part that is otherwise lost
-when people move on.
+Write one when a choice is costly to reverse or likely to be questioned: a datastore, protocol,
+module boundary, framework, security model. Skip routine choices.
 
-## Record decisions that are costly to reverse
+Follow the repository's existing format, numbering and location. Otherwise use one page:
 
-Write one for choices that shape structure: a datastore, a protocol, a boundary, a framework, a
-significant dependency. Routine or easily reversed choices do not need one.
+- **Title and status:** the decision as a statement; proposed, accepted or superseded; the date.
+- **Context:** the constraints and facts at the time, with what was unknown.
+- **Decision:** what will be done, in active voice.
+- **Alternatives:** each serious option and the specific reason it lost.
+- **Consequences:** what becomes harder as well as easier, and what would make you revisit this.
 
-## Capture the context
+Record the reasons people actually had. If you are reconstructing them from code, mark that as
+inference and ask someone who was there.
 
-State the forces at the time — constraints, deadlines, team size, what was known and what was not. A
-decision that looks wrong later is usually a decision whose context was forgotten.
-
-## Name the alternatives and why they lost
-
-The options rejected carry most of the value. Without them, a future reader re-opens a question that
-was already settled for good reasons.
-
-## State the consequences honestly
-
-Record what the choice makes harder as well as what it makes easier. Acknowledged tradeoffs are what
-let someone recognize later that the tradeoff has stopped being worth it.
-
-## Supersede, never rewrite
-
-When a decision changes, write a new record that replaces the old one and leave the original intact.
-The history of decisions is itself information.
+Do not rewrite an accepted record when the decision changes. Add a new one and link the two.

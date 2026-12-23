@@ -1,0 +1,8 @@
+{
+  "relevanceVersion": 1,
+  "provider": "qwen",
+  "status": "blocked",
+  "reason": "provider-cli-not-installed",
+  "runs": [],
+  "summary": null
+}

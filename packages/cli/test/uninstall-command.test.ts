@@ -120,6 +120,21 @@ describe("agentyx uninstall", () => {
     expect(config.mcpServers.mine).toEqual({ type: "stdio", command: "mine", args: [] });
   });
 
+  it.each([
+    ["claude", ".claude/settings.json"],
+    ["qwen", ".qwen/settings.json"],
+  ])("keeps no lock for %s settings that are the user's again", async (target, path) => {
+    const mine = { permissions: { allow: ["Bash(ls)"] } };
+    await writeConfig({ packs: ["efficiency"], targets: [target] });
+    await mkdir(join(projectDir, path, ".."), { recursive: true });
+    await writeFile(join(projectDir, path), JSON.stringify(mine));
+    await runInstallCommand({ ...installInput, cwd: projectDir });
+    await runUninstallCommand({ targets: [], dryRun: false, json: false, cwd: projectDir });
+
+    expect(JSON.parse(await readFile(join(projectDir, path), "utf8"))).toEqual(mine);
+    expect(await readdir(projectDir)).not.toContain(".agentyx.lock.json");
+  });
+
   it("uninstalls a single target and keeps the rest recorded", async () => {
     await writeConfig({ packs: ["technical"], targets: ["codex", "claude"] });
     await runInstallCommand({ ...installInput, cwd: projectDir });

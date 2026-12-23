@@ -5,30 +5,16 @@ description: One reviewable change per commit with a useful message. Use when co
 
 # Commit hygiene
 
-History is read far more often than it is written — during review, bisection and incident analysis.
-Optimize for those readers.
+- **Look first:** `git status` and `git diff --staged`. Stage named files or hunks rather than
+  everything, and leave unrelated changes out.
+- **One logical change per commit,** with the build passing. Put formatting, renames and moves in
+  their own commits.
+- **Message:** follow the repository's format. The subject says what the commit does, in about 50 to
+  70 characters. The body explains why, what was rejected and what may surprise a reader.
+- **Keep out** secrets, dependencies, build output not tracked by convention, and editor files. A
+  committed secret must be revoked; deleting it later is not enough.
+- **Tidy before sharing.** Reorder or squash local commits freely. Do not rewrite commits others may
+  have pulled.
+- Do not skip hooks to get a commit through; fix what they report.
 
-## One logical change per commit
-
-A commit should do one thing and leave the build working. Mixing a refactor, a fix and a formatting
-pass makes review harder and makes a clean revert impossible.
-
-## Explain why in the message
-
-The diff shows what changed; the message must say why. Summarize the intent in the subject and use
-the body for context, tradeoffs and consequences that are not visible in the code.
-
-## Never commit noise
-
-Keep generated files, dependencies, editor settings and secrets out. Anything committed once stays in
-history even after deletion.
-
-## Separate mechanical from meaningful
-
-Do formatting, renaming and moving in their own commits. A behavioral change hidden inside a
-thousand-line reformat will not be reviewed properly.
-
-## Tidy before sharing
-
-Rewriting local history to produce a coherent sequence is good practice. Rewriting history others
-have pulled is not — once pushed to a shared branch, history is fixed.
+Finish by reading the commit as a reviewer would: `git show --stat`, then the diff.

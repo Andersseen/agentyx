@@ -5,30 +5,20 @@ description: Query plans, indexes and access patterns. Use when database access 
 
 # Query performance
 
-Most application slowness is data access. Read the query plan before changing the query.
+1. **Read the actual execution plan** on realistic data. Look for scans over many rows, large gaps
+   between estimated and actual rows (often stale statistics), and sorts or joins that spill to
+   disk. A plan with actual timings runs the statement, so wrap writes in a transaction you roll
+   back.
+2. **Count the queries.** One query per row of a list is an N+1: join, or load the batch by
+   identifiers.
+3. **Index the access pattern.** In a composite B-tree index put equality columns first, then the
+   range or sort column. An index does not help when the query wraps the column in a function or
+   uses a leading wildcard. Each one costs writes and storage: check that an existing index does not
+   already cover it, and drop unused ones.
+4. **Fetch less.** Select needed columns. Paginate large sets by a stable, unique sort key rather
+   than a growing offset.
+5. **Keep transactions short,** with no network calls inside; they hold locks and pooled
+   connections.
 
-## Read the plan
-
-The execution plan shows what the database actually does: scans, joins, sorts and row estimates. A
-large gap between estimated and actual rows usually means stale statistics or an unsuitable index.
-
-## Index for the access pattern
-
-Index the columns used to filter, join and order, and put the most selective column first in a
-composite index. Every index costs write throughput and storage, so add them for measured queries
-rather than speculatively.
-
-## Eliminate N+1 access
-
-Loading a collection and then querying once per element is the most common performance defect in
-application code. Fetch related data in a single query or a batched load.
-
-## Fetch only what you need
-
-Select the required columns and paginate large result sets with a stable key. Requesting entire rows
-and filtering in application code moves the work to the slowest place.
-
-## Watch the pool and the transaction
-
-Long transactions hold locks and connections, turning a slow query into a system-wide stall. Keep
-transactions short and do external calls outside them.
+Compare the plan and timing before and after on the same data. Building an index on a live table can
+block writes: use the engine's online option and ship it as a migration.

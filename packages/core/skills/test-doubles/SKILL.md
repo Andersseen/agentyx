@@ -5,26 +5,18 @@ description: Choose fakes, stubs and mocks deliberately. Use when a test needs t
 
 # Test doubles
 
-Replace a real dependency only when using it makes the test slow, non-deterministic, or impossible
-to run.
+Replace a dependency only when the real one is slow, non-deterministic, costly or impossible to run.
+Temporary directories, in-memory databases and local servers usually beat a mock, because they
+exercise the actual contract.
 
-## Prefer the real thing
+- **Stub** to supply input.
+- **Fake** for a lightweight working implementation.
+- **Mock** only when the interaction is the behavior under test, such as "sends exactly one email".
+  Asserting calls to anything else couples the test to the implementation.
 
-Use the real implementation when it is fast and deterministic. In-memory databases, temporary
-directories and local fakes usually beat a mock, because they exercise the actual contract.
+Double an interface you own, not a third-party client's internals. When the library changes, one
+adapter moves instead of every test.
 
-## Match the double to the need
-
-Use a stub to supply input, a fake for a working lightweight implementation, and a mock only when
-the interaction itself is the behavior under test. Asserting on calls to a dependency that is not
-the subject couples the test to implementation.
-
-## Double boundaries you own
-
-Replace your own abstraction over a third-party client rather than the client internals. When the
-library changes shape, one adapter moves instead of every test.
-
-## Keep doubles honest
-
-A double that accepts calls the real dependency would reject turns a passing test into false
-confidence. Verify the contract against the real implementation at least once.
+Keep doubles honest: type them against the real interface, let them fail the ways the real thing
+fails, and run at least one test against the real implementation. Reset or recreate them between
+tests.

@@ -224,7 +224,7 @@ export interface SkillDirectoryAdapterDefinition {
  *
  * Ownership: the generated paths are derived entirely from resolved skill
  * names, so Agentyx only ever manages `<skills directory>/<skill name>/SKILL.md`
- * for skills it resolved. Anything else in the provider's directory — other
+ * and `references/*.md` beside it, for skills it resolved. Anything else in the provider's directory — other
  * skills, settings files — is never read, planned or written.
  */
 export function createSkillDirectoryAdapter(
@@ -278,11 +278,20 @@ export function createSkillDirectoryAdapter(
       return { target: definition.id, skillsPath: path, present, configured };
     },
     planFiles: (context: AdapterContext): readonly PlannedFile[] =>
-      context.skills.map((skill) => ({
-        segments: [...definition.skillsDir, skill.name, SKILL_FILENAME],
-        content: formatSkillMarkdown(skill),
-        skill: skill.name,
-      })),
+      context.skills.flatMap((skill) => [
+        {
+          segments: [...definition.skillsDir, skill.name, SKILL_FILENAME],
+          content: formatSkillMarkdown(skill),
+          skill: skill.name,
+        },
+        // Every provider here documents supporting files next to SKILL.md. Each one is an ordinary
+        // Skill file to the planner and the lock: same ownership, drift and removal rules.
+        ...(skill.references ?? []).map((reference) => ({
+          segments: [...definition.skillsDir, skill.name, ...reference.path.split("/")],
+          content: reference.content,
+          skill: skill.name,
+        })),
+      ]),
   };
 
   if (definition.agents !== undefined) {

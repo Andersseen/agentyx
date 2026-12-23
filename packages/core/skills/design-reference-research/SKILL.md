@@ -1,12 +1,11 @@
 ---
 name: design-reference-research
-description: Gather design references by concept and extract transferable principles instead of copying competitors, working offline when needed. Use when a creative direction needs grounding.
+description: Gather references by concept and extract principles instead of copying layouts. Use when a creative direction needs grounding.
 ---
 
 # Design reference research
 
-Use this when a creative direction needs grounding and the team lacks a reference. Research ideas,
-not pages: the goal is principles you can translate, never a layout to reproduce.
+Research ideas, not pages: the goal is principles you can translate, never a layout to reproduce.
 
 ## Search by concept
 

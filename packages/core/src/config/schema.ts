@@ -127,6 +127,38 @@ export const projectContextSchema = z
   })
   .describe("Explicit repository-local facts for the generated project context Skill.");
 
+const budgetBytesSchema = z
+  .number()
+  .int("Context budgets are whole numbers of bytes.")
+  .positive("Context budgets must be greater than zero.");
+
+/** Limits on static context, in UTF-8 bytes. They are never tokens. */
+export const contextBudgetSchema = z
+  .strictObject({
+    catalogBytes: budgetBytesSchema
+      .optional()
+      .describe("Most bytes all Skill names and descriptions together may take, per provider."),
+    skillBodyBytes: budgetBytesSchema
+      .optional()
+      .describe("Most bytes any single Skill body may take."),
+    totalSkillBodyBytes: budgetBytesSchema
+      .optional()
+      .describe("Most bytes all Skill bodies together may take, per provider."),
+    residentInstructionBytes: budgetBytesSchema
+      .optional()
+      .describe("Most bytes of always-loaded project instructions, per provider."),
+    onExceeded: z
+      .enum(["warn", "fail"])
+      .default("warn")
+      .describe('Whether "agentyx audit --check" exits nonzero when a limit is exceeded.'),
+  })
+  .refine(
+    ({ onExceeded: _onExceeded, ...limits }) =>
+      Object.values(limits).some((limit) => limit !== undefined),
+    "A context budget must set at least one limit.",
+  )
+  .describe("Optional static context limits, evaluated by agentyx audit.");
+
 /** The `.agentyx.json` project configuration. */
 export const agentyxConfigSchema = z
   .strictObject({
@@ -165,6 +197,7 @@ export const agentyxConfigSchema = z
       .optional()
       .describe("Direct architectural relationships."),
     context: projectContextSchema.optional(),
+    contextBudget: contextBudgetSchema.optional(),
   })
   .superRefine((config, context) => {
     const relations = config.relations ?? [];
@@ -211,4 +244,5 @@ export type AgentyxConfigInput = z.input<typeof agentyxConfigSchema>;
 export type ProjectMetadata = z.infer<typeof projectMetadataSchema>;
 export type ProjectRelation = z.infer<typeof projectRelationSchema>;
 export type ProjectContext = z.infer<typeof projectContextSchema>;
+export type ContextBudget = z.infer<typeof contextBudgetSchema>;
 export type CapabilityExclusions = z.infer<typeof capabilityExclusionsSchema>;

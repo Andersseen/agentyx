@@ -1,12 +1,12 @@
 ---
 name: visual-storytelling
-description: Demonstrate product ideas visually through diagrams, real output, states and transformations instead of replacing every explanation with feature cards. Use when a page must explain how something works.
+description: Explain with diagrams, real output and transformations instead of feature cards. Use when a page must show how something works.
 ---
 
 # Visual storytelling
 
-Use this when a page must explain how something works. Ask: what can the page demonstrate instead of
-merely claim? If an important idea can be shown, do not substitute three cards that describe it.
+Ask what the page can demonstrate instead of claim. If an important idea can be shown, do not
+substitute three cards that describe it.
 
 ## Pick the form that matches the idea
 
@@ -22,14 +22,14 @@ over illustrations of them.
 
 ## Make visuals carry information
 
-Every element should map to something true: a node is a real component, a line is a real relationship,
-a label is a real name. Remove shapes that only decorate. Give the visual a readable text equivalent
-and make it useful without hover or animation.
+Every element should map to something true: a node is a real component, a line is a real
+relationship, a label is a real name. Remove shapes that only decorate. Give the visual a readable
+text equivalent and make it useful without hover or animation.
 
 ## Sequence the narrative
 
-Order beats so each answer sets up the next question. Give the reader one clear idea per beat, with a
-single focal visual and the minimum text to read it. Cards remain fine for genuinely parallel,
+Order beats so each answer sets up the next question. Give the reader one clear idea per beat, with
+a single focal visual and the minimum text to read it. Cards remain fine for genuinely parallel,
 scannable items.
 
 ## Truthfulness
@@ -41,8 +41,8 @@ behavior.
 ## Practical limits
 
 Prefer inline SVG, CSS or real markup over heavy images or video. Keep diagrams legible at narrow
-widths by recomposing them, not shrinking them. Every interactive demonstration needs keyboard access
-and a static fallback.
+widths by recomposing them, not shrinking them. Every interactive demonstration needs keyboard
+access and a static fallback.
 
 ## Stop condition
 

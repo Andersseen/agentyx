@@ -5,30 +5,23 @@ description: Document an interface so callers need not read the source. Use when
 
 # API documentation
 
-The test of interface documentation is whether someone can call it correctly on the first attempt
-without opening the implementation.
+For each operation, document what the signature cannot say:
 
-## Document the contract
+- **Purpose** in one sentence, and when to use a neighboring operation instead.
+- **Inputs:** required or optional, default, unit, format, limits, and what null or empty means.
+- **Result:** shape, ordering, pagination and what is guaranteed.
+- **Errors:** each code or type, its cause, and what the caller should do, including whether a retry
+  is safe.
+- **Effects:** what it changes, permissions needed, idempotency, rate limits.
+- **One complete example** with realistic values and its output.
 
-State what the operation does, what it requires, what it guarantees, and what it does not promise.
-Behavior a caller can rely on must be written down; everything else stays free to change.
+Generate the reference from the schema, types or annotations where possible, and write by hand only
+what they cannot express. Do not restate a parameter's name as its description.
 
-## Cover errors as first-class
+For a change, state the version, what differs and the exact edit callers must make. Mark
+deprecations with the replacement.
 
-List the failure modes, how they are signalled, and what the caller should do about each. Error
-behavior is the least documented and most needed part of any interface.
+## Verify
 
-## Explain the why, not the what
-
-Restating the signature in prose adds nothing. Explain constraints, units, ownership, lifetimes and
-side effects — the things the type cannot express.
-
-## Generate from the source of truth
-
-Derive reference documentation from the schema, types or annotations that define the interface.
-Hand-maintained copies drift, and a drifted reference misleads with authority.
-
-## Version and describe changes
-
-Say when behavior changed and what callers must do. Migration notes matter more than a changelog
-entry, because they tell the reader what action to take.
+Run the examples. Compare documented options, defaults and errors with the implementation, not with
+the previous documentation.

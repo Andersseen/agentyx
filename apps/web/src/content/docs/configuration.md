@@ -32,6 +32,7 @@ repairs it.
 | `trustedSources` | object[], optional | Pinned local checkouts of known external skill or plugin sources. |
 | `project` | object, optional | Identity and ownership for this project. |
 | `relations` | object[], optional | Direct architectural relationships to other projects. |
+| `contextBudget` | object, optional | Your own byte limits on static context. |
 | `context` | object, optional | Explicit repository-local facts for the generated project context Skill. |
 
 `targets` stays an open list of strings on purpose, so a third-party adapter can register a provider
@@ -75,7 +76,27 @@ paths, Windows drive letters, backslashes and parent traversal are all rejected.
 ```
 
 Agentyx validates and installs the canonical Markdown from those directories. It performs no network
-access and does not yet copy resource-bearing Skill trees (`scripts/`, `references/`, `assets/`).
+access. Markdown files directly under a Skill's `references/` directory are installed beside its
+`SKILL.md`; `scripts/`, `assets/` and other files are not copied.
+
+## Context budget
+
+`contextBudget` sets limits in bytes. Set at least one:
+
+```json
+{
+  "packs": ["technical", "typescript"],
+  "targets": ["claude"],
+  "contextBudget": {
+    "catalogBytes": 2000,
+    "skillBodyBytes": 4000,
+    "onExceeded": "fail"
+  }
+}
+```
+
+`onExceeded` is `"warn"` by default. With `"fail"`, `agentyx audit --check` exits 1 when a limit is
+exceeded. See [Context audit](/docs/guides/context-audit#context-budget) for every field.
 
 ## Project metadata, relations and context
 

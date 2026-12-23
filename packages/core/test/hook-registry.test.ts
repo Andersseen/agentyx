@@ -16,12 +16,27 @@ describe("builtInHookRegistry", () => {
     ]);
   });
 
+  it("can only run the official package, without installing it or using the network", () => {
+    // The unscoped npm package named "agentyx" is an unrelated project.
+    for (const name of builtInHookRegistry.names) {
+      const hook = builtInHookRegistry.get(name);
+
+      expect(hook.command).toBe("npx");
+      expect(hook.args.slice(0, 5)).toEqual([
+        "--no-install",
+        "--offline",
+        "--package=@agentyx/cli",
+        "--",
+        "agentyx",
+      ]);
+    }
+  });
+
   it("retrieves known hooks and metadata", () => {
     expect(builtInHookRegistry.get("session-doctor-bootstrap")).toMatchObject({
       name: "session-doctor-bootstrap",
       event: "SessionStart",
       command: "npx",
-      args: ["--no-install", "agentyx", "doctor", "--hook"],
     });
     expect(builtInHookRegistry.listMetadata()[0]).toEqual({
       name: "session-doctor-bootstrap",

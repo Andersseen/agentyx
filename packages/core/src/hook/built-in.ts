@@ -1,6 +1,18 @@
 import { createHookRegistry, type HookSource } from "./registry.js";
 
 /**
+ * Runs the project's own `@agentyx/cli`, or nothing. See {@link builtInHookSources} for why each
+ * flag is there.
+ */
+const PROJECT_CLI = [
+  "--no-install",
+  "--offline",
+  "--package=@agentyx/cli",
+  "--",
+  "agentyx",
+] as const;
+
+/**
  * The harness observer: `agentyx hook observe` reads the provider's hook JSON on stdin, keeps a few
  * metadata fields (never prompts, tool arguments or tool output), appends them to project-local
  * Git metadata and prints nothing. It exits 0 whatever happens, so it can never break a session.
@@ -20,7 +32,7 @@ function observerHook(
       description,
       event,
       command: "npx",
-      args: ["--no-install", "agentyx", "hook", "observe", "--provider", "{provider}"],
+      args: [...PROJECT_CLI, "hook", "observe", "--provider", "{provider}"],
       ...options,
     }),
   };
@@ -34,13 +46,15 @@ function observerHook(
  *
  * The runtime contract this depends on is explicit, not assumed:
  *
- * - The command name is `agentyx` — the `bin` entry `@agentyx/cli` publishes — never a bare package
- *   name for `npx` to fall back to. There is no npm package literally named `agentyx`, so if the
- *   fallback ever triggered it would look up the wrong package entirely.
- * - `--no-install` makes that fallback impossible: `npx` runs the project-local
- *   `node_modules/.bin/agentyx` when present and fails immediately otherwise, and never attempts a
- *   registry lookup or download of any kind. A persistent hook must not depend on implicit network
- *   access.
+ * - The unscoped npm package named `agentyx` belongs to an unrelated project. Asking `npx` for a bare
+ *   `agentyx` would therefore be wrong even with `--no-install`: when the project has no local
+ *   binary, npm falls back to a global `agentyx`, or to one already in the npx cache, and runs it.
+ * - `--package=@agentyx/cli` names the only package that may provide the command. npm then looks for
+ *   that package in the project's `node_modules` and never at an unscoped global.
+ * - `--no-install` refuses to download it and `--offline` refuses the registry lookup npm would
+ *   otherwise make to describe what is missing. A persistent hook must not use the network.
+ * - npm resolves the project from the nearest `package.json`, so a session working inside a nested
+ *   package that has its own `package.json` and no `@agentyx/cli` records nothing.
  * - This means a *persistent* hook requires `@agentyx/cli` to be an actual project dependency (for
  *   example `pnpm add -D @agentyx/cli`), not just invoked ad hoc through `pnpm dlx @agentyx/cli`,
  *   which never adds anything to the project. `doctor` (run directly, not through `--hook`) detects
@@ -56,7 +70,7 @@ export const builtInHookSources: readonly HookSource[] = [
       description: "Reports Agentyx project health at session start; silent when healthy.",
       event: "SessionStart",
       command: "npx",
-      args: ["--no-install", "agentyx", "doctor", "--hook"],
+      args: [...PROJECT_CLI, "doctor", "--hook"],
     }),
   },
   observerHook("observe-session-start", "SessionStart", "Records that a session started.", {

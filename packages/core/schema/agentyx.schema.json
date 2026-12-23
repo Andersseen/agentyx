@@ -468,6 +468,43 @@
       },
       "additionalProperties": false,
       "description": "Explicit repository-local facts for the generated project context Skill."
+    },
+    "contextBudget": {
+      "type": "object",
+      "properties": {
+        "catalogBytes": {
+          "description": "Most bytes all Skill names and descriptions together may take, per provider.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "skillBodyBytes": {
+          "description": "Most bytes any single Skill body may take.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "totalSkillBodyBytes": {
+          "description": "Most bytes all Skill bodies together may take, per provider.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "residentInstructionBytes": {
+          "description": "Most bytes of always-loaded project instructions, per provider.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "onExceeded": {
+          "default": "warn",
+          "description": "Whether \"agentyx audit --check\" exits nonzero when a limit is exceeded.",
+          "type": "string",
+          "enum": ["warn", "fail"]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Optional static context limits, evaluated by agentyx audit."
     }
   },
   "additionalProperties": false

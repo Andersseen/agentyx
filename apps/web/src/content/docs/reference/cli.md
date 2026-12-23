@@ -5,7 +5,7 @@ group: Reference
 order: 23
 ---
 
-Run any command through `pnpm dlx @agentyx/cli <command>`, or install `@agentyx/cli` as a dev
+Run any command through `npx @agentyx/cli <command>` or `pnpm dlx @agentyx/cli <command>`, or install `@agentyx/cli` as a dev
 dependency and use `agentyx <command>`. Every command accepts `--help`.
 
 Agentyx writes UTF-8 files inside the directory or project config file a target owns, plus
@@ -21,6 +21,8 @@ These never write anything.
 | `resolve [packs...]` | Resolve the pack and capability composition for this project. |
 | `recommend` | Suggest packs and optional capabilities from this project's own files. |
 | `doctor` | Inspect configuration, resolution, targets, installability and observed activity. |
+| `audit` | Show the static context footprint, expected and installed, and check a budget. |
+| `optimize` | Suggest ways to reduce static context, with evidence for each. |
 | `graph` | Show this project's declared architectural relationships. |
 | `pack list` / `pack show <name>` | Inspect capability packs. |
 | `skill list` / `skill show <name>` | Inspect the Skills Agentyx ships with. |
@@ -33,8 +35,7 @@ and nothing else.
 
 `resolve` prints identifiers only, never Skill contents.
 
-`agentyx audit` (and `audit --json`) shows the harness's context footprint without writing, calling a
-model or starting a process. See [Context audit](/docs/guides/context-audit).
+`audit` and `optimize` call no model and start no process. See [Context audit](/docs/guides/context-audit).
 
 ## Writing commands
 
@@ -62,7 +63,8 @@ Useful flags:
 --enable <id>      enable an optional capability for this run; repeatable
 --frozen           restore only what the reviewed lock already owns
 --locked           compare against the lock's recorded resolution snapshot
---check            exit nonzero on warnings or errors (doctor)
+--check            doctor: exit 1 on warnings or errors
+                   audit: exit 1 when a contextBudget set to "fail" is exceeded
 ```
 
 `sync` prunes by default; `install` does not unless `--prune` is given.
@@ -82,6 +84,9 @@ It never stores prompts, tool arguments or output, commands, file names or secre
 | --- | --- |
 | Successful command; healthy `doctor`; `doctor` with warnings | 0 |
 | `doctor --check` with warnings or errors | 1 |
+| `audit`, whatever it finds; `optimize`, whatever it suggests | 0 |
+| `audit --check` with `contextBudget` exceeded and `onExceeded: "fail"` | 1 |
+| `audit --check` with no budget, `onExceeded: "warn"`, or an unknown result | 0 |
 | Missing or invalid `.agentyx.json`; unknown target; unknown capability | 1 |
 | `sync` / `install` conflict on an unmanaged or edited destination | 1, nothing written |
 | `stale_install_plan` — a destination changed after planning | 1, nothing at those paths written |

@@ -259,7 +259,10 @@ payload — Skill use is reported as unobservable rather than as zero use. Kimi 
 but only in user-level `~/.kimi-code/config.toml`; Agentyx refuses to mutate `$HOME`, so Kimi gets
 the full static analysis and runtime observation is reported as unavailable.
 
-The observer hooks run `npx --no-install agentyx ...`, so `@agentyx/cli` must be a project dependency.
+The observer hooks run `npx --no-install --offline --package=@agentyx/cli -- agentyx ...`, so
+`@agentyx/cli` must be a project dependency. The scoped name matters: the unscoped npm package
+`agentyx` belongs to a different project. A session started inside a nested package that has its own
+`package.json` but no `@agentyx/cli` records nothing.
 Skill use is recorded for Agentyx's built-in Skills only. RTK runs through shell commands, which
 Agentyx will not store or guess at, so RTK use is not observed.
 
@@ -279,6 +282,11 @@ call decides a recommendation. `recommend` never writes anything — no `.agenty
 files, no enabled MCP server or hook. Interactive `init` identifies `technical` as the common
 engineering base and preselects stack packs based on project signals. You can adjust every choice.
 Workflow packs and optional MCP servers are not selected automatically:
+
+> [!IMPORTANT]
+> Always use the scoped name: `npx @agentyx/cli init` or `pnpm dlx @agentyx/cli init`. The unscoped npm
+> package `agentyx` is a different project. After `pnpm add -D @agentyx/cli`, `pnpm exec agentyx` or
+> `npx --no-install agentyx` runs your project's own copy.
 
 ```sh
 pnpm dlx @agentyx/cli recommend
@@ -420,8 +428,9 @@ Directories must stay inside the project even after resolving symlinks. Agentyx 
 it never clones repositories or executes bundled code. This makes a pinned, reviewed vendor copy or
 submodule a safe foundation for integrating third-party collections.
 
-Collections that depend on bundled scripts, references, assets, hooks, or provider plugins need a
-richer integration than copying `SKILL.md`. The security and compatibility policy for those sources
+Markdown files directly under a Skill's `references/` directory are installed beside its `SKILL.md`.
+Collections that depend on bundled scripts, assets, hooks, or provider plugins need a richer
+integration. The security and compatibility policy for those sources
 is documented in [Trusted sources](docs/trusted-sources.md).
 
 ## Trusted sources
@@ -623,10 +632,14 @@ synthesize context.
 ```sh
 pnpm dlx @agentyx/cli audit          # what is resident, discoverable and lazy
 pnpm dlx @agentyx/cli audit --json
+pnpm dlx @agentyx/cli audit --check  # exit 1 when a budget set to "fail" is exceeded
+pnpm dlx @agentyx/cli optimize       # evidence-based suggestions; changes nothing
 ```
 
 Read-only and offline. Sizes are bytes, never tokens, and provider loading behavior comes from
-provider documentation. See [docs/audit.md](docs/audit.md).
+provider documentation. `audit` separates what the configuration expects from what is installed, so a
+hand-edited Skill shows up. An optional `contextBudget` sets your own limits. See
+[docs/audit.md](docs/audit.md).
 
 ## Project report
 
@@ -658,6 +671,7 @@ directory; an existing file is never replaced without `--overwrite`. See [docs/r
 | `packs`   | `string[]` | `[]`    | Capability packs selected for the project    |
 | `enable`  | `string[]` | `[]`    | Optional capabilities activated explicitly   |
 | `exclude` | `object` | none | Typed capabilities removed from selected packs |
+| `contextBudget` | `object` | none | Your own byte limits on static context; see [docs/audit.md](docs/audit.md) |
 | `targets` | `string[]` | `[]`    | Coding-agent providers to install into       |
 | `skillDirectories` | `string[]` | none | Project-relative roots containing local Skills |
 | `localPacks` | `Pack[]` | none | Project-owned packs composed from known Skills |

@@ -125,7 +125,9 @@ export function compareResolutionSnapshots(
 }
 
 function canonicalConfig(config: AgentyxConfig): unknown {
-  const { $schema: _schema, ...desired } = config;
+  // Neither changes what is resolved or installed: an editor hint and a review policy. Tightening a
+  // budget must not make a reviewed lock look stale.
+  const { $schema: _schema, contextBudget: _budget, ...desired } = config;
 
   return {
     ...desired,
@@ -191,7 +193,15 @@ function snapshotCapability(
 }
 
 function hashSkill(skillRegistry: SkillRegistry, name: string): string {
-  return hashContent(formatSkillMarkdown(skillRegistry.get(name)));
+  const skill = skillRegistry.get(name);
+  const markdown = formatSkillMarkdown(skill);
+
+  // A Skill without references keeps the digest every earlier lock recorded for it.
+  return hashContent(
+    skill.references === undefined || skill.references.length === 0
+      ? markdown
+      : canonicalJson({ markdown, references: skill.references }),
+  );
 }
 
 /**

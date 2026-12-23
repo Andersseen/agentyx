@@ -1,6 +1,6 @@
 ---
 name: cargo-project-verification
-description: Verify Rust work in a single crate or Cargo workspace before handoff, and keep manifests, lockfile, features and public API consistent. Use before declaring Rust work done and when editing Cargo.toml, Cargo.lock, features or public items.
+description: Verify a Cargo crate or workspace and keep manifests, lockfile and features consistent. Use before declaring Rust work done or when editing Cargo.toml, Cargo.lock, features or public items.
 ---
 
 # Cargo project verification

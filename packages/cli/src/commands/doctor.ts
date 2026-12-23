@@ -290,17 +290,17 @@ export async function runDoctorCommand(input: DoctorCommandInput): Promise<Docto
   }
 
   if (resolved !== undefined && resolved.hooks.length > 0) {
-    const hookRuntimeAvailable = await projectLocalBinaryAvailable(input.cwd, "agentyx");
+    const hookRuntimeAvailable = await projectLocalCliAvailable(input.cwd);
 
     if (!hookRuntimeAvailable) {
       diagnostics.push({
         level: "warning",
         code: "hook_runtime_unavailable",
         message:
-          "Agentyx hooks run `npx --no-install agentyx ...`, which needs @agentyx/cli installed as " +
-          "a project dependency (for example `pnpm add -D @agentyx/cli`) so npx can resolve " +
-          "node_modules/.bin/agentyx. Running Agentyx only through `pnpm dlx @agentyx/cli` does " +
-          "not install it, so the hooks will not run.",
+          "Agentyx hooks run the project's own @agentyx/cli and never download it, so it must be a " +
+          "project dependency (for example `pnpm add -D @agentyx/cli`). Running Agentyx only " +
+          "through `pnpm dlx @agentyx/cli` does not install it, and the unscoped `agentyx` package " +
+          "is an unrelated project, so the hooks will not run.",
       });
     }
   }
@@ -1298,7 +1298,13 @@ async function fileExists(path: string): Promise<boolean> {
  * `node_modules/.bin`, the same place `npx` resolves a project-local binary from before ever
  * considering a download.
  */
-async function projectLocalBinaryAvailable(projectDir: string, bin: string): Promise<boolean> {
+async function projectLocalCliAvailable(projectDir: string): Promise<boolean> {
+  // An `agentyx` binary alone proves nothing: an unrelated npm package provides one too.
+  if (!(await fileExists(join(projectDir, "node_modules", "@agentyx", "cli", "package.json")))) {
+    return false;
+  }
+
+  const bin = "agentyx";
   const candidates = process.platform === "win32" ? [bin, `${bin}.cmd`, `${bin}.CMD`] : [bin];
 
   for (const candidate of candidates) {

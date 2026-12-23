@@ -5,29 +5,25 @@ description: Small releases with a tested way back. Use when planning a rollout,
 
 # Deployment safety
 
-The goal is not to avoid failed deployments but to make them cheap and quickly reversible.
+## Before
 
-## Deploy small and often
+- Know the way back and how long it takes. Try it before relying on it.
+- Keep old and new versions compatible, since they run together: additive schema and message changes
+  first, removals in a later release.
+- Write the abort criteria down: which metric, what threshold, over what window.
 
-Frequent small releases are safer than infrequent large ones. When a deployment contains one change,
-the cause of any new problem is unambiguous.
+## During
 
-## Always have a way back
+- Release small changes, and send a small share of traffic first. Compare the new version with the
+  old one over the same period, and wait long enough to see real use.
+- Ship risky behavior behind a flag so that disabling it needs no deployment. Test both states, and
+  remove the flag afterwards.
+- If a criterion is crossed, roll back first and investigate later.
 
-Know how to roll back before deploying, and test that path. A rollback procedure that has never been
-exercised is an assumption, not a plan.
+## After
 
-## Roll out progressively
+Check error rate, latency and one business metric, not only that the deployment succeeded. Exercise
+the main journey in production.
 
-Expose new versions to a small share of traffic first and widen as signals stay healthy. Most
-failures appear immediately under real traffic, which no staging environment reproduces.
-
-## Separate deploy from release
-
-Ship code dark and enable it with a flag. This decouples the risk of deployment from the risk of the
-feature, and makes disabling instant.
-
-## Watch after shipping
-
-Monitor error rates, latency and business metrics through the rollout, with clear criteria for
-aborting. A deployment is not finished when it completes; it is finished when it is verified healthy.
+A rollback does not undo data already written or messages already sent. For those, prepare a forward
+fix or a repair.

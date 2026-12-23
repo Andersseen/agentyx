@@ -1,0 +1,10 @@
+{
+  "packs": ["technical", "testing"],
+  "targets": ["codex", "claude"],
+  "contextBudget": {
+    "catalogBytes": 1500,
+    "skillBodyBytes": 4000,
+    "totalSkillBodyBytes": 12000,
+    "onExceeded": "fail"
+  }
+}

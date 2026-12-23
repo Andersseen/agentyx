@@ -1,13 +1,11 @@
 ---
 name: typographic-art-direction
-description: Treat type as visual identity for web pages, covering display and reading roles, scale contrast, measure, rhythm and deliberate line breaks. Use when a site's character depends on type.
+description: Type as visual identity through roles, scale, measure and line breaks. Use when a website's character depends on type.
 ---
 
 # Typographic art direction
 
-Use this when a site's character depends on type. Typography is identity, not just a set of utility
-classes. System fonts used with discipline are a valid answer; add a typeface only when it earns its
-cost.
+System fonts used with discipline are a valid answer; add a typeface only when it earns its cost.
 
 ## Assign roles
 
@@ -36,9 +34,9 @@ the narrowest supported width: no clipped words, no horizontal overflow, no coll
 
 ## Fonts and constraints
 
-Follow the project's conventions. Do not add remote font requests casually: weigh licensing, privacy,
-layout shift and load cost. If a font is justified, self-host a minimal subset with a metric-matched
-fallback. Respect user font-size settings by using relative units.
+Follow the project's conventions. Do not add remote font requests casually: weigh licensing,
+privacy, layout shift and load cost. If a font is justified, self-host a minimal subset with a
+metric-matched fallback. Respect user font-size settings by using relative units.
 
 ## Stop condition
 

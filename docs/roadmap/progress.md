@@ -887,3 +887,39 @@ Decisions:
   no human result exists. The 1.0 scope is not frozen and Agentyx is not declared 1.0-ready.
 
 No product behavior changed: no Changeset.
+
+## 0.29.0 candidate — Context efficiency, Skill quality and pre-1.0 hardening
+
+Status: implemented and verified locally on `feat/0.29-context-efficiency`; not merged, not published.
+Starting main SHA: `8e8be93`. Starting package versions: `0.28.1`.
+
+Delivered:
+
+- `audit` measures installed Skills separately from expected ones. The reproduced defect (10 KB added to an
+  installed `SKILL.md` left the JSON unchanged) has a regression test. `contextBudget`,
+  `audit --check` and `optimize` are new. See [audit](../audit.md).
+- All 71 built-in Skills were reviewed; ids and packs are unchanged. Markdown `references/` are
+  installed and tracked. See [the Skill audit](../skill-audit-0.29.md).
+- Relevance fixtures for every Skill and an optional provider runner. See
+  [skill relevance](../../evals/skill-relevance/README.md).
+- Hooks name the scoped `@agentyx/cli`. Onboarding warns about the unrelated unscoped npm package.
+- The site redirects `/skills` to `/packs` and serves a real 404 for unknown addresses.
+- [Remote Skills decision](decision-remote-skills-mcp.md), proposed only. No server was built.
+- Defects fixed on the way: descriptions with `: ` produced frontmatter that strict YAML rejects;
+  `uninstall` kept a lock that owned nothing; the report left out Qwen Code's settings file; `smoke:pack`
+  tested the published packages instead of the local ones under pnpm 12.
+
+Local verification (Linux arm64):
+
+- `pnpm check` passed: 83 test files, 1127 tests, typecheck and build.
+- `pnpm smoke:pack` passed. Twelve consumer scenarios with the packed CLI passed outside the workspace,
+  including an upgrade from the 0.28.1 packages and back.
+- Report browser tests: 25 passed. Site browser tests: 26 passed, 2 skipped by design.
+- The built site was checked on the local Cloudflare Pages emulator: redirects, 404 status, and axe
+  without violations on eight addresses at two widths.
+
+Not done: provider relevance runs. No provider CLI was installed on the machine, and all four are recorded
+as blocked. macOS, Windows and Node 22 packaged runs are left to CI.
+
+**R100-04 stays pending.** No independent operator has completed the workflow. This release does not make
+Agentyx 1.0-ready.

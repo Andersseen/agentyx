@@ -16,10 +16,13 @@ progress and keep the action's outcome visible. Confirm irreversible or high-imp
 undo window is not sufficient.
 
 Treat dialogs, drawers, popovers, menus and navigation as transitions with entry, exit, dismissal,
-outside-click and keyboard behavior. Make the next state predictable. Provide a non-gesture path
-for touch interactions. Use motion only when it explains cause and effect, preserves orientation or
+outside-click and keyboard behavior. Make the next state predictable. Provide a non-gesture path for
+touch interactions. Use motion only when it explains cause and effect, preserves orientation or
 confirms an outcome; make it interruptible and honor reduced-motion preferences.
 
 Detailed semantic and ARIA implementation belongs to the `accessibility` pack. Still avoid designs
 that conceal focus, rely on hover alone or make a target difficult to operate. Consider pointer,
-keyboard and touch input together, including narrow screens and interrupted network requests.
+keyboard and touch input together.
+
+Before handoff, exercise each async action with a slow response, a failure and a double click, and
+each overlay by opening and dismissing it with the keyboard.

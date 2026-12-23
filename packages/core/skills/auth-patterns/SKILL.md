@@ -5,31 +5,18 @@ description: Server-side authentication and authorization. Use when touching log
 
 # Authentication and authorization
 
-Authentication establishes who is calling. Authorization decides what they may do. Conflating the two
-is the most common access-control defect.
+Authentication establishes who is calling; authorization decides what they may do. Check both on the
+server for every request, whatever the interface hides.
 
-## Enforce on the server
+- **Authorize the object, not just the route.** Scope the query to the caller, or check ownership
+  after loading. A valid session plus someone else's identifier must fail.
+- **Deny by default.** A new endpoint without an explicit rule is closed.
+- **Sessions and tokens:** short lifetime, expiry and revocation on logout, password change and
+  suspected compromise. Issue a new session identifier at sign-in.
+- **Browser sessions:** `HttpOnly`, `Secure` and `SameSite` cookies, plus request-forgery protection
+  for state changes. Do not keep session tokens in local storage.
+- **Token validation:** verify signature, issuer, audience, expiry and an expected algorithm.
+- **Passwords:** a maintained library with a memory-hard hash. Never write the primitive.
+- Limit attempts on sign-in and recovery, and answer the same way whether or not the account exists.
 
-Client-side checks are user experience, not security. Every request must be authorized independently
-on the server, whatever the interface already hid.
-
-## Authorize the object, not just the route
-
-Verify that the authenticated principal may act on the specific resource named in the request.
-Route-level checks that skip ownership let one user read another user's data by changing an
-identifier.
-
-## Keep sessions and tokens short
-
-Prefer short-lived tokens with refresh over long-lived credentials. Give every session an expiry, and
-support revocation for logout, password change and suspected compromise.
-
-## Store credentials correctly
-
-Hash passwords with a current memory-hard algorithm and per-user salts. Never encrypt or encode them,
-and never implement the primitive yourself.
-
-## Deny by default
-
-New endpoints require explicit authorization rather than inheriting open access. A permission model
-where forgetting a check means public access will eventually leak data.
+Test at least: no session, expired session, wrong role, and another user's object.

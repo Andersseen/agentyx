@@ -175,9 +175,29 @@ describe("formatSkillMarkdown", () => {
     expect(parseSkillMarkdown(formatSkillMarkdown(skill), "SKILL.md")).toEqual(skill);
   });
 
+  it("quotes only a description that YAML would misread", () => {
+    const description = (value: string) => {
+      const text = formatSkillMarkdown({ name: "a", description: value, content: "B" });
+
+      expect(parseSkillMarkdown(text, "SKILL.md").description).toBe(value);
+      return text.split("\n")[2];
+    };
+
+    expect(description("It's plain text, with commas.")).toBe(
+      "description: It's plain text, with commas.",
+    );
+    expect(description("Visual language: hierarchy")).toBe(
+      "description: 'Visual language: hierarchy'",
+    );
+    expect(description("Don't guess: measure")).toBe("description: 'Don''t guess: measure'");
+    expect(description("C #and more")).toBe("description: 'C #and more'");
+    expect(description("[draft] notes")).toBe("description: '[draft] notes'");
+  });
+
   it("round-trips every built-in skill", () => {
     for (const name of builtInSkillRegistry.names) {
-      const skill = builtInSkillRegistry.get(name);
+      // References are separate files, so SKILL.md carries only the rest of the definition.
+      const { references: _, ...skill } = builtInSkillRegistry.get(name);
 
       expect(parseSkillMarkdown(formatSkillMarkdown(skill), name)).toEqual(skill);
     }

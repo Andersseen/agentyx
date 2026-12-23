@@ -28,6 +28,26 @@ export const skillMetadataSchema = z.strictObject({
 });
 
 /**
+ * Supporting Markdown a Skill points to with a relative link, installed next to its `SKILL.md`.
+ *
+ * One flat `references/` directory, regular Markdown files only: the subset every built-in provider
+ * documents. Scripts and other assets are not modeled, because installing something executable is a
+ * different decision. The content is kept byte for byte.
+ */
+export const skillReferenceSchema = z.strictObject({
+  path: z
+    .string()
+    .regex(
+      /^references\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.md$/,
+      'Skill references must be Markdown files directly under "references/".',
+    )
+    .describe("Path relative to the Skill directory."),
+  content: z.string().describe("The Markdown content, verbatim."),
+});
+
+export type SkillReference = z.infer<typeof skillReferenceSchema>;
+
+/**
  * A Skill is reusable instruction text for a coding agent. It is deliberately
  * provider-independent: nothing here says how or where a provider installs it.
  */
@@ -37,6 +57,14 @@ export const skillDefinitionSchema = skillMetadataSchema.extend({
     .trim()
     .min(1, "Skill content must be non-empty.")
     .describe("The Markdown instructions handed to an agent."),
+  references: z
+    .array(skillReferenceSchema)
+    .refine(
+      (items) => new Set(items.map((item) => item.path)).size === items.length,
+      "Skill reference paths must be unique.",
+    )
+    .optional()
+    .describe("Supporting Markdown read only when the instructions point to it."),
 });
 
 /** A validated skill definition. */

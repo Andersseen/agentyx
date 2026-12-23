@@ -14,7 +14,8 @@ canonical Markdown but performs no network access.
 ### Resource-bearing Skills
 
 The Agent Skills specification also permits `scripts/`, `references/`, `assets/`, optional metadata,
-and tool declarations. Agentyx does not copy or execute these resources yet. A future source feature
+and tool declarations. Agentyx installs regular Markdown files directly under `references/` and records
+each in the lock. It does not copy or execute anything else yet. A future source feature
 must preserve every referenced file, hash the complete tree, declare executable content, and make
 the proposed files visible in a dry run.
 

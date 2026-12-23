@@ -5,30 +5,19 @@ description: Change structure without changing behavior, in reversible steps. Us
 
 # Refactoring safely
 
-Refactoring changes structure while behavior stays identical. The moment behavior changes it is no
-longer refactoring, and it needs its own review and its own tests.
+1. **State what must not change:** outputs, errors, side effects, public names, and performance
+   where it matters.
+2. **Cover it.** If tests do not exercise that behavior, add them first and see them pass on the old
+   code.
+3. **One transformation at a time** (rename, move, extract, inline), running the tests after each.
+   Use the language tooling for renames.
+4. **Keep it separate.** Do not mix a refactor with a feature or fix in a commit. If you find a bug,
+   note it and fix it on its own.
+5. **Replace widely used code in parallel:** add the new form, move callers in batches, then delete
+   the old one.
 
-## Secure the behavior first
+Refactor what the current change needs or what changes often; leave stable code alone. Stop when the
+change you came for is easy.
 
-Ensure tests cover the current behavior before restructuring. Without that net, a refactor is an
-untested rewrite and any difference goes unnoticed.
-
-## Separate the commits
-
-Never mix refactoring with a feature or a fix in one commit. Mixed changes make review hard and make
-a clean revert impossible when something breaks.
-
-## Move in small steps
-
-Take one transformation at a time and keep the suite green between steps. A long sequence of
-unverified edits is where the untraceable regression enters.
-
-## Follow the pain
-
-Refactor where change is actually difficult and where work is actually happening. Restructuring
-stable code nobody touches spends risk with no return.
-
-## Know when to stop
-
-Stop when the code is clear enough for the change you came to make. Refactoring is preparation for
-work, not the work itself.
+Do not edit existing assertions to make the refactor pass. If one must change, behavior changed: say
+so and treat it as such.

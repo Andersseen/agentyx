@@ -75,7 +75,8 @@ Agentyx registers three observer hooks plus one doctor hook:
 | `observe-session-end` | `SessionEnd` | Records that a session ended. |
 | `observe-tool-use` | `PostToolUse` | Records which MCP servers were used. |
 
-Hooks run `npx --no-install agentyx …`, so `@agentyx/cli` must be a project dependency. They print
+Hooks run `npx --no-install --offline --package=@agentyx/cli -- agentyx …`, so `@agentyx/cli` must be a
+project dependency. They print
 nothing, exit 0 whatever happens, and can never block a session.
 
 Codex also reads inline `[hooks]` from `.codex/config.toml` and warns when one layer defines hooks in

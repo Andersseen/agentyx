@@ -1,6 +1,6 @@
 import type { Dirent } from "node:fs";
 import { readFileSync } from "node:fs";
-import { readdir, readFile, realpath, stat } from "node:fs/promises";
+import { lstat, readdir, readFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { PROJECT_CONTEXT_TEMPLATE_PATH } from "../assets.js";
 import type { PackRegistry } from "../pack/registry.js";
@@ -9,7 +9,8 @@ import { builtInSkillRegistry } from "../skill/built-in.js";
 import { DuplicateSkillError } from "../skill/errors.js";
 import { parseSkillMarkdown } from "../skill/markdown.js";
 import { createSkillRegistry, type SkillRegistry, type SkillSource } from "../skill/registry.js";
-import type { SkillDefinition } from "../skill/schema.js";
+import type { SkillDefinition, SkillReference } from "../skill/schema.js";
+import { skillReferenceSchema } from "../skill/schema.js";
 import { getTrustedSourceDefinition } from "../source/registry.js";
 import { LocalSkillDirectoryError, ProjectContextPathError } from "./errors.js";
 import { loadAgentyxConfig } from "./loader.js";
@@ -240,11 +241,48 @@ async function loadLocalSkillSources(
         );
       }
 
-      sources.push({ name: skill.name, load: () => skill });
+      const references = await loadLocalReferences(directory, join(rootRealPath, entry.name));
+
+      sources.push({
+        name: skill.name,
+        load: () => (references.length === 0 ? skill : { ...skill, references }),
+      });
     }
   }
 
   return sources;
+}
+
+/**
+ * The Markdown files directly under a local Skill's `references/`. Anything else beside `SKILL.md`
+ * (scripts, nested directories, links, other file types) is not installed.
+ */
+async function loadLocalReferences(
+  directory: string,
+  skillPath: string,
+): Promise<SkillReference[]> {
+  const root = join(skillPath, "references");
+  const references: SkillReference[] = [];
+
+  try {
+    // Dirent types are not resolved through links, so neither a linked directory nor a linked file
+    // can pull in content from outside the Skill.
+    if (!(await lstat(root)).isDirectory()) return [];
+
+    for (const entry of await readdir(root, { withFileTypes: true })) {
+      const path = `references/${entry.name}`;
+
+      if (entry.isFile() && skillReferenceSchema.shape.path.safeParse(path).success) {
+        references.push({ path, content: await readFile(join(root, entry.name), "utf8") });
+      }
+    }
+  } catch (cause) {
+    if (cause instanceof Error && (cause as NodeJS.ErrnoException).code === "ENOENT") return [];
+
+    throw localDirectoryError(directory, "a Skill's references cannot be read", cause);
+  }
+
+  return references.sort((left, right) => (left.path < right.path ? -1 : 1));
 }
 
 function isInside(path: string, root: string): boolean {

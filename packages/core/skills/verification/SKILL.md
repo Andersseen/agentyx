@@ -5,34 +5,23 @@ description: Run the relevant checks and report actual results. Use while iterat
 
 # Verification
 
-"Done" is a claim about observed behaviour. Make it only once you have observed the behaviour.
-
 ## Run something
 
-Before reporting work as complete, run what the project already provides: its tests, its type check,
-its linter, its build. Use the narrow check while iterating and the full gate before handing work
-back.
+Run what the project already provides: tests, type check, linter, build. Use the narrow check while
+iterating and the full gate before handing work back. Exercise by hand what no check covers, such as
+command output, a migration or a configuration change, and say how you did it.
 
-Some changes are not covered by an automated check — command-line output, a migration, a
-configuration change. Exercise those by hand, and say how you did it.
+Match the effort to the risk. A comment typo does not need the full suite; a change to a schema, a
+public API or shared logic does. Skipping a check is a decision to state.
 
-## Separate fact from assumption
+## Trust the result only if it ran
 
-Report what you ran and what it printed. Mark anything you did not verify as unverified. "Tests
-pass" means you ran them and read the result; it does not mean the change looks right.
+- Read the output, not just the exit code: zero tests collected also exits successfully.
+- For a fix, see the check fail without the change at least once.
+- Never weaken, skip or delete a check to make it pass.
 
-Compiling is not passing. Passing is not correct. A test that never ran proves nothing.
+## Report
 
-## Report failures
-
-State failures plainly, with the command and its real output. Do not present a partial result as a
-success, and do not bury a broken step under the steps that worked.
-
-If something fails for a reason unrelated to your change, say so explicitly instead of ignoring it.
-If you could not run a check, say which one and why.
-
-## Keep it proportional
-
-Verification should match the risk. A typo in a comment does not need the full suite; a change to
-resolution logic, a schema, or a public API does. Skipping a check is a decision to state, not a
-detail to leave out.
+Say what you ran and what it printed. Mark anything you did not verify as unverified, with the
+reason. State failures plainly with the command and its real output, first rather than under what
+worked. If a failure is unrelated to your change, show how you know.

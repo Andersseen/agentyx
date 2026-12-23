@@ -1,4 +1,9 @@
-import { builtInAdapterRegistry, planInstall, summarizeInstallPlans } from "@agentyx/adapters";
+import {
+  builtInAdapterRegistry,
+  inspectInstalledSkills,
+  planInstall,
+  summarizeInstallPlans,
+} from "@agentyx/adapters";
 import {
   AgentyxConfigNotFoundError,
   AgentyxError,
@@ -18,7 +23,7 @@ import {
   resolveAgentyxConfig,
 } from "@agentyx/core";
 import { Command } from "commander";
-import { type AuditReport, buildAuditModel } from "../audit/model.js";
+import { type AuditAnalysis, type AuditReport, buildAuditModel } from "../audit/model.js";
 import { renderAuditText } from "../audit/text.js";
 import { emit, toJson } from "../output.js";
 import { buildHarnessReports } from "./doctor-harness.js";
@@ -26,13 +31,19 @@ import { buildHarnessReports } from "./doctor-harness.js";
 export interface AuditCommandInput {
   readonly cwd: string;
   readonly json: boolean;
+  /** Enforce the project's context budget. */
+  readonly check?: boolean;
+}
+
+export async function buildAuditReport(cwd: string): Promise<AuditReport> {
+  return (await analyzeProject(cwd)).report;
 }
 
 /**
  * Collects the audit. Offline and read-only: no model call, no provider CLI, no project command,
  * no write, and nothing outside the project except the Git directory observations live in.
  */
-export async function buildAuditReport(cwd: string): Promise<AuditReport> {
+export async function analyzeProject(cwd: string): Promise<AuditAnalysis> {
   const project = await loadOptionalProject(cwd);
   const resolved =
     project === undefined
@@ -65,7 +76,26 @@ export async function buildAuditReport(cwd: string): Promise<AuditReport> {
     installationPending: installation !== "installed",
   });
 
-  return buildAuditModel({ cwd, project, resolved, recommendedPacks, installation, harness });
+  const inspection = await inspectInstalledSkills({
+    projectDir: cwd,
+    targets: (resolved?.targets ?? []).filter((target) => builtInAdapterRegistry.has(target)),
+    skills:
+      project === undefined || resolved === undefined
+        ? []
+        : resolved.skills.map((name) => project.skillRegistry.get(name)),
+    manifest: lock,
+    registry: builtInAdapterRegistry,
+  });
+
+  return buildAuditModel({
+    cwd,
+    project,
+    resolved,
+    recommendedPacks,
+    installation,
+    harness,
+    inspection,
+  });
 }
 
 /** `undefined` for a damaged lock: audit reports that state and draws nothing from it. */
@@ -125,10 +155,24 @@ async function isPending(
   }
 }
 
-export async function runAuditCommand(input: AuditCommandInput): Promise<string> {
-  const report = await buildAuditReport(input.cwd);
+export interface AuditCommandResult {
+  readonly output: string;
+  readonly exitCode: 0 | 1;
+}
 
-  return input.json ? toJson(report) : renderAuditText(report);
+/** The output, which `--check` never changes, and the exit code, which only `--check` changes. */
+export async function runAudit(input: AuditCommandInput): Promise<AuditCommandResult> {
+  const report = await buildAuditReport(input.cwd);
+  const failed = report.budget?.status === "exceeded" && report.budget.onExceeded === "fail";
+
+  return {
+    output: input.json ? toJson(report) : renderAuditText(report),
+    exitCode: input.check === true && failed ? 1 : 0,
+  };
+}
+
+export async function runAuditCommand(input: AuditCommandInput): Promise<string> {
+  return (await runAudit(input)).output;
 }
 
 export function createAuditCommand(): Command {
@@ -137,7 +181,18 @@ export function createAuditCommand(): Command {
       "Show the context footprint of this project's harness. Read-only and offline; sizes are not tokens.",
     )
     .option("--json", "print the versioned JSON report", false)
-    .action(async (options: { json: boolean }) => {
-      await emit(() => runAuditCommand({ cwd: process.cwd(), json: options.json }));
+    .option(
+      "--check",
+      'exit with code 1 when contextBudget is exceeded and its onExceeded is "fail"',
+      false,
+    )
+    .action(async (options: { json: boolean; check: boolean }) => {
+      await emit(async () => {
+        const result = await runAudit({ cwd: process.cwd(), ...options });
+
+        if (result.exitCode !== 0) process.exitCode = result.exitCode;
+
+        return result.output;
+      });
     });
 }

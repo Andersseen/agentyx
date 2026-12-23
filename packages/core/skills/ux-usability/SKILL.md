@@ -20,8 +20,9 @@ Model the path before polishing screens:
 
 Design the states around the task, not only the happy path. Specify useful empty states, loading
 feedback, partial results, errors with a realistic next step, and success that clearly closes the
-loop. Keep users informed during asynchronous work and preserve entered information when recovery
-is possible. A screen with no data should still explain what happened and what to do next.
+loop. Keep users informed during asynchronous work and preserve entered information when recovery is
+possible. A screen with no data should still explain what happened and what to do next.
 
-Review the flow for dead ends, surprising transitions, unclear ownership of actions and unnecessary
-choice. Pair this guidance with the `accessibility` pack for semantic, ARIA and keyboard details.
+Before handoff, walk the flow as a first-time user, a returning user and one whose request failed.
+Look for dead ends, surprising transitions, unclear ownership of actions and unnecessary choices.
+Pair this guidance with the `accessibility` pack for semantic, ARIA and keyboard details.

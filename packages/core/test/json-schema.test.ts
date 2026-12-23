@@ -28,6 +28,7 @@ describe("buildAgentyxConfigJsonSchema", () => {
       "project",
       "relations",
       "context",
+      "contextBudget",
     ]);
   });
 

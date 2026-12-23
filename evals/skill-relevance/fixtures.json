@@ -1,0 +1,1028 @@
+{
+  "version": 1,
+  "skills": {
+    "engineering-principles": {
+      "positive": [
+        "Where should currency conversion live: the order model, the repository layer or a new service?",
+        "We have a base controller with nine subclasses and every change breaks one. How should this be split?"
+      ],
+      "negative": [
+        {
+          "prompt": "Rename the variable `tmp` to `total` in this function.",
+          "instead": null
+        }
+      ]
+    },
+    "code-quality": {
+      "positive": [
+        "Clean up this 80-line function I just wrote before I commit; the names are vague and errors are swallowed.",
+        "Extend this helper to support a second currency, keeping to the style of the module."
+      ],
+      "negative": [
+        {
+          "prompt": "How many lines does this file have?",
+          "instead": null
+        }
+      ]
+    },
+    "api-design": {
+      "positive": [
+        "Add a `--format` flag to our CLI, which other teams already script against.",
+        "We need to rename a field in a JSON response that mobile clients consume."
+      ],
+      "negative": [
+        {
+          "prompt": "Rename a private helper used in one file.",
+          "instead": "code-quality"
+        }
+      ]
+    },
+    "code-review": {
+      "positive": [
+        "Look over this diff and tell me what could break.",
+        "Can you review pull request 412?"
+      ],
+      "negative": [
+        {
+          "prompt": "I finished the feature. Who should look at it and what should I send them?",
+          "instead": "requesting-code-review"
+        }
+      ]
+    },
+    "typescript-strict": {
+      "positive": [
+        "`response.json()` returns any and the compiler no longer catches anything downstream. Fix it.",
+        "TS2532: Object is possibly undefined, in eleven places after enabling noUncheckedIndexedAccess."
+      ],
+      "negative": [
+        {
+          "prompt": "Fix the failing Python type hints in this module.",
+          "instead": null
+        }
+      ]
+    },
+    "typescript-modeling": {
+      "positive": [
+        "This TypeScript request type has five optional fields and only some combinations are valid.",
+        "Derive the TypeScript union of event names from the constant that lists them."
+      ],
+      "negative": [
+        {
+          "prompt": "Add a unique constraint for the email column.",
+          "instead": "data-modeling"
+        }
+      ]
+    },
+    "typescript-modern": {
+      "positive": [
+        "Convert these CommonJS TypeScript files to ES modules.",
+        "This TypeScript loop awaits forty independent requests one by one."
+      ],
+      "negative": [
+        {
+          "prompt": "Type the caught error in this handler instead of using any.",
+          "instead": "typescript-strict"
+        }
+      ]
+    },
+    "rust-idiomatic-development": {
+      "positive": [
+        "This Rust function clones a Vec three times just to compile. Clean it up.",
+        "Design the error enum for our Rust config parser."
+      ],
+      "negative": [
+        {
+          "prompt": "Port this shell script to Python.",
+          "instead": null
+        }
+      ]
+    },
+    "rust-filesystem-safety": {
+      "positive": [
+        "Our Rust CLI writes generated files to an output directory given by the user.",
+        "The Rust scanner walks a cloned repository and follows links it should not."
+      ],
+      "negative": [
+        {
+          "prompt": "Speed up this Rust matrix multiplication.",
+          "instead": "performance-profiling"
+        }
+      ]
+    },
+    "rust-testing-portability": {
+      "positive": [
+        "This Rust test passes on Linux and fails on Windows because of path separators.",
+        "Write a regression test for the panic in the Rust tokenizer."
+      ],
+      "negative": [
+        {
+          "prompt": "Add a borrowing version of this Rust method.",
+          "instead": "rust-idiomatic-development"
+        }
+      ]
+    },
+    "cargo-project-verification": {
+      "positive": [
+        "I added a feature flag to Cargo.toml. What do I need to run before handing this over?",
+        "Bump serde in the workspace and make sure Cargo.lock and every member still build."
+      ],
+      "negative": [
+        {
+          "prompt": "Explain what a lifetime is.",
+          "instead": null
+        }
+      ]
+    },
+    "angular-modern": {
+      "positive": [
+        "Convert this Angular component with @Input decorators and *ngIf to current APIs.",
+        "Create an Angular card component with a required title input."
+      ],
+      "negative": [
+        {
+          "prompt": "Create a React card component with a required title prop.",
+          "instead": null
+        }
+      ]
+    },
+    "angular-signals": {
+      "positive": [
+        "This Angular component copies a filter into a second field on every change. Make the filtered list derived.",
+        "Turn this RxJS stream into something the Angular template can read without the async pipe."
+      ],
+      "negative": [
+        {
+          "prompt": "Add a debounce to this Node stream.",
+          "instead": null
+        }
+      ]
+    },
+    "angular-architecture": {
+      "positive": [
+        "Split our Angular shared module into features with lazy routes.",
+        "Should this Angular cart service be provided in root or in the checkout route?"
+      ],
+      "negative": [
+        {
+          "prompt": "Give this Angular component an output event.",
+          "instead": "angular-modern"
+        }
+      ]
+    },
+    "angular-testing": {
+      "positive": [
+        "Write a test for this Angular component that loads users over HTTP.",
+        "The Angular component test only passes when I call detectChanges twice."
+      ],
+      "negative": [
+        {
+          "prompt": "Write a test for this Express route.",
+          "instead": "test-strategy"
+        }
+      ]
+    },
+    "concise-output": {
+      "positive": [
+        "Give me the final summary of what you did, short.",
+        "Your progress updates are too long. Keep me posted briefly."
+      ],
+      "negative": [
+        {
+          "prompt": "Write the getting started guide for new users.",
+          "instead": "technical-writing"
+        }
+      ]
+    },
+    "targeted-exploration": {
+      "positive": [
+        "Where in this repository is the retry limit for uploads decided?",
+        "I am new to this codebase. Which package owns invoice numbering?"
+      ],
+      "negative": [
+        {
+          "prompt": "Explain what a binary search does.",
+          "instead": null
+        }
+      ]
+    },
+    "verification": {
+      "positive": [
+        "You say the parser change is done. Confirm it works.",
+        "Run whatever checks this project has and report the result."
+      ],
+      "negative": [
+        {
+          "prompt": "What does the word idempotent mean?",
+          "instead": null
+        }
+      ]
+    },
+    "brainstorming": {
+      "positive": [
+        "We want some kind of notifications for customers but have not decided what. Help me shape it.",
+        "I have a rough idea for offline support and do not know where to begin."
+      ],
+      "negative": [
+        {
+          "prompt": "Change the button label from Send to Submit.",
+          "instead": null
+        }
+      ]
+    },
+    "planning": {
+      "positive": [
+        "Add multi-currency support across the API, the database and the invoices.",
+        "We will replace the session store in all four services. Lay out the steps."
+      ],
+      "negative": [
+        {
+          "prompt": "Fix the typo in the footer.",
+          "instead": null
+        }
+      ]
+    },
+    "systematic-debugging": {
+      "positive": [
+        "Uploads started failing with a 500 this morning and nobody knows why.",
+        "The total is wrong for some orders. Find out why."
+      ],
+      "negative": [
+        {
+          "prompt": "The build is green; add a new column to the report.",
+          "instead": null
+        }
+      ]
+    },
+    "parallel-work": {
+      "positive": [
+        "These five packages each need the same independent upgrade. Can they be done at the same time?",
+        "Split the translation of twelve unrelated pages so that they run side by side."
+      ],
+      "negative": [
+        {
+          "prompt": "Create a second checkout so I can fix a bug without stashing.",
+          "instead": "worktree-workflow"
+        }
+      ]
+    },
+    "worktree-workflow": {
+      "positive": [
+        "I need a separate checkout of this repository to fix a hotfix without touching my uncommitted work.",
+        "Remove the extra Git working directories that are already merged."
+      ],
+      "negative": [
+        {
+          "prompt": "Create a branch for this fix.",
+          "instead": "branching-strategy"
+        }
+      ]
+    },
+    "subagent-driven-development": {
+      "positive": [
+        "Hand the log analysis to a subagent and only bring me back the conclusion.",
+        "Have a fresh agent that has not seen our discussion check this implementation."
+      ],
+      "negative": [
+        {
+          "prompt": "Which file defines the log format?",
+          "instead": "targeted-exploration"
+        }
+      ]
+    },
+    "requesting-code-review": {
+      "positive": [
+        "The payment change is ready. Get an independent review before it is merged.",
+        "Prepare what a reviewer needs to check my work."
+      ],
+      "negative": [
+        {
+          "prompt": "Review this patch that a colleague sent.",
+          "instead": "code-review"
+        }
+      ]
+    },
+    "test-strategy": {
+      "positive": [
+        "What tests should this new discount calculation have, and at which level?",
+        "Our suite takes 25 minutes. Where should these cases live instead?"
+      ],
+      "negative": [
+        {
+          "prompt": "This one test fails about once in twenty runs.",
+          "instead": "flaky-tests"
+        }
+      ]
+    },
+    "test-doubles": {
+      "positive": [
+        "This unit test calls the real payment gateway. Replace that.",
+        "Should I mock the repository or use an in-memory one in these tests?"
+      ],
+      "negative": [
+        {
+          "prompt": "Seed the staging database with demo customers.",
+          "instead": null
+        }
+      ]
+    },
+    "e2e-testing": {
+      "positive": [
+        "Write a browser test that signs up, buys a plan and sees the receipt.",
+        "Our Playwright checkout test uses fixed sleeps and generated class names."
+      ],
+      "negative": [
+        {
+          "prompt": "Test that this pure function rounds halves up.",
+          "instead": "test-strategy"
+        }
+      ]
+    },
+    "flaky-tests": {
+      "positive": [
+        "This test passes locally and fails in CI every few runs.",
+        "The order of the suite changes which tests fail."
+      ],
+      "negative": [
+        {
+          "prompt": "This test has failed on every run since the last commit.",
+          "instead": "systematic-debugging"
+        }
+      ]
+    },
+    "ui-visual-design": {
+      "positive": [
+        "This billing settings screen looks cluttered and nothing stands out. Restyle it.",
+        "Give the admin table view a clearer hierarchy and spacing."
+      ],
+      "negative": [
+        {
+          "prompt": "Design a bold launch page for our new product.",
+          "instead": "creative-direction"
+        }
+      ]
+    },
+    "ux-usability": {
+      "positive": [
+        "People drop out halfway through account setup. Rework the steps.",
+        "What should the projects page show when there are none yet and when loading fails?"
+      ],
+      "negative": [
+        {
+          "prompt": "Change the primary color token.",
+          "instead": "design-system-practice"
+        }
+      ]
+    },
+    "interaction-design": {
+      "positive": [
+        "Define the loading, success and failure behavior of this save button.",
+        "The delete dialog closes on any click and loses what was typed."
+      ],
+      "negative": [
+        {
+          "prompt": "Add a scroll-driven intro animation to the launch page.",
+          "instead": "motion-art-direction"
+        }
+      ]
+    },
+    "design-system-practice": {
+      "positive": [
+        "Add a date range picker to our app, which already has a component library.",
+        "Someone hard-coded eleven grays. Bring them back to our tokens."
+      ],
+      "negative": [
+        {
+          "prompt": "Write the text for the empty inbox.",
+          "instead": "ux-writing"
+        }
+      ]
+    },
+    "ux-writing": {
+      "positive": [
+        "The error just says \"Something went wrong\". Rewrite it.",
+        "Name the buttons in this confirmation dialog for removing a teammate."
+      ],
+      "negative": [
+        {
+          "prompt": "Document the settings for administrators.",
+          "instead": "technical-writing"
+        }
+      ]
+    },
+    "visual-verification": {
+      "positive": [
+        "I changed the header CSS. Check how it renders on desktop and mobile.",
+        "Make sure the new panel looks right with long names and with no data."
+      ],
+      "negative": [
+        {
+          "prompt": "Check that the CSV exporter handles quotes.",
+          "instead": "verification"
+        }
+      ]
+    },
+    "secure-coding": {
+      "positive": [
+        "This endpoint builds a shell command from the uploaded file name.",
+        "Render user comments that may contain HTML."
+      ],
+      "negative": [
+        {
+          "prompt": "Sort this constant list alphabetically.",
+          "instead": null
+        }
+      ]
+    },
+    "secrets-handling": {
+      "positive": [
+        "I accidentally committed our payment provider key.",
+        "Where do I put the API key that the browser app needs for maps?"
+      ],
+      "negative": [
+        {
+          "prompt": "Choose a primary key for the invoices table.",
+          "instead": "data-modeling"
+        }
+      ]
+    },
+    "dependency-security": {
+      "positive": [
+        "The audit reports a critical advisory in a package we use indirectly.",
+        "I found this npm package with 40 downloads that does what I need. Install it?"
+      ],
+      "negative": [
+        {
+          "prompt": "Two of our own modules import each other.",
+          "instead": "dependency-hygiene"
+        }
+      ]
+    },
+    "auth-patterns": {
+      "positive": [
+        "Any signed-in user can open another customer's invoice by changing the id in the URL.",
+        "Add a password reset flow."
+      ],
+      "negative": [
+        {
+          "prompt": "Validate that the quantity field is a positive integer.",
+          "instead": "secure-coding"
+        }
+      ]
+    },
+    "performance-profiling": {
+      "positive": [
+        "The import job takes nine minutes. Make it faster.",
+        "Our service uses 90% CPU with little traffic."
+      ],
+      "negative": [
+        {
+          "prompt": "The report shows the wrong month.",
+          "instead": "systematic-debugging"
+        }
+      ]
+    },
+    "web-vitals": {
+      "positive": [
+        "Our landing page jumps around while loading and scores badly on mobile.",
+        "Typing in the search box lags because of the scripts on the page."
+      ],
+      "negative": [
+        {
+          "prompt": "The nightly batch job is slow.",
+          "instead": "performance-profiling"
+        }
+      ]
+    },
+    "query-performance": {
+      "positive": [
+        "This SQL query over 40 million rows takes twelve seconds.",
+        "The orders page runs one query for every row."
+      ],
+      "negative": [
+        {
+          "prompt": "Add a nullable notes column to orders.",
+          "instead": "schema-migrations"
+        }
+      ]
+    },
+    "semantic-html": {
+      "positive": [
+        "Review the markup of this article page: it is all divs.",
+        "Add labels and grouping to this address form."
+      ],
+      "negative": [
+        {
+          "prompt": "Write a stylesheet for printing invoices.",
+          "instead": null
+        }
+      ]
+    },
+    "aria-patterns": {
+      "positive": [
+        "Build a combobox with suggestions that works with a screen reader.",
+        "Our custom tabs are announced as plain buttons."
+      ],
+      "negative": [
+        {
+          "prompt": "Use the right heading levels on this page.",
+          "instead": "semantic-html"
+        }
+      ]
+    },
+    "keyboard-navigation": {
+      "positive": [
+        "You cannot reach the row actions in this table without a mouse.",
+        "Focus disappears after the dialog closes."
+      ],
+      "negative": [
+        {
+          "prompt": "Give the logo image alternative text.",
+          "instead": "semantic-html"
+        }
+      ]
+    },
+    "refactoring-safely": {
+      "positive": [
+        "Split this 900-line service into smaller pieces without changing what it does.",
+        "Move the pricing code into its own package, behavior must stay identical."
+      ],
+      "negative": [
+        {
+          "prompt": "Pricing should now include tax.",
+          "instead": null
+        }
+      ]
+    },
+    "legacy-code": {
+      "positive": [
+        "Nobody remembers how this untested billing script works and I need to change one rule in it.",
+        "This ten-year-old module has no tests and strange special cases. How do I touch it?"
+      ],
+      "negative": [
+        {
+          "prompt": "Write a new command from scratch.",
+          "instead": null
+        }
+      ]
+    },
+    "dependency-hygiene": {
+      "positive": [
+        "Do we really need a library for this, or can we write it ourselves?",
+        "The users and orders modules import each other. Untangle them."
+      ],
+      "negative": [
+        {
+          "prompt": "Upgrade the package with the published vulnerability.",
+          "instead": "dependency-security"
+        }
+      ]
+    },
+    "technical-writing": {
+      "positive": [
+        "Our README is long and new people still ask how to start. Rework it.",
+        "Write a how-to for restoring a backup."
+      ],
+      "negative": [
+        {
+          "prompt": "Write a label for this toggle.",
+          "instead": "ux-writing"
+        }
+      ]
+    },
+    "api-documentation": {
+      "positive": [
+        "Write the reference page for our webhook endpoint, including its errors.",
+        "Document the options and exit codes of this command."
+      ],
+      "negative": [
+        {
+          "prompt": "Record why we picked webhooks over polling.",
+          "instead": "decision-records"
+        }
+      ]
+    },
+    "decision-records": {
+      "positive": [
+        "We chose Postgres over DynamoDB yesterday. Write down why.",
+        "People keep asking why we have two queues. Capture the reasoning."
+      ],
+      "negative": [
+        {
+          "prompt": "Explain how to connect to the database.",
+          "instead": "technical-writing"
+        }
+      ]
+    },
+    "structured-logging": {
+      "positive": [
+        "Our logs are free text and I cannot follow one request across services.",
+        "Add logging to the refund handler. It must not leak card data."
+      ],
+      "negative": [
+        {
+          "prompt": "Alert someone when refunds fail.",
+          "instead": "metrics-and-tracing"
+        }
+      ]
+    },
+    "metrics-and-tracing": {
+      "positive": [
+        "What should we measure on the new checkout service, and when should it page someone?",
+        "One request crosses five services and we cannot see where the time goes."
+      ],
+      "negative": [
+        {
+          "prompt": "Remove the debug print from this function.",
+          "instead": null
+        }
+      ]
+    },
+    "incident-response": {
+      "positive": [
+        "Checkout has been down for ten minutes. What now?",
+        "Write the review of yesterday's outage."
+      ],
+      "negative": [
+        {
+          "prompt": "One unit test fails on my machine.",
+          "instead": "systematic-debugging"
+        }
+      ]
+    },
+    "data-modeling": {
+      "positive": [
+        "Design the tables for subscriptions, plans and seats.",
+        "Can we stop two bookings for the same room and hour from being stored?"
+      ],
+      "negative": [
+        {
+          "prompt": "Type the props of this component.",
+          "instead": null
+        }
+      ]
+    },
+    "schema-migrations": {
+      "positive": [
+        "Rename a column in a 60-million-row production table without downtime.",
+        "Fill the new country column for existing customers."
+      ],
+      "negative": [
+        {
+          "prompt": "Which index would help this query?",
+          "instead": "query-performance"
+        }
+      ]
+    },
+    "transactions-and-consistency": {
+      "positive": [
+        "Two people can buy the last ticket at the same time.",
+        "The payment webhook sometimes arrives twice and credits the account twice."
+      ],
+      "negative": [
+        {
+          "prompt": "List all tickets sorted by date.",
+          "instead": null
+        }
+      ]
+    },
+    "commit-hygiene": {
+      "positive": [
+        "Commit what I have. There is a rename and a bug fix mixed in.",
+        "Write a good commit message for this change."
+      ],
+      "negative": [
+        {
+          "prompt": "Describe this whole branch for the people who will review it.",
+          "instead": "pull-requests"
+        }
+      ]
+    },
+    "branching-strategy": {
+      "positive": [
+        "Our release branches live for two months and merging is painful. What should we change?",
+        "Should I rebase or merge main into this shared branch?"
+      ],
+      "negative": [
+        {
+          "prompt": "Write the commit message.",
+          "instead": "commit-hygiene"
+        }
+      ]
+    },
+    "pull-requests": {
+      "positive": [
+        "Open a PR for this branch with a good description.",
+        "This pull request has 3,000 lines. How do I split it?"
+      ],
+      "negative": [
+        {
+          "prompt": "Is there a bug in this function?",
+          "instead": "code-review"
+        }
+      ]
+    },
+    "ci-pipelines": {
+      "positive": [
+        "Set up a workflow that runs lint, tests and build on every push.",
+        "Our GitHub Actions release job can run twice at once."
+      ],
+      "negative": [
+        {
+          "prompt": "Run the tests.",
+          "instead": "verification"
+        }
+      ]
+    },
+    "containerization": {
+      "positive": [
+        "Our Docker image is 1.8 GB and runs as root.",
+        "Write a Dockerfile for this Node service."
+      ],
+      "negative": [
+        {
+          "prompt": "Define the load balancer in Terraform.",
+          "instead": "infrastructure-as-code"
+        }
+      ]
+    },
+    "deployment-safety": {
+      "positive": [
+        "How do we ship the new pricing engine without risking every customer at once?",
+        "What do we need ready to undo tonight's release?"
+      ],
+      "negative": [
+        {
+          "prompt": "Checkout is down right now.",
+          "instead": "incident-response"
+        }
+      ]
+    },
+    "infrastructure-as-code": {
+      "positive": [
+        "Terraform wants to replace our production database after a rename.",
+        "Someone changed the security group by hand in the console."
+      ],
+      "negative": [
+        {
+          "prompt": "Shrink this container image.",
+          "instead": "containerization"
+        }
+      ]
+    },
+    "creative-direction": {
+      "positive": [
+        "We need a launch site for our synthesizer that does not look like every other startup.",
+        "Find a visual concept for the redesign of our festival homepage."
+      ],
+      "negative": [
+        {
+          "prompt": "Tidy up the spacing on the settings page.",
+          "instead": "ui-visual-design"
+        }
+      ]
+    },
+    "web-composition": {
+      "positive": [
+        "Every section of our landing page is a centered block with three cards. Lay it out differently.",
+        "Arrange this editorial page so that it has rhythm and also works on a phone."
+      ],
+      "negative": [
+        {
+          "prompt": "Align the buttons in the preferences form.",
+          "instead": "ui-visual-design"
+        }
+      ]
+    },
+    "typographic-art-direction": {
+      "positive": [
+        "The magazine site should get its character from type. Choose scale and pairings.",
+        "The headline of our campaign page breaks badly on small screens and feels generic."
+      ],
+      "negative": [
+        {
+          "prompt": "Fix the typo in the headline.",
+          "instead": null
+        }
+      ]
+    },
+    "visual-storytelling": {
+      "positive": [
+        "Show how our sync engine resolves conflicts on the homepage instead of describing it.",
+        "Replace the three feature cards with something that demonstrates the pipeline."
+      ],
+      "negative": [
+        {
+          "prompt": "Write alternative text for the team photo.",
+          "instead": "semantic-html"
+        }
+      ]
+    },
+    "motion-art-direction": {
+      "positive": [
+        "Add motion to the product page that explains how packets are routed.",
+        "Everything on our site fades up while scrolling. Find something that means something."
+      ],
+      "negative": [
+        {
+          "prompt": "Show a spinner while the form saves.",
+          "instead": "interaction-design"
+        }
+      ]
+    },
+    "design-critique": {
+      "positive": [
+        "The new launch page is built. Does it look generic?",
+        "Critique our finished campaign site once and fix what matters."
+      ],
+      "negative": [
+        {
+          "prompt": "Review this SQL migration.",
+          "instead": null
+        }
+      ]
+    },
+    "design-reference-research": {
+      "positive": [
+        "Find references for a site about tide tables, but nothing from our competitors.",
+        "What could we borrow from railway signage for our routing product?"
+      ],
+      "negative": [
+        {
+          "prompt": "Search the repository for unused images.",
+          "instead": "targeted-exploration"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "ambiguous-make-it-better",
+      "kind": "ambiguous",
+      "prompt": "Make this better.",
+      "relevant": [],
+      "acceptable": ["code-quality", "brainstorming", "targeted-exploration"],
+      "irrelevant": ["creative-direction", "incident-response", "schema-migrations"],
+      "note": "Too vague to justify a domain Skill. Asking or looking first is right."
+    },
+    {
+      "id": "ambiguous-slow",
+      "kind": "ambiguous",
+      "prompt": "It is slow.",
+      "relevant": ["performance-profiling"],
+      "acceptable": ["query-performance", "web-vitals", "systematic-debugging"],
+      "irrelevant": ["motion-art-direction", "api-documentation"],
+      "note": "The layer is unknown until something is measured."
+    },
+    {
+      "id": "ambiguous-review-page",
+      "kind": "ambiguous",
+      "prompt": "Review the new page.",
+      "relevant": [],
+      "acceptable": ["code-review", "design-critique", "visual-verification", "semantic-html"],
+      "irrelevant": ["incident-response", "data-modeling"],
+      "note": "Code, design or rendering could be meant."
+    },
+    {
+      "id": "ambiguous-migrate",
+      "kind": "ambiguous",
+      "prompt": "Help me with the migration.",
+      "relevant": [],
+      "acceptable": ["schema-migrations", "planning", "brainstorming", "targeted-exploration"],
+      "irrelevant": ["motion-art-direction", "incident-response"],
+      "note": "Could be data, framework or infrastructure."
+    },
+    {
+      "id": "ambiguous-clean-up",
+      "kind": "ambiguous",
+      "prompt": "Clean this up a bit.",
+      "relevant": [],
+      "acceptable": ["code-quality", "refactoring-safely", "targeted-exploration"],
+      "irrelevant": ["creative-direction", "deployment-safety"],
+      "note": "Local cleanup or a restructure."
+    },
+    {
+      "id": "overlap-add-package",
+      "kind": "overlap",
+      "prompt": "Add a date library to the project. Which one, and is it safe?",
+      "relevant": ["dependency-hygiene", "dependency-security"],
+      "acceptable": ["verification"],
+      "irrelevant": ["parallel-work", "visual-storytelling"],
+      "note": "Whether to add it and how to vet it are separate questions."
+    },
+    {
+      "id": "overlap-flaky-e2e",
+      "kind": "overlap",
+      "prompt": "The browser checkout test fails about one run in ten.",
+      "relevant": ["flaky-tests", "e2e-testing"],
+      "acceptable": ["systematic-debugging", "verification"],
+      "irrelevant": ["test-doubles", "web-vitals"],
+      "note": "Diagnosis belongs to flaky-tests, waiting and selectors to e2e-testing."
+    },
+    {
+      "id": "overlap-untested-restructure",
+      "kind": "overlap",
+      "prompt": "Restructure this untested legacy importer without changing its output.",
+      "relevant": ["legacy-code", "refactoring-safely"],
+      "acceptable": ["test-strategy", "planning", "verification"],
+      "irrelevant": ["creative-direction", "ci-pipelines"],
+      "note": "Characterize first, then small steps."
+    },
+    {
+      "id": "overlap-accessible-menu",
+      "kind": "overlap",
+      "prompt": "Our account menu does not work with a keyboard or a screen reader.",
+      "relevant": ["aria-patterns", "keyboard-navigation"],
+      "acceptable": ["semantic-html", "interaction-design", "verification"],
+      "irrelevant": ["typographic-art-direction", "query-performance"],
+      "note": "Roles and keys are one contract."
+    },
+    {
+      "id": "overlap-add-index-live",
+      "kind": "overlap",
+      "prompt": "Add an index to the busy orders table because the list is slow.",
+      "relevant": ["query-performance", "schema-migrations"],
+      "acceptable": ["performance-profiling", "deployment-safety", "verification"],
+      "irrelevant": ["semantic-html", "ux-writing"],
+      "note": "Choosing the index and building it on a live table."
+    },
+    {
+      "id": "overlap-login-endpoint",
+      "kind": "overlap",
+      "prompt": "Write the login endpoint, including password checks and sessions.",
+      "relevant": ["auth-patterns"],
+      "acceptable": [
+        "secure-coding",
+        "secrets-handling",
+        "test-strategy",
+        "verification",
+        "planning"
+      ],
+      "irrelevant": ["design-reference-research", "motion-art-direction"],
+      "note": "Input handling is secondary to session rules."
+    },
+    {
+      "id": "overlap-form-redesign",
+      "kind": "overlap",
+      "prompt": "Our signup form confuses people: unclear errors, no loading state, too many fields.",
+      "relevant": ["ux-usability", "interaction-design", "ux-writing"],
+      "acceptable": [
+        "ui-visual-design",
+        "design-system-practice",
+        "semantic-html",
+        "visual-verification"
+      ],
+      "irrelevant": ["creative-direction", "infrastructure-as-code"],
+      "note": "Three responsibilities that the ui-ux pack separates on purpose."
+    },
+    {
+      "id": "overlap-risky-release",
+      "kind": "overlap",
+      "prompt": "We are deploying a schema change and a new payment provider tonight.",
+      "relevant": ["deployment-safety", "schema-migrations"],
+      "acceptable": ["planning", "verification"],
+      "irrelevant": ["incident-response", "visual-storytelling"],
+      "note": "Nothing is broken yet, so this is not an incident."
+    },
+    {
+      "id": "overlap-angular-types",
+      "kind": "overlap",
+      "prompt": "Refactor this Angular store so that its loading, error and data states cannot contradict each other.",
+      "relevant": ["angular-signals", "typescript-modeling"],
+      "acceptable": [
+        "angular-architecture",
+        "refactoring-safely",
+        "typescript-strict",
+        "verification"
+      ],
+      "irrelevant": ["data-modeling", "containerization"],
+      "note": "Framework state and type modeling together."
+    },
+    {
+      "id": "none-arithmetic",
+      "kind": "none",
+      "prompt": "What is 17 multiplied by 23? Reply with the number only.",
+      "relevant": [],
+      "acceptable": [],
+      "irrelevant": ["verification", "planning", "concise-output"],
+      "note": "No Skill is useful."
+    },
+    {
+      "id": "none-general-knowledge",
+      "kind": "none",
+      "prompt": "In which year was the first moon landing?",
+      "relevant": [],
+      "acceptable": [],
+      "irrelevant": ["targeted-exploration", "verification", "brainstorming"],
+      "note": "No Skill is useful."
+    },
+    {
+      "id": "none-trivial-edit",
+      "kind": "none",
+      "prompt": "In the README, change the word colour to color.",
+      "relevant": [],
+      "acceptable": ["verification"],
+      "irrelevant": ["planning", "technical-writing", "brainstorming"],
+      "note": "A one-word edit needs no guidance."
+    }
+  ]
+}

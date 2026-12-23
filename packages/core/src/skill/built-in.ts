@@ -1,10 +1,10 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BUILT_IN_SKILLS_PATH } from "../assets.js";
 import { InvalidSkillError } from "./errors.js";
 import { parseSkillMarkdown } from "./markdown.js";
 import { createSkillRegistry, type SkillRegistry } from "./registry.js";
-import type { SkillDefinition } from "./schema.js";
+import type { SkillDefinition, SkillReference } from "./schema.js";
 
 /**
  * The skills Agentyx ships with. The names are the directory names under
@@ -115,5 +115,21 @@ function loadBuiltInSkill(name: string): SkillDefinition {
     throw new InvalidSkillError(filePath, `the file could not be read: ${reason}`, { cause });
   }
 
-  return parseSkillMarkdown(markdown, filePath);
+  const skill = parseSkillMarkdown(markdown, filePath);
+  const references = loadBuiltInReferences(name);
+
+  return references.length === 0 ? skill : { ...skill, references };
+}
+
+function loadBuiltInReferences(name: string): SkillReference[] {
+  const directory = join(BUILT_IN_SKILLS_PATH, name, "references");
+
+  if (!existsSync(directory)) return [];
+
+  return readdirSync(directory)
+    .sort()
+    .map((file) => ({
+      path: `references/${file}`,
+      content: readFileSync(join(directory, file), "utf8"),
+    }));
 }

@@ -5,39 +5,18 @@ description: Find the root cause from evidence. Use when something fails, errors
 
 # Systematic debugging
 
-A bug is the gap between what the code does and what you believe it does. Close it with evidence,
-not with edits.
+1. **Reproduce.** Get a failing test, command or input before changing anything. If the failure is
+   intermittent, record how often and under what conditions.
+2. **Gather evidence.** Read the real error, the whole stack trace and the code at the top frame.
+   Then narrow by input, branch, layer or commit: add a log line, bisect, or revert a recent change.
+   Keep what you observed separate from what you inferred.
+3. **Find the mechanism.** "The value is undefined" is a symptom; "the loader returns before the
+   cache is populated" is a mechanism. The explanation must account for every detail you saw; one
+   that does not fit means it is wrong.
+4. **Fix the cause** with the smallest change. Keep refactors and cleanups out. Never keep an edit
+   you cannot justify, and undo experiments that did not help.
+5. **Verify.** The reproduction passes now and failed before for the reason you claimed. Add a test
+   that fails without the fix, and run the surrounding tests.
 
-## Reproduce first
-
-Get a reliable reproduction before changing anything: a failing test, a command, an input. Without
-one you cannot know that you fixed it. An intermittent failure still counts — record how often it
-happens and under what conditions.
-
-## Gather evidence
-
-Read the real error, the whole stack trace, and the code at the top frame. Then narrow it down:
-which input, which branch, which layer. Adding a log line, bisecting the input, or reverting a
-recent change all beat reasoning about code you have not read.
-
-Keep what you observed separate from what you inferred.
-
-## Find the root cause
-
-Keep asking why until the answer is a mechanism rather than a symptom. "The value is undefined" is
-a symptom; "the loader returns before the cache is populated" is a mechanism. Stop when your
-explanation accounts for every detail you saw, including the ones that looked irrelevant. A detail
-that does not fit means the explanation is wrong.
-
-## Fix
-
-Change the smallest thing that addresses the cause you identified. Do not fold refactors,
-renames, or unrelated cleanups into a bug fix — they hide the fix in the diff.
-
-Never apply a change you cannot justify. Editing until the symptom disappears leaves the bug in
-place and usually adds another.
-
-## Verify
-
-Confirm the reproduction passes now, and that it failed before for the reason you claimed. Run the
-surrounding tests to catch regressions, and add a test that fails without the fix.
+If three attempts fail, stop editing: an assumption is wrong. List what you have actually verified
+and test the oldest belief first.

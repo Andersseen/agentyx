@@ -599,7 +599,7 @@ function nextManifest(
 
       return targets.length === 0 ? [] : [{ ...entry, targets }];
     }),
-    ...rewritten.values(),
+    ...[...rewritten.values()].filter(ownsSomething),
   ];
 
   if (intent.kind === "v2-complete") {
@@ -611,6 +611,23 @@ function nextManifest(
   }
 
   return { version: 1, entries };
+}
+
+/**
+ * A shared document the user had before Agentyx stays on disk once Agentyx's own entries are gone. It
+ * is entirely theirs again, so recording it would keep a lock alive that owns nothing.
+ */
+function ownsSomething(entry: InstallManifestEntry): boolean {
+  switch (entry.kind) {
+    case "mcp":
+      return entry.servers.length > 0;
+    case "hook":
+      return entry.hooks.length > 0;
+    case "settings":
+      return entry.servers.length > 0 || entry.hooks.length > 0;
+    default:
+      return true;
+  }
 }
 
 /** Targets this run wrote for, plus any target outside the run that the entry already served. */

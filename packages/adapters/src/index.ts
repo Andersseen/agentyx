@@ -49,6 +49,12 @@ export {
   normalizeQwenHook,
 } from "./hook-observer.js";
 export type {
+  InstalledSkillFile,
+  InstalledSkillInspection,
+  InstalledSkillStatus,
+} from "./installed-skills.js";
+export { inspectInstalledSkills } from "./installed-skills.js";
+export type {
   DeleteOperation,
   DeleteOperationStatus,
   InstallOperation,

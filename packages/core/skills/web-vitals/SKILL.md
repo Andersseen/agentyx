@@ -5,30 +5,27 @@ description: Loading, interactivity and layout stability. Use when a web page is
 
 # Web performance
 
-Perceived speed is decided by what the user sees and can do, not by total bytes.
+Targets at the 75th percentile of real visits: LCP within 2.5 s, INP within 200 ms, CLS within 0.1.
+Field data decides whether there is a problem; lab tools explain it.
 
-## Protect the critical path
+## LCP (loading)
 
-Identify what must load before the page is useful and defer everything else. Render-blocking scripts
-and stylesheets delay first paint more than their size suggests.
+Find the LCP element first. Make it discoverable in the initial HTML, never lazy-load it, give it
+high fetch priority, and reduce server response time and render-blocking scripts and styles. Size
+and compress images for the display.
 
-## Ship less JavaScript
+## INP (responsiveness)
 
-Split by route, load heavy features on demand, and remove unused dependencies. JavaScript costs
-twice: once to download and again to parse and execute, and the second cost dominates on low-end
-devices.
+Ship less JavaScript: split by route, load heavy features on demand, and question each third-party
+script. Break tasks over 50 ms, yield before non-urgent work, and move heavy computation to a
+worker. Show feedback immediately.
 
-## Reserve space for content
+## CLS (stability)
 
-Give images, embeds and injected banners explicit dimensions so later loads do not move what is
-already visible. Layout shift is most damaging exactly when the user is about to act.
+Set `width` and `height` or `aspect-ratio` on images and embeds. Reserve space for banners and late
+content. Match fallback font metrics. Animate `transform`, not layout properties.
 
-## Keep interactions responsive
+## Verify
 
-Break long tasks, move heavy work off the main thread, and give immediate feedback to input. A
-response that is visibly acknowledged tolerates far more latency than one that appears frozen.
-
-## Measure real users
-
-Field data from actual devices and networks decides whether the site is fast. Lab measurements are
-for diagnosis, not for judging success.
+Measure a production build before and after with the same throttled device and network, several
+runs, and compare medians. Watch the metric in the field afterwards; a lab score is not proof.

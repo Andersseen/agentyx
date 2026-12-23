@@ -5,31 +5,24 @@ description: Choose test level and scope. Use before writing tests for new behav
 
 # Test strategy
 
-Decide what a test is for before writing it. Most wasted test effort comes from testing at the wrong
-level, not from writing tests badly.
-
 ## Choose the level
 
-Cover business rules and edge cases with unit tests, module boundaries and wiring with integration
-tests, and only critical user journeys end to end. Push detail down: if a case can be covered one
-level lower, cover it there.
+Unit tests for business rules and edge cases, integration tests for module boundaries and wiring,
+end to end only for critical journeys. If a case can be covered one level lower, cover it there.
 
-## Test behavior, not structure
+## Write the test
 
-Assert on observable behavior through the public interface. A test that breaks when an
-implementation detail changes, while behavior stays the same, is a liability.
+- Assert observable behavior through the public interface. A test that breaks when only the
+  implementation changes is a liability.
+- Each test creates the state it needs and passes alone, in any order and in parallel.
+- Name the scenario and the expected outcome, so a failure identifies the broken behavior.
+- Cover boundaries that apply: empty, one, maximum, null, duplicate, concurrent, and failure of each
+  external dependency.
 
-## Keep tests independent
+## Check the tests
 
-Each test sets up the state it needs and passes in any order, alone or in parallel. Shared mutable
-fixtures produce failures that depend on execution order.
+Break the code on purpose or revert the fix: the test must fail for the expected reason. Coverage
+shows what never ran; it does not show that anything was asserted.
 
-## Name for the case
-
-State the scenario and the expected outcome. A failing test name should identify the broken behavior
-without opening the file.
-
-## Cover the boundaries
-
-Prioritize empty input, a single element, maximum size, null and undefined, concurrent access, and
-failure of every external dependency.
+For a slow or brittle suite, measure first, then move the slowest cases down a level before adding
+more.

@@ -379,8 +379,22 @@ describe("agentyx doctor", () => {
     );
   });
 
-  it("does not warn about the hook runtime when a local agentyx binary exists", async () => {
+  it("still warns when only an unrelated package provides an agentyx binary", async () => {
     await writeConfig({ packs: ["efficiency"], targets: ["codex"] });
+    await mkdir(join(projectDir, "node_modules", ".bin"), { recursive: true });
+    await writeFile(join(projectDir, "node_modules", ".bin", "agentyx"), "", "utf8");
+
+    const report = await runDoctorCommand({ json: false, cwd: projectDir });
+
+    expect(report.diagnostics).toContainEqual(
+      expect.objectContaining({ code: "hook_runtime_unavailable" }),
+    );
+  });
+
+  it("does not warn about the hook runtime when a local @agentyx/cli exists", async () => {
+    await writeConfig({ packs: ["efficiency"], targets: ["codex"] });
+    await mkdir(join(projectDir, "node_modules", "@agentyx", "cli"), { recursive: true });
+    await writeFile(join(projectDir, "node_modules", "@agentyx", "cli", "package.json"), "{}");
     await mkdir(join(projectDir, "node_modules", ".bin"), { recursive: true });
     await writeFile(
       join(projectDir, "node_modules", ".bin", "agentyx"),

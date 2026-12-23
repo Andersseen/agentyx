@@ -137,7 +137,12 @@ describe("findTextOverlaps", () => {
     ]);
 
     expect(overlaps).toEqual([
-      { kind: "repeated-block", sources: ["a", "b"], characters: paragraph.trim().length },
+      {
+        kind: "repeated-block",
+        sources: ["a", "b"],
+        characters: paragraph.trim().length,
+        removableBytes: paragraph.trim().length,
+      },
     ]);
   });
 

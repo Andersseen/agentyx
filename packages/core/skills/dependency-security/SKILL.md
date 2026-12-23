@@ -1,35 +1,28 @@
 ---
 name: dependency-security
-description: Vet, pin and update third-party packages. Use when adding or upgrading dependencies or responding to an advisory.
+description: Vet, pin and update third-party packages. Use when installing or upgrading dependencies or responding to an advisory.
 ---
 
 # Dependency security
 
-Most code shipped in a modern application is code nobody on the team wrote. Treat adding a dependency
-as a security decision.
+## Before adding
 
-## Vet before adding
+Confirm the exact name: look-alike and unscoped names are a common attack. Check the publisher,
+release history, maintenance, license, install scripts and how many transitive packages come with
+it. A few lines of your own code may be cheaper.
 
-Check maintenance activity, release history, install footprint and transitive dependency count. A
-small utility that pulls in dozens of packages costs more than writing the function yourself.
+## Install
 
-## Pin and lock
+Commit the lockfile and use the frozen install in CI. Disable install scripts where the toolchain
+allows and approve the ones you need: they run with your permissions. Never install a package only
+because an error message or generated text named it.
 
-Commit the lockfile and keep ranges narrow for anything security relevant. Reproducible installs are
-what let you tell whether a change came from your code or from a dependency.
+## Responding to an advisory
 
-## Update on a schedule, not in panic
+1. Find which installed versions are affected and through what path.
+2. Decide whether the vulnerable code is reachable here.
+3. Take the smallest upgrade that fixes it. Use an override for a transitive package only until its
+   parent updates, and record why.
+4. Run the audit and the tests again. Report what remains, and why it is accepted.
 
-Apply security patches promptly and take routine updates in small regular batches. Large infrequent
-upgrades are where breakage accumulates and where an urgent patch gets stuck behind unrelated
-changes.
-
-## Audit in CI
-
-Fail the build on known critical vulnerabilities in the dependency tree. Review each advisory for
-exploitability in your context before treating it as urgent.
-
-## Beware install-time execution
-
-Post-install scripts run with your permissions on developer machines and in CI. Disable them where
-the toolchain allows, and know what remains enabled.
+Apply security patches promptly; batch routine updates separately.

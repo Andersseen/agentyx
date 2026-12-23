@@ -5,30 +5,27 @@ description: Evolve a live schema without downtime or data loss. Use when writin
 
 # Schema migrations
 
-A migration runs once against real data that cannot be recreated. Treat it with more care than the
-code that prompted it.
-
-## Make migrations additive first
-
-Add columns and tables before anything reads them, and remove old structures only after nothing
-references them. During deployment both versions of the application run at once.
+During a deploy the old and the new application version run at the same time. Every step must work
+with both.
 
 ## Expand, migrate, contract
 
-Add the new shape, backfill it, switch reads and writes over, then drop the old shape in a later
-release. Attempting all three at once forces downtime and leaves no safe point to stop.
+1. **Expand:** add the new column or table, nullable or with a safe default.
+2. **Write both** shapes from the application.
+3. **Backfill** in bounded batches that can be resumed and rerun, with a pause between them.
+4. **Switch reads** once the data is verified equal.
+5. **Contract** in a later release, when nothing uses the old shape.
 
-## Backfill in batches
+A rename or type change follows the same path; an in-place rename breaks the running version.
 
-Update large tables in bounded chunks with pauses between them. A single statement over millions of
-rows holds locks and can stall the application entirely.
+## Before running it
 
-## Keep them reversible
-
-Provide a tested rollback, or design the change so the previous version still works against the new
-schema. A migration you cannot undo turns a small mistake into an incident.
-
-## Test against production-like data
-
-Verify on a realistic copy for both correctness and duration. Migrations that finish instantly in
-development regularly run for hours in production.
+- Know which lock each statement takes and for how long. Set a lock timeout so a blocked change
+  fails instead of queueing all traffic behind it. For PostgreSQL, read
+  [references/postgresql.md](references/postgresql.md) before writing `ALTER TABLE`, an index or a
+  constraint on a populated table.
+- Separate schema changes from data changes.
+- Provide a tested way back. Where data would be lost, say so and confirm a restorable backup.
+- Never edit a migration that has already run anywhere shared; add a new one.
+- Run it on a production-sized copy and record the duration. Check row counts and constraints
+  afterwards.

@@ -13,6 +13,7 @@ import { createHookCommand } from "./commands/hook.js";
 import { createInitCommand } from "./commands/init.js";
 import { createInstallCommand } from "./commands/install.js";
 import { createMcpCommand } from "./commands/mcp.js";
+import { createOptimizeCommand } from "./commands/optimize.js";
 import { createPackCommand } from "./commands/pack.js";
 import { createRecommendCommand } from "./commands/recommend.js";
 import { createReportCommand } from "./commands/report.js";
@@ -45,6 +46,7 @@ export function createAgentyxProgram(): Command {
     .addCommand(createGraphCommand())
     .addCommand(createDoctorCommand())
     .addCommand(createAuditCommand())
+    .addCommand(createOptimizeCommand())
     .addCommand(createReportCommand())
     .addCommand(createConfigureCommand())
     .addCommand(createSyncCommand())

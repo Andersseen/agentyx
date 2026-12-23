@@ -1,12 +1,12 @@
 ---
 name: motion-art-direction
-description: Find a motion language that belongs to the product and use it for causality, sequence and emphasis, with reduced-motion support. Use when a web experience will add animation beyond state feedback.
+description: Motion that explains cause, sequence and emphasis, with reduced-motion support. Use when a web experience will add animation beyond state feedback.
 ---
 
 # Motion art direction
 
-Use this when a web experience will include animation beyond simple state feedback. Motion is
-optional enhancement that explains; it is not a coat of polish applied to every block.
+Motion is optional and has to explain something. For state feedback in product interfaces, use
+`interaction-design` instead.
 
 ## Derive the language from the product
 
@@ -24,8 +24,8 @@ Allowed purposes: causality (this led to that), orientation (where did that come
 (read in this order), transformation (this becomes that) and emphasis (look here now). If a motion
 serves none of these, remove it.
 
-Avoid the defaults: every section fading and sliding up on scroll, every card lifting on hover, every
-button scaling on tap. One memorable sequence beats many identical reveals.
+Avoid the defaults: every section fading and sliding up on scroll, every card lifting on hover,
+every button scaling on tap. One memorable sequence beats many identical reveals.
 
 ## Restraint and control
 
@@ -37,8 +37,8 @@ button scaling on tap. One memorable sequence beats many identical reveals.
 ## Reduced motion and fallbacks
 
 Honor the reduced-motion preference by replacing movement with an instant or cross-fade state, while
-keeping the information. Content must be fully readable with scripts, motion or the animation library
-unavailable. Server-rendered output should show the final state, not a hidden one.
+keeping the information. Content must be fully readable with scripts, motion or the animation
+library unavailable. Server-rendered output should show the final state, not a hidden one.
 
 ## Verification
 

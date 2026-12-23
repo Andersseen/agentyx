@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { validateRelevanceSuite } from "../evals/skill-relevance/relevance.mjs";
 import { builtInAdapterRegistry } from "../packages/adapters/dist/index.mjs";
 import {
   builtInPackRegistry,
@@ -59,6 +60,18 @@ for (const scenario of scenarios) {
 }
 
 console.log(`Skill evaluation suite valid: ${scenarios.length} scenarios.`);
+
+const relevancePath = fileURLToPath(
+  new URL("../evals/skill-relevance/fixtures.json", import.meta.url),
+);
+const relevance = validateRelevanceSuite(
+  JSON.parse(await readFile(relevancePath, "utf8")),
+  builtInSkillRegistry.names,
+);
+
+console.log(
+  `Skill relevance fixtures valid: ${relevance.skills} Skills, ${relevance.prompts} prompts, ${relevance.scenarios} scenarios. No provider was run.`,
+);
 
 const contextChecks = evaluateContextClaims();
 

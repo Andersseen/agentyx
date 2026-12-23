@@ -98,7 +98,20 @@ export function formatSkillMarkdown(skill: SkillDefinitionInput): string {
     throw new InvalidSkillError(origin, "the description must not contain a line break");
   }
 
-  return `${DELIMITER}\nname: ${name}\ndescription: ${description}\n${DELIMITER}\n\n${content}\n`;
+  return `${DELIMITER}\nname: ${name}\ndescription: ${formatFrontmatterValue(description)}\n${DELIMITER}\n\n${content}\n`;
+}
+
+/**
+ * Quotes a value only when a YAML parser would misread it bare, for example "language: Rust". The
+ * provider reads this file with its own, stricter parser and would otherwise reject the whole Skill.
+ */
+export function formatFrontmatterValue(value: string): string {
+  const plain =
+    !/: |:$| #/.test(value) &&
+    !/^[-?:,[\]{}#&*!|>'"%@`]/.test(value) &&
+    !/^(?:true|false|null|yes|no|on|off|~|[-+.\d][\d.eE+_-]*)$/i.test(value);
+
+  return plain ? value : `'${value.replaceAll("'", "''")}'`;
 }
 
 function parseFrontmatter(lines: readonly string[], origin: string): Record<string, string> {
@@ -142,5 +155,5 @@ function parseFrontmatter(lines: readonly string[], origin: string): Record<stri
 function unquote(value: string): string {
   const quoted = /^"(.*)"$|^'(.*)'$/.exec(value);
 
-  return quoted?.[1] ?? quoted?.[2] ?? value;
+  return quoted?.[1] ?? quoted?.[2]?.replaceAll("''", "'") ?? value;
 }

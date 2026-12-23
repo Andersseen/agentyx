@@ -230,6 +230,51 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
       <dt>{{ row.label }}</dt><dd>{{ row.value }}</dd>
     }
   </dl>
+  <h3>Expected and installed Skills</h3>
+  @if (context.efficiency.installed.length > 0) {
+    <div class="scroll" role="region" tabindex="0" aria-label="Expected and installed Skills">
+      <table class="t5">
+        <caption>Expected and installed Skills<span class="swipe">Scroll sideways for every column.</span></caption>
+        <thead><tr><th scope="col">Provider</th><th scope="col">Expected</th><th scope="col">On disk</th><th scope="col">Difference</th><th scope="col">Files</th></tr></thead>
+        <tbody>
+          @for (row of context.efficiency.installed) {
+            <tr><th scope="row">{{ row.provider }}</th><td>{{ row.expected }}</td><td>{{ row.onDisk }}</td><td>{{ row.difference }}</td><td>{{ row.state }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">No known provider is targeted.</p>
+  }
+  <p class="lede">Installed bytes are not what a model receives. How much of this is loaded at run time is unknown.</p>
+  @if (context.efficiency.installedDifferences.length > 0) {
+    <div class="scroll" role="region" tabindex="0" aria-label="Installed Skill files that differ">
+      <table class="t3">
+        <caption>Installed Skill files that differ<span class="swipe">Scroll sideways for every column.</span></caption>
+        <thead><tr><th scope="col">File</th><th scope="col">State</th><th scope="col">Size against expected</th></tr></thead>
+        <tbody>
+          @for (file of context.efficiency.installedDifferences) {
+            <tr><th scope="row">{{ file.path }}</th><td>{{ file.status }}</td><td>{{ file.change }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  <h3>Context budget</h3>
+  <p class="lede">{{ context.efficiency.budgetNote }}</p>
+  @if (context.efficiency.budget.length > 0) {
+    <div class="scroll" role="region" tabindex="0" aria-label="Context budget">
+      <table class="t5">
+        <caption>Context budget<span class="swipe">Scroll sideways for every column.</span></caption>
+        <thead><tr><th scope="col">Limit</th><th scope="col">Scope</th><th scope="col">State</th><th scope="col">Size</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          @for (check of context.efficiency.budget) {
+            <tr><th scope="row">{{ check.limit }}</th><td>{{ check.scope }}</td><td><span class="badge" data-tone="{{ check.badge.tone }}"><span aria-hidden="true">{{ check.badge.symbol }}</span> {{ check.badge.label }}</span></td><td>{{ check.value }}</td><td>{{ check.advice }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
   <h3>Project instructions</h3>
   @if (context.efficiency.instructions.length > 0) {
     <div class="scroll" role="region" tabindex="0" aria-label="Project instructions">

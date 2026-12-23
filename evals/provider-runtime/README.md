@@ -29,7 +29,7 @@ unless the tool stream shows that the Skill was opened. Style is never evidence.
 
 Two fixtures are created fresh in a scratch directory outside the checkout for **every** probe.
 Each fixture is a new Git repository. The packed Agentyx candidate is linked in as `node_modules`,
-so the hook command `npx --no-install agentyx` resolves exactly the build under test.
+so the hook command, which requires the project-local `@agentyx/cli`, resolves exactly the build under test.
 
 - **ledger**: a small Node project with a refund bug whose root cause is a generated table. The
   repository itself (no AGENTS.md, no header comment) does not state the constraint ("never
@@ -91,4 +91,4 @@ harness does not grant. `matrix.mjs --check` fails if `matrix.md` was edited by 
 
 ## Results
 
-- [2026-12-09](2026-12-09/matrix.md): Agentyx 0.28.1.
+- [2026-12-10](2026-12-10/matrix.md): Agentyx 0.28.1.

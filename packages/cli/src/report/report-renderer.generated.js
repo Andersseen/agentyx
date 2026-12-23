@@ -487,6 +487,210 @@ export function render(context) {
             output += '\n  ';
           output += '</dl>';
           output += '\n  ';
+          output += '<h3>Expected and installed Skills</h3>';
+          output += '\n  ';
+          if (context.efficiency.installed.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += ' role="region"';
+            output += ' tabindex="0"';
+            output += ' aria-label="Expected and installed Skills"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += ' class="t5"';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Expected and installed Skills<span class="swipe">Scroll sideways for every column.</span></caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">Provider</th><th scope="col">Expected</th><th scope="col">On disk</th><th scope="col">Difference</th><th scope="col">Files</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items9 = Array.from((context.efficiency.installed) ?? []);
+                  if (__flowview_items9.length === 0) {
+                  } else {
+                    for (const row of __flowview_items9) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(row.provider);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.expected);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.onDisk);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.difference);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(row.state);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          } else {
+            output += '\n    ';
+            output += '<p class="empty">No known provider is targeted.</p>';
+            output += '\n  ';
+          }
+          output += '\n  ';
+          output += '<p class="lede">Installed bytes are not what a model receives. How much of this is loaded at run time is unknown.</p>';
+          output += '\n  ';
+          if (context.efficiency.installedDifferences.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += ' role="region"';
+            output += ' tabindex="0"';
+            output += ' aria-label="Installed Skill files that differ"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += ' class="t3"';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Installed Skill files that differ<span class="swipe">Scroll sideways for every column.</span></caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">File</th><th scope="col">State</th><th scope="col">Size against expected</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items10 = Array.from((context.efficiency.installedDifferences) ?? []);
+                  if (__flowview_items10.length === 0) {
+                  } else {
+                    for (const file of __flowview_items10) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(file.path);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(file.status);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(file.change);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          }
+          output += '\n  ';
+          output += '<h3>Context budget</h3>';
+          output += '\n  ';
+          output += '<p';
+          output += ' class="lede"';
+          output += '>';
+            output += renderValue(context.efficiency.budgetNote);
+          output += '</p>';
+          output += '\n  ';
+          if (context.efficiency.budget.length > 0) {
+            output += '\n    ';
+            output += '<div';
+            output += ' class="scroll"';
+            output += ' role="region"';
+            output += ' tabindex="0"';
+            output += ' aria-label="Context budget"';
+            output += '>';
+              output += '\n      ';
+              output += '<table';
+              output += ' class="t5"';
+              output += '>';
+                output += '\n        ';
+                output += '<caption>Context budget<span class="swipe">Scroll sideways for every column.</span></caption>';
+                output += '\n        ';
+                output += '<thead><tr><th scope="col">Limit</th><th scope="col">Scope</th><th scope="col">State</th><th scope="col">Size</th><th scope="col">What to do</th></tr></thead>';
+                output += '\n        ';
+                output += '<tbody';
+                output += '>';
+                  output += '\n          ';
+                  const __flowview_items11 = Array.from((context.efficiency.budget) ?? []);
+                  if (__flowview_items11.length === 0) {
+                  } else {
+                    for (const check of __flowview_items11) {
+                      output += '\n            ';
+                      output += '<tr';
+                      output += '>';
+                        output += '<th';
+                        output += ' scope="row"';
+                        output += '>';
+                          output += renderValue(check.limit);
+                        output += '</th>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(check.scope);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += '<span';
+                          output += ' class="badge"';
+                          output += ' data-tone="';
+                          output += renderValue(check.badge.tone);
+                          output += '"';
+                          output += '>';
+                            output += '<span';
+                            output += ' aria-hidden="true"';
+                            output += '>';
+                              output += renderValue(check.badge.symbol);
+                            output += '</span>';
+                            output += ' ';
+                            output += renderValue(check.badge.label);
+                          output += '</span>';
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(check.value);
+                        output += '</td>';
+                        output += '<td';
+                        output += '>';
+                          output += renderValue(check.advice);
+                        output += '</td>';
+                      output += '</tr>';
+                      output += '\n          ';
+                    }
+                  }
+                  output += '\n        ';
+                output += '</tbody>';
+                output += '\n      ';
+              output += '</table>';
+              output += '\n    ';
+            output += '</div>';
+            output += '\n  ';
+          }
+          output += '\n  ';
           output += '<h3>Project instructions</h3>';
           output += '\n  ';
           if (context.efficiency.instructions.length > 0) {
@@ -509,10 +713,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items9 = Array.from((context.efficiency.instructions) ?? []);
-                  if (__flowview_items9.length === 0) {
+                  const __flowview_items12 = Array.from((context.efficiency.instructions) ?? []);
+                  if (__flowview_items12.length === 0) {
                   } else {
-                    for (const file of __flowview_items9) {
+                    for (const file of __flowview_items12) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -568,10 +772,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items10 = Array.from((context.efficiency.providers) ?? []);
-                  if (__flowview_items10.length === 0) {
+                  const __flowview_items13 = Array.from((context.efficiency.providers) ?? []);
+                  if (__flowview_items13.length === 0) {
                   } else {
-                    for (const row of __flowview_items10) {
+                    for (const row of __flowview_items13) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -639,10 +843,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items11 = Array.from((context.efficiency.measurements) ?? []);
-                  if (__flowview_items11.length === 0) {
+                  const __flowview_items14 = Array.from((context.efficiency.measurements) ?? []);
+                  if (__flowview_items14.length === 0) {
                   } else {
-                    for (const item of __flowview_items11) {
+                    for (const item of __flowview_items14) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -702,10 +906,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items12 = Array.from((context.efficiency.observations) ?? []);
-                  if (__flowview_items12.length === 0) {
+                  const __flowview_items15 = Array.from((context.efficiency.observations) ?? []);
+                  if (__flowview_items15.length === 0) {
                   } else {
-                    for (const observation of __flowview_items12) {
+                    for (const observation of __flowview_items15) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -757,10 +961,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items13 = Array.from((context.efficiency.recommendations) ?? []);
-                  if (__flowview_items13.length === 0) {
+                  const __flowview_items16 = Array.from((context.efficiency.recommendations) ?? []);
+                  if (__flowview_items16.length === 0) {
                   } else {
-                    for (const advice of __flowview_items13) {
+                    for (const advice of __flowview_items16) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -822,10 +1026,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items14 = Array.from((context.providers) ?? []);
-                  if (__flowview_items14.length === 0) {
+                  const __flowview_items17 = Array.from((context.providers) ?? []);
+                  if (__flowview_items17.length === 0) {
                   } else {
-                    for (const provider of __flowview_items14) {
+                    for (const provider of __flowview_items17) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -915,10 +1119,10 @@ export function render(context) {
           output += ' class="cards"';
           output += '>';
             output += '\n    ';
-            const __flowview_items15 = Array.from((context.readiness.rows) ?? []);
-            if (__flowview_items15.length === 0) {
+            const __flowview_items18 = Array.from((context.readiness.rows) ?? []);
+            if (__flowview_items18.length === 0) {
             } else {
-              for (const row of __flowview_items15) {
+              for (const row of __flowview_items18) {
                 output += '\n      ';
                 output += '<li';
                 output += ' class="card"';
@@ -999,10 +1203,10 @@ export function render(context) {
                 output += '<tbody';
                 output += '>';
                   output += '\n          ';
-                  const __flowview_items16 = Array.from((context.readiness.diagnostics) ?? []);
-                  if (__flowview_items16.length === 0) {
+                  const __flowview_items19 = Array.from((context.readiness.diagnostics) ?? []);
+                  if (__flowview_items19.length === 0) {
                   } else {
-                    for (const item of __flowview_items16) {
+                    for (const item of __flowview_items19) {
                       output += '\n            ';
                       output += '<tr';
                       output += '>';
@@ -1153,10 +1357,10 @@ export function render(context) {
             output += '<ul';
             output += '>';
               output += '\n      ';
-              const __flowview_items17 = Array.from((context.reproducibility.differences) ?? []);
-              if (__flowview_items17.length === 0) {
+              const __flowview_items20 = Array.from((context.reproducibility.differences) ?? []);
+              if (__flowview_items20.length === 0) {
               } else {
-                for (const difference of __flowview_items17) {
+                for (const difference of __flowview_items20) {
                   output += '\n        ';
                   output += '<li';
                   output += '>';
@@ -1208,10 +1412,10 @@ export function render(context) {
           output += '\n  ';
           if (context.installation.total > 0) {
             output += '\n    ';
-            const __flowview_items18 = Array.from((context.installation.groups) ?? []);
-            if (__flowview_items18.length === 0) {
+            const __flowview_items21 = Array.from((context.installation.groups) ?? []);
+            if (__flowview_items21.length === 0) {
             } else {
-              for (const group of __flowview_items18) {
+              for (const group of __flowview_items21) {
                 output += '\n      ';
                 if (group.entries.length > 0) {
                   output += '\n        ';
@@ -1244,10 +1448,10 @@ export function render(context) {
                       output += '<tbody';
                       output += '>';
                         output += '\n              ';
-                        const __flowview_items19 = Array.from((group.entries) ?? []);
-                        if (__flowview_items19.length === 0) {
+                        const __flowview_items22 = Array.from((group.entries) ?? []);
+                        if (__flowview_items22.length === 0) {
                         } else {
-                          for (const entry of __flowview_items19) {
+                          for (const entry of __flowview_items22) {
                             output += '\n                ';
                             output += '<tr';
                             output += '>';

@@ -1,4 +1,5 @@
 import { section } from "../output.js";
+import type { AuditTotal } from "./installed.js";
 import type { AuditReport } from "./model.js";
 
 export function renderAuditText(report: AuditReport): string {
@@ -33,13 +34,15 @@ export function renderAuditText(report: AuditReport): string {
             ),
           ],
     ),
-    section("Skill catalog", [
+    section("Skill catalog (expected from configuration)", [
       `${skills.count} skill(s); names and descriptions: ${skills.metadata.bytes} bytes`,
     ]),
-    section("Lazy-loaded content", [
+    section("Lazy-loaded content (expected from configuration)", [
       `Skill bodies: ${skills.count} file(s), ${skills.bodies.bytes} bytes, ${skills.bodies.lines} lines`,
       "whether a body loads on demand depends on the provider (below)",
     ]),
+    section("Installed Skills (on disk)", installedLines(report)),
+    section("Context budget", budgetLines(report)),
     section(
       "MCP context surface",
       report.mcp.servers.map(
@@ -77,4 +80,68 @@ export function renderAuditText(report: AuditReport): string {
       report.recommendations.map((item) => `[${item.code}] ${item.message}`),
     ),
   ].join("\n\n");
+}
+
+const amount = (total: AuditTotal): string =>
+  `${total.complete ? "" : "at least "}${total.bytes} bytes${total.complete ? "" : " (some sizes unknown)"}`;
+
+const signed = (bytes: number): string => (bytes > 0 ? `+${bytes}` : String(bytes));
+
+function installedLines({ installed }: AuditReport): string[] {
+  if (installed.files.every((file) => file.installed === null && file.status !== "unreadable")) {
+    const missing = installed.files.filter((file) => file.status === "missing").length;
+
+    return [missing > 0 ? `none; ${missing} managed file(s) missing` : "none installed"];
+  }
+
+  return [
+    `on disk: ${installed.physical.files} file(s), ${amount(installed.physical)}, each path counted once`,
+    `distinct content: ${installed.distinct.files} file(s), ${amount(installed.distinct)}`,
+    ...(installed.unmanaged.files > 0
+      ? [
+          `not managed by Agentyx: ${installed.unmanaged.files} file(s), ${amount(installed.unmanaged)}`,
+        ]
+      : []),
+    ...installed.providers.map(
+      (provider) =>
+        `${provider.id}: ${provider.skills} skill(s); names and descriptions ${amount(provider.metadata)}; bodies ${amount(provider.bodies)}; ${
+          provider.difference === null
+            ? "difference from expected unknown"
+            : `against expected: metadata ${signed(provider.difference.metadataBytes)}, bodies ${signed(provider.difference.bodyBytes)}`
+        }`,
+    ),
+    ...installed.files
+      .filter((file) => !["matching", "extra", "not-installed"].includes(file.status))
+      .map(
+        (file) =>
+          `${file.status}: ${file.path}${
+            file.expected !== null && file.installed !== null
+              ? ` (${signed(file.installed.fileBytes - file.expected.fileBytes)} bytes)`
+              : file.reason === null
+                ? ""
+                : ` (${file.reason}; size unknown)`
+          }`,
+      ),
+    ...(installed.divergentSkills.length > 0
+      ? [`copies differ between providers: ${installed.divergentSkills.join(", ")}`]
+      : []),
+    "how much of this reaches a model at run time is unknown",
+  ];
+}
+
+function budgetLines({ budget }: AuditReport): string[] {
+  if (budget === null) return ["not configured (set contextBudget in .agentyx.json)"];
+
+  return [
+    `${budget.status}; on exceeded: ${budget.onExceeded}`,
+    ...budget.checks.flatMap((check) => [
+      `${check.status}: ${check.metric}, ${check.basis}${check.provider === null ? "" : `, ${check.provider}`}: ${
+        check.actualBytes === null ? "unknown" : check.actualBytes
+      } of ${check.limitBytes} bytes${
+        check.undetermined.length > 0 ? ` (size unknown: ${check.undetermined.join(", ")})` : ""
+      }`,
+      ...check.affected.map((item) => `  ${item.name}: ${item.bytes} bytes`),
+      ...(check.action === null ? [] : [`  ${check.action}`]),
+    ]),
+  ];
 }

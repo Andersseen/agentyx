@@ -5,8 +5,12 @@ description: Clarify ambiguous feature work. Use before implementing when requir
 
 # Brainstorming
 
-Use this before substantial ambiguous design work, not for obvious small edits.
+Use this before substantial ambiguous work, not for obvious small edits.
 
-Clarify the objective, constraints, users, architecture implications, alternatives, and acceptance
-criteria. Ask only the questions that change the implementation. Once the shape is clear, summarize
-the chosen direction and the tradeoffs that matter.
+1. State the objective and who it is for in one or two sentences. If you cannot, ask that first.
+2. Answer what the repository can answer: constraints, existing patterns, prior decisions.
+3. Ask only questions whose answers change the implementation, together, each with a recommended
+   default.
+4. Compare two or three approaches that differ in kind, with what each makes harder.
+5. Write down the chosen direction, what is out of scope and how you will know it is done. Then
+   implement.
