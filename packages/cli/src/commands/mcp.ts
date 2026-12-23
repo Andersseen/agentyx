@@ -53,7 +53,9 @@ export function runMcpShowCommand(input: McpShowCommandInput): string {
 }
 
 export function createMcpCommand(): Command {
-  const mcp = new Command("mcp").description("Inspect MCP servers Agentyx ships with.");
+  const mcp = new Command("mcp").description(
+    "Inspect MCP servers Agentyx ships with, or serve Skills over MCP.",
+  );
 
   mcp
     .command("list")
@@ -72,7 +74,29 @@ export function createMcpCommand(): Command {
       await emit(() => runMcpShowCommand({ name, json: options.json }));
     });
 
+  mcp
+    .command("serve")
+    .description(
+      "Experimental: serve the Skills of the named packs to an MCP client over stdio. Writes nothing.",
+    )
+    .requiredOption("--pack <name>", "built-in pack to serve; repeatable", collectPack)
+    .option("--tools", "offer tools, for clients without the MCP Skills extension", false)
+    .action(async (options: { pack: string[]; tools: boolean }) => {
+      // Loaded on demand: no other command needs the MCP SDK.
+      const { runMcpServeCommand } = await import("../mcp/serve.js");
+
+      await runMcpServeCommand({
+        packs: options.pack,
+        tools: options.tools,
+        cwd: process.cwd(),
+      });
+    });
+
   return mcp;
+}
+
+function collectPack(value: string, previous: string[] = []): string[] {
+  return [...previous, value];
 }
 
 function redactedServer(server: ReturnType<typeof builtInMcpServerRegistry.get>) {

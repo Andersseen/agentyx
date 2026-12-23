@@ -1,5 +1,6 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { once } from "node:events";
 import {
   cp,
   mkdir,
@@ -14,6 +15,7 @@ import {
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
+import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { runReleaseRegression } from "./release-regression.mjs";
 
@@ -451,6 +453,13 @@ assertArrays(doctorJson, ["diagnostics"], "doctor --json");
 if (typeof doctorJson.status !== "string" || typeof doctorJson.installation !== "object")
   throw new Error("doctor --json lacks status/installation.");
 
+// --- Skills over MCP: the packed CLI serves one pack over stdio and exits with its client. ---
+const served = await mcpExchange(["mcp", "serve", "--pack", "creative-web"], projectDir);
+if (!served.list.skills.some((entry) => entry.frontmatter.name === "creative-direction"))
+  throw new Error("mcp serve did not list a Skill of the requested pack.");
+if (!served.read.contents[0].text.startsWith("---\nname: "))
+  throw new Error("mcp serve did not return a SKILL.md.");
+
 // --- Exit behavior: 0 on success, 1 on a failed check, 2 on every refusal, which writes nothing. ---
 const emptyDir = await mkdtemp(join(tmpdir(), "agentyx-empty-"));
 await run("git", ["init", "--quiet"], emptyDir);
@@ -879,6 +888,45 @@ function invocationEnv(command) {
     PNPM_HOME: packageCacheDir,
     ...(command === CLI ? { HOME: fakeHome, USERPROFILE: fakeHome } : {}),
   };
+}
+
+/** Lists the served Skills and reads the first one, as a client would, then closes stdin. */
+async function mcpExchange(args, cwd) {
+  const { file, args: fileArgs } = invocation(CLI, args);
+  const child = spawn(file, fileArgs, { cwd, env: invocationEnv(CLI) });
+  const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+  const exited = once(child, "exit");
+  const timer = setTimeout(() => child.kill(), 30_000);
+  let stderr = "";
+  child.stderr.on("data", (chunk) => {
+    stderr += chunk;
+  });
+  let id = 0;
+  const request = async (method, params = {}) => {
+    id += 1;
+    const _meta = {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": { name: "pack-smoke", version: "1.0.0" },
+      "io.modelcontextprotocol/clientCapabilities": {},
+    };
+    child.stdin.write(
+      `${JSON.stringify({ jsonrpc: "2.0", id, method, params: { ...params, _meta } })}\n`,
+    );
+    const { value } = await lines.next();
+    const response = value === undefined ? undefined : JSON.parse(value);
+    if (response?.result === undefined)
+      throw new Error(`mcp serve: ${method} failed.\n${value ?? ""}\n${stderr}`);
+    return response.result;
+  };
+
+  await request("server/discover");
+  const list = await request("skills/list");
+  const read = await request("resources/read", { uri: list.skills[0].uri });
+  child.stdin.end();
+  const [code] = await exited;
+  clearTimeout(timer);
+  if (code !== 0) throw new Error(`mcp serve exited ${code} after its client left.\n${stderr}`);
+  return { list, read };
 }
 
 /** Runs a command and returns its exit status instead of throwing on a nonzero one. */

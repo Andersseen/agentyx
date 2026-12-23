@@ -36,6 +36,7 @@ Useful inspection commands:
 agentyx pack show efficiency
 agentyx skill list
 agentyx mcp list
+agentyx mcp serve --pack ui-ux   # experimental: serve Skills over MCP for one session
 agentyx target list
 agentyx source show superpowers
 agentyx source inspect superpowers

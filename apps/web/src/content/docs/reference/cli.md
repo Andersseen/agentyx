@@ -37,6 +37,12 @@ and nothing else.
 
 `audit` and `optimize` call no model and start no process. See [Context audit](/docs/guides/context-audit).
 
+## Serving Skills
+
+`mcp serve --pack <name>` offers the Skills of the named packs to an MCP client over stdio, for one session
+and without writing anything. `--tools` replaces the MCP Skills extension with two tools. It is
+experimental: see [Skills for one session](/docs/guides/skills-over-mcp).
+
 ## Writing commands
 
 | Command | Purpose |

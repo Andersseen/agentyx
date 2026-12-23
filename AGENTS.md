@@ -11,7 +11,8 @@ Skill registries, provider-agnostic MCP definitions, pack/Skill/MCP resolution, 
 `init`, `configure`, `sync`, `audit` (read-only context footprint: instruction placement, Skill
 catalog against bodies, expected against installed Skills, optional `contextBudget`, provider loading
 behavior), `optimize` (read-only, evidence-based reduction suggestions), and `doctor` (configuration health, installed-state drift, harness
-footprint, baseline-aware observations and conservative cleanup hints), provider-neutral lifecycle
+footprint, baseline-aware observations and conservative cleanup hints), the experimental `mcp serve`
+(read-only: serves chosen packs' Skills over stdio, writes nothing), provider-neutral lifecycle
 hooks (`SessionStart`, `SessionEnd`, `PostToolUse`), and
 provider adapters that install into Codex
 (`.agents/skills`), Claude Code (`.claude/skills`), Kimi Code (`.agents/skills`) and Qwen Code
@@ -81,7 +82,8 @@ packages/core        domain: config schema/loader/resolver, pack, skill, MCP and
                      SKILL.md parsing and serialization, harness footprint/provenance/utilization,
                      the metadata-only observation schema and its bounded Git-local store
 packages/core/skills built-in SKILL.md files, published as package assets
-packages/cli         Commander program and terminal output only (incl. the hidden `hook observe`)
+packages/cli         Commander program and terminal output, the hidden `hook observe`, and the MCP
+                     server behind `mcp serve` (`src/mcp`, the only user of the MCP SDK)
 packages/adapters    adapter contract, adapter registry, provider adapters,
                      install planning, filesystem executor
 examples/angular     .agentyx.json fixture, referenced by core, cli and adapter tests

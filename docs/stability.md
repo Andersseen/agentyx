@@ -25,6 +25,8 @@ incompatible change to anything under [Stable](#stable) needs a major version.
   interface, can change in any release. Pin an exact version if you import them. The one exception is
   `@agentyx/core/schema/agentyx.schema.json`.
 - Text output: wording, layout and order. Scripts should use `--json`, exit codes and codes.
+- `agentyx mcp serve`, which is experimental and follows an MCP extension that is still in beta. Its exit
+  codes for a refused start do follow the table below.
 - The HTML report's markup, and the observation file inside the Git directory.
 - What a provider does with the files. Agentyx controls what it writes, not how a model acts on it; see
   [the value decision](roadmap/decision-1.0-value-proposition.md).
