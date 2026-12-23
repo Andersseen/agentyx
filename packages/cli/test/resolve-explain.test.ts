@@ -74,8 +74,8 @@ describe("agentyx resolve --explain", () => {
     );
 
     expect(Object.keys(plain)).not.toContain("explanation");
-    expect(explained.resolution).toEqual(plain);
-    expect(Object.keys(explained).sort()).toEqual(["explanation", "resolution"]);
+    expect({ schemaVersion: 1, ...explained.resolution }).toEqual(plain);
+    expect(Object.keys(explained).sort()).toEqual(["explanation", "resolution", "schemaVersion"]);
     expect(explained.explanation.length).toBeGreaterThan(0);
 
     for (const entry of explained.explanation) {

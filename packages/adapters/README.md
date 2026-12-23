@@ -8,6 +8,11 @@ providers, so everything a provider knows lives here rather than in
 [`@agentyx/core`](https://github.com/Andersseen/agentyx/tree/main/packages/core). This package depends
 on core; core never depends on it.
 
+**The JavaScript API is not covered by semantic versioning.** This package is published because
+`@agentyx/cli` is built from it, and its exports can change in any release. Pin an exact version if you
+import it. What is stable is listed in
+[stability](https://github.com/Andersseen/agentyx/blob/main/docs/stability.md).
+
 ## Targets
 
 | Id       | Agent       | Project skill destination |

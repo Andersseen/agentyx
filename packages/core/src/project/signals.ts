@@ -26,10 +26,7 @@ export interface ProjectPackageJsonDetection {
 }
 
 export type DependencyField =
-  | "dependencies"
-  | "devDependencies"
-  | "peerDependencies"
-  | "optionalDependencies";
+  "dependencies" | "devDependencies" | "peerDependencies" | "optionalDependencies";
 
 /** A single matched dependency: which package, and which `package.json` field it came from. */
 export interface TechnologyMatch {

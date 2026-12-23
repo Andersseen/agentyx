@@ -31,8 +31,7 @@ export type DeleteOperationStatus = "delete" | "conflict" | "unchanged";
  * deliberately not part of the `--json` reports.
  */
 export type ObservedFileState =
-  | { readonly kind: "missing" }
-  | { readonly kind: "file"; readonly hash: string };
+  { readonly kind: "missing" } | { readonly kind: "file"; readonly hash: string };
 
 /**
  * One planned filesystem change.

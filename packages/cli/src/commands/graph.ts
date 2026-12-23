@@ -4,13 +4,12 @@ import {
   AgentyxError,
   loadAgentyxProject,
   ProjectGraphNotConfiguredError,
-  renderProjectGraphJson,
   renderProjectGraphMermaid,
   renderProjectGraphSvg,
   renderProjectGraphText,
 } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, toJson } from "../output.js";
+import { emit, toJsonDocument } from "../output.js";
 
 type GraphFormat = "text" | "json" | "mermaid" | "svg";
 
@@ -26,7 +25,7 @@ export async function runGraphCommand(input: GraphCommandInput): Promise<string>
   if (graph === undefined) throw new ProjectGraphNotConfiguredError();
   const rendered =
     input.format === "json"
-      ? renderProjectGraphJson(graph)
+      ? toJsonDocument(graph)
       : input.format === "mermaid"
         ? renderProjectGraphMermaid(graph)
         : input.format === "svg"
@@ -88,7 +87,7 @@ export async function runGraphShowCommand(input: GraphShowCommandInput): Promise
   const project = await loadAgentyxProject(input.cwd);
   const relation = (project.config.relations ?? []).find((item) => item.id === input.id);
   if (relation === undefined) throw new GraphOutputError(`Unknown related project "${input.id}".`);
-  return input.json ? toJson(relation) : renderRelation(relation);
+  return input.json ? toJsonDocument(relation) : renderRelation(relation);
 }
 
 export interface GraphOwnerCommandInput {
@@ -105,7 +104,7 @@ export async function runGraphOwnerCommand(input: GraphOwnerCommandInput): Promi
   const current = project.graph.project.owns.includes(capability) ? [project.graph.project] : [];
   const related = project.graph.relations.filter((item) => item.owns.includes(capability));
   if (input.json) {
-    return toJson({ capability, currentProject: current, relatedProjects: related });
+    return toJsonDocument({ capability, currentProject: current, relatedProjects: related });
   }
   if (current.length === 0 && related.length === 0) {
     return `${capability}\nNo configured project declares ownership.`;

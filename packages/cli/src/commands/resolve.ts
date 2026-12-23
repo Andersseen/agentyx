@@ -8,7 +8,7 @@ import {
   resolveAgentyxConfig,
 } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 
 export interface ResolveCommandInput {
   readonly packs: readonly string[];
@@ -39,7 +39,7 @@ export async function runResolveCommand(input: ResolveCommandInput): Promise<str
     }
 
     return input.json
-      ? toJson(resolved)
+      ? toJsonDocument(resolved)
       : [
           section("Packs", resolved.resolvedPacks),
           section("Skills", resolved.skills),
@@ -82,7 +82,7 @@ export async function runResolveCommand(input: ResolveCommandInput): Promise<str
   }
 
   if (input.json) {
-    return toJson(resolved);
+    return toJsonDocument(resolved);
   }
 
   return [
@@ -130,7 +130,7 @@ function renderExplained(
   const explanation = explainAgentyxResolution(resolved, packRegistry);
 
   if (json) {
-    return toJson({ resolution: resolved, explanation });
+    return toJsonDocument({ resolution: resolved, explanation });
   }
 
   return [

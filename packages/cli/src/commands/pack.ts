@@ -1,8 +1,18 @@
 import { builtInMcpServerRegistry, builtInPackRegistry, UnknownPackError } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 
-export function runPackListCommand(): string {
+export function runPackListCommand(input: { readonly json: boolean } = { json: false }): string {
+  if (input.json) {
+    return toJsonDocument({
+      packs: [...builtInPackRegistry.values()].map(({ name, category, description }) => ({
+        name,
+        category,
+        description,
+      })),
+    });
+  }
+
   return [...builtInPackRegistry.values()]
     .map((pack) => `${pack.name.padEnd(14)} ${pack.category}`)
     .join("\n");
@@ -21,7 +31,7 @@ export function runPackShowCommand(input: PackShowCommandInput): string {
   }
 
   if (input.json) {
-    return toJson(pack);
+    return toJsonDocument(pack);
   }
 
   return [
@@ -56,8 +66,9 @@ export function createPackCommand(): Command {
   pack
     .command("list")
     .description("List built-in pack identifiers and categories.")
-    .action(async () => {
-      await emit(() => runPackListCommand());
+    .option("--json", "print machine-readable JSON only", false)
+    .action(async (options: { json: boolean }) => {
+      await emit(() => runPackListCommand({ json: options.json }));
     });
 
   pack

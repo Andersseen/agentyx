@@ -6,9 +6,19 @@ import {
   TrustedSourceLoadError,
 } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 
-export function runSourceListCommand(): string {
+export function runSourceListCommand(input: { readonly json: boolean } = { json: false }): string {
+  if (input.json) {
+    return toJsonDocument({
+      sources: knownTrustedSources.map(({ name, type, installStatus }) => ({
+        name,
+        type,
+        installStatus,
+      })),
+    });
+  }
+
   return knownTrustedSources
     .map((source) => `${source.name.padEnd(14)} ${source.type.padEnd(12)} ${source.installStatus}`)
     .join("\n");
@@ -27,7 +37,7 @@ export function runSourceShowCommand(input: SourceShowCommandInput): string {
   }
 
   if (input.json) {
-    return toJson(source);
+    return toJsonDocument(source);
   }
 
   return [
@@ -66,7 +76,7 @@ export async function runSourceInspectCommand(input: SourceInspectCommandInput):
   const inspection = await inspectTrustedSource(input.cwd, reference);
 
   if (input.json) {
-    return toJson(inspection);
+    return toJsonDocument(inspection);
   }
 
   const resourceCount = inspection.skills.filter((skill) => skill.hasResources).length;
@@ -98,8 +108,9 @@ export function createSourceCommand(): Command {
   source
     .command("list")
     .description("List known trusted external source identifiers.")
-    .action(async () => {
-      await emit(() => runSourceListCommand());
+    .option("--json", "print machine-readable JSON only", false)
+    .action(async (options: { json: boolean }) => {
+      await emit(() => runSourceListCommand({ json: options.json }));
     });
 
   source

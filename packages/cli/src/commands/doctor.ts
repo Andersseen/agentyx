@@ -43,7 +43,7 @@ import {
   type UtilizationReport,
 } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { EXIT_CODES, emit, section, toJsonDocument } from "../output.js";
 import { createCurrentProjectResolutionSnapshot, describeDifference } from "../snapshot.js";
 import {
   buildHarnessReports,
@@ -844,7 +844,7 @@ function renderReproducibility(report: DoctorReproducibility): string[] {
 
 export function renderDoctorReport(report: DoctorReport, json: boolean): string {
   if (json) {
-    return toJson(report);
+    return toJsonDocument(report);
   }
 
   return [
@@ -1117,7 +1117,7 @@ export function renderDoctorHookOutput(report: DoctorReport): string {
 
 export function doctorExitCode(report: DoctorReport, check: boolean): number | undefined {
   if (report.status === "errors" || (check && report.status === "warnings")) {
-    return 1;
+    return EXIT_CODES.checkFailed;
   }
 
   return undefined;

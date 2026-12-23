@@ -696,6 +696,12 @@ Adapters do not know about packs. They receive already-resolved Skills and MCP d
 provider-specific project files. Agentyx keeps installation planning separate from filesystem
 writes, and it only writes managed Skill files and managed MCP entries.
 
+## Stability
+
+[The compatibility contract](docs/stability.md) lists what 1.0 freezes: configuration, lock, commands, exit
+codes, `--json` documents, error codes and generated hooks. The JavaScript API of the packages is not
+part of it.
+
 ## Roadmap to 1.0
 
 The [implementation roadmap](docs/roadmap/README.md) describes the proposed path from the current

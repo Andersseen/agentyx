@@ -135,7 +135,7 @@ provider. Reference files are reported but do not count toward a body limit.
 
 If what could be measured is already over the limit, the result is exceeded even when something else is
 unknown. With `--json`, stdout is only the report, whatever the exit code. An invalid
-`.agentyx.json` exits 1.
+`.agentyx.json` exits 2.
 
 Agentyx suggests no default. Run `agentyx audit`, decide what is reasonable for the project and set the
 limits slightly above it. The budget is not part of the lock, so changing it does not make a lock stale.

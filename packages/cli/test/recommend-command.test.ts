@@ -117,7 +117,12 @@ describe("agentyx recommend", () => {
     const output = await runRecommendCommand({ json: true, cwd: projectDir });
     const parsed = JSON.parse(output);
 
-    expect(Object.keys(parsed).sort()).toEqual(["capabilities", "packs", "signals"]);
+    expect(Object.keys(parsed).sort()).toEqual([
+      "capabilities",
+      "packs",
+      "schemaVersion",
+      "signals",
+    ]);
     expect(parsed.packs.map((pack: { name: string }) => pack.name)).toEqual([
       "technical",
       "typescript",

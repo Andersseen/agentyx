@@ -1,100 +1,78 @@
-# Decision: a remote Skills MCP server
+# Decision: serve Skills over MCP
 
-- **Status:** proposed for a 0.30 preview. Nothing in 0.29 implements it.
-- **Date:** 2026-12-23
+- **Status:** proposed for a preview after the 1.0 contract is frozen. Not implemented, and not part of that
+  contract.
+- **Date:** 2026-12-23, revised the same day. The first version proposed a hosted catalog with three custom
+  tools; [the last section](#what-changed-from-the-first-version) says why that changed.
 
 ## Context
 
-Agentyx installs Skills as files. That works offline, can be reviewed in a diff and lets a provider find
-them by itself. It also means every selected Skill has a file in the project and an entry in the
-provider's list.
+Agentyx installs Skills as files. That works offline, can be reviewed in a diff and lets a provider find them
+by itself. It also means a Skill needed for one session has to be configured, synced, committed or
+discarded, and removed again.
 
-A remote catalog could let an agent look for a Skill only when it needs one. That would help projects that
-rarely need most of the catalog. It would also add a network dependency, a new trust boundary and tool
-definitions that take up context themselves.
+The motivating case is a design pass on Volt UI: connect the `ui-ux` Skills for one session, use them, and
+leave the project's configuration and lock untouched. The unit of choice is a pack, not a search over
+the whole catalog.
+
+MCP now has an official extension for this, `io.modelcontextprotocol/skills`
+([SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)). Each Skill file is a resource,
+and `skills/list` and `skills/get` describe the Skills with a digest per file. Claude Code
+[supports it](https://code.claude.com/docs/en/mcp) from 2.1.331 and shows such Skills as `server:skill`,
+next to local ones.
 
 ## Decision
 
-If it is built, it is an optional, read-only MCP server with three tools. Local installation stays the
-default and never depends on it.
+If it is built, it is a local, read-only stdio server in the CLI, limited to the packs named when it starts:
 
-| Tool | Input | Output |
-| --- | --- | --- |
-| `search_skills` | `query`, optional `packs`, `limit` (default 5, maximum 10) | `id`, `description`, `packs`, body and reference sizes |
-| `get_skill` | `id`, optional `catalogVersion` | `SKILL.md` text, its digest, and paths, sizes and digests of its references |
-| `get_skill_asset` | `id`, `path`, optional `catalogVersion` | one reference file and its digest |
+```sh
+agentyx mcp serve --pack ui-ux --pack accessibility
+```
 
-Every answer includes `catalogVersion`. Unknown ids, paths and versions are errors with a stable code.
+- It implements the standard extension. It does not invent a protocol for clients that have one.
+- At least one `--pack` is required. Listing everything would put the whole catalog in context, which is the
+  problem being solved.
+- It serves the same bytes `agentyx sync` would write for that CLI version, so the content is as pinned as the
+  package is.
+- It reads no project file except the lock, only to leave out Skills already installed. Clients name Skills
+  per server, so "the local one wins" cannot be enforced any other way.
+- It has no tool that writes, runs or installs, no network access, and no log of requests.
+- It is experimental: `docs/stability.md` does not cover it until it says so.
 
-### Catalog versions and integrity
+### Clients without the extension
 
-- A catalog version is a published `@agentyx/core` version. It never changes after publication. "Latest" is
-  resolved to an exact version in the answer.
-- `get_skill` returns the same bytes `agentyx sync` would write for that version, and the digest already
-  recorded in the lock. Local and remote content can be compared directly.
-- A client that pins a version and digest must reject other content. A digest from the same server proves
-  consistency, not origin; origin needs the package's npm provenance or a digest that was committed
-  earlier.
+The extension is in beta and a new revision may break it. When this was written no support was found in
+Codex, and Kimi Code and Qwen Code were not confirmed. For a client that does not use the extension, the
+server may offer two tools instead: find a Skill in the selected packs, and read one. They are never
+offered together with the extension.
 
-### Read-only and small
+Skills read through a tool are tool output. The provider will not list them, may shorten them, and will not
+count them as Skill use.
 
-The server has no tool that writes, runs or installs. It never proposes changes to a project. Three tools
-is the limit for the preview, because each definition may be listed in every session. A list-everything
-tool is left out for that reason.
+### Limits to document
 
-### Local and remote together
-
-- A Skill installed in the project always wins. Search results should mark ids that are already local when
-  the client says which ones are.
-- Agentyx does not write remote Skills into provider directories or the lock.
-- Enabling it is an ordinary optional MCP entry in `.agentyx.json`, off by default.
-
-### Privacy
-
-A search query can reveal what someone is working on. The preview must not log queries or responses, needs
-no account, and accepts no project files, paths or configuration. Ordinary connection data still reaches
-the host, and the documentation must say so.
-
-### Offline
-
-Without a network, local Skills work as before and the remote tools return an error. No fallback pretends to
-have looked. Running the same server locally over stdio from the installed package should be
-supported, since it uses the same content.
-
-### Provider limits
-
-Skills delivered by a tool are tool output, not native Skills. A provider will not list them, may shorten
-long results, may ask for approval, and will not count them as Skill use. MCP trust differs per provider; see
-[compatibility](../compatibility.md). The effect on activation is unknown.
-
-## What 0.29 already provides
-
-No new API was added for this. The server can be built on what exists in `@agentyx/core`:
-
-- list and look up: `builtInSkillRegistry.names` and `.get(id)`;
-- deterministic content: `formatSkillMarkdown`, and `references` on the definition, kept byte for byte;
-- pack membership: `builtInPacks`;
-- sizes: `measureText`;
-- relevance fixtures for judging search quality: [`evals/skill-relevance`](../../evals/skill-relevance/README.md).
+- `claude -p` does not support Skills over MCP, so the current evaluation harnesses cannot measure it.
+- Claude Code recommends a plugin for Skills that are the same for every user. The case for Agentyx is
+  choosing packs per session, from versioned content, without tying the choice to one provider.
 
 ## Before building it
 
-1. Run the relevance suite with local Skills on at least one signed-in provider. That is the baseline.
-2. Compare three conditions on the same tasks: no Skills, local Skills, remote tools only. Record tool
-   definition size, calls, bytes returned, activation, task result and time.
-3. Continue only if remote access gives equal results with less context, or makes a real case possible that
-   local files cannot.
+1. Confirm in an interactive Claude Code session that a served pack is listed, opened and approved as expected.
+2. Compare the same task with no Skills, local Skills and served Skills. Record what is listed, bytes returned,
+   activation, result and time.
+3. Continue only if results are equal with less setup or less context.
 
 ## Alternatives
 
-- **Only local files.** Remains the default. It lacks discovery of Skills that were not selected.
-- **One tool returning the whole catalog.** Simple, but it puts every description into context.
-- **Remote installation.** Writes unreviewed remote content into a project; conflicts with the plan-first
-  model.
-- **A search service with embeddings.** More moving parts, results that are harder to reproduce, and queries
-  sent to another party. Plain text search over 71 short descriptions should be tried first.
+- **Only local files.** Remains the default.
+- **`configure --add-pack`, `sync`, and undo.** Works today, but changes the configuration, the lock and
+  provider files for something temporary.
+- **A hosted server.** Adds an operation to run, a trust boundary, and queries that reveal what someone is
+  working on. Reconsider it only if someone needs Skills where the CLI cannot be installed.
+- **Installing remote content into a project.** Conflicts with the plan-first model.
 
-## Consequences
+## What changed from the first version
 
-Easier: trying a Skill without installing it. Harder: a hosted service to run, a second way to deliver the
-same content, and proof that it reduces context instead of moving it.
+- Three custom tools were replaced by the standard extension, which did not come up in the first version.
+- Search over 71 Skills was replaced by choosing packs.
+- The hosted catalog, with its version negotiation and privacy rules, is no longer the starting point.

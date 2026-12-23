@@ -24,7 +24,7 @@ agreement.
 
 - [AnalogJS](https://analogjs.org/) — Angular meta-framework, here in **SSG** mode (`ssr: true`,
   `static: true`), so every route is prerendered to static HTML at build time.
-- Angular 21 with zoneless change detection.
+- Angular 22 with zoneless change detection.
 - Tailwind CSS 4.
 - [@doqs/analog](https://www.npmjs.com/package/@doqs/analog) — the documentation region: Markdown
   routes, sidebar, table of contents and code highlighting, wired as a lazy route so the landing page

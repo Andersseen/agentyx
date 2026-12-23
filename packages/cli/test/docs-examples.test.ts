@@ -20,6 +20,7 @@ const pages = [
   "packages/adapters/README.md",
   "docs/audit.md",
   "docs/reproducibility.md",
+  "docs/stability.md",
   ...markdown("apps/web/src/content/docs"),
 ];
 
@@ -54,6 +55,35 @@ describe("documentation examples", () => {
         /(?:\bnpm i|\bnpm install|pnpm add|yarn add)(?: -\S+)* agentyx\b/,
       );
     }
+  });
+
+  it("list exactly the error codes the packages can raise", () => {
+    const raised = new Set(["usage_error", "internal_error"]);
+
+    for (const name of ["core", "adapters", "cli"]) {
+      const src = `packages/${name}/src`;
+
+      for (const path of readdirSync(join(root, src), { recursive: true, encoding: "utf8" })) {
+        if (!path.endsWith(".ts")) continue;
+        const source = readFileSync(join(root, src, path), "utf8");
+
+        // Every domain error passes its code as the first literal argument.
+        for (const [, code] of source.matchAll(
+          /(?:\bsuper|\bnew \w*Error)\(\s*"([a-z]+(?:_[a-z]+)+)"/g,
+        )) {
+          raised.add(code ?? "");
+        }
+      }
+    }
+
+    const page = readFileSync(join(root, "apps/web/src/content/docs/reference/cli.md"), "utf8");
+    const table = page.slice(
+      page.indexOf("| Area | Codes |"),
+      page.indexOf("\nDiagnostics inside"),
+    );
+    const documented = [...table.matchAll(/`([a-z_]+)`/g)].map(([, code]) => code ?? "");
+
+    expect(documented.sort()).toEqual([...raised].sort());
   });
 
   it("ship a budget example that is within its own limits", async () => {

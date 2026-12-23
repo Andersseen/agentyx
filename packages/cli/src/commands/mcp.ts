@@ -1,8 +1,12 @@
 import { builtInMcpServerRegistry } from "@agentyx/core";
 import { Command } from "commander";
-import { emit, section, toJson } from "../output.js";
+import { emit, section, toJsonDocument } from "../output.js";
 
-export function runMcpListCommand(): string {
+export function runMcpListCommand(input: { readonly json: boolean } = { json: false }): string {
+  if (input.json) {
+    return toJsonDocument({ mcpServers: builtInMcpServerRegistry.names.map((name) => ({ name })) });
+  }
+
   return builtInMcpServerRegistry.names.join("\n");
 }
 
@@ -15,7 +19,7 @@ export function runMcpShowCommand(input: McpShowCommandInput): string {
   const server = builtInMcpServerRegistry.get(input.name);
 
   if (input.json) {
-    return toJson(redactedServer(server));
+    return toJsonDocument(redactedServer(server));
   }
 
   const common = [
@@ -54,8 +58,9 @@ export function createMcpCommand(): Command {
   mcp
     .command("list")
     .description("List the built-in MCP server identifiers.")
-    .action(async () => {
-      await emit(() => runMcpListCommand());
+    .option("--json", "print machine-readable JSON only", false)
+    .action(async (options: { json: boolean }) => {
+      await emit(() => runMcpListCommand({ json: options.json }));
     });
 
   mcp

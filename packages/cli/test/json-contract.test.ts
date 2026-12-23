@@ -1,14 +1,16 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { builtInHookNames, builtInHookRegistry } from "@agentyx/core";
 import type { Command } from "commander";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createAgentyxProgram } from "../src/index.js";
 import { runCli } from "./cli-runner.js";
 
 /**
- * The machine-output contract (AGX-AUD-002): a successful command that advertises `--json` prints
- * exactly one parseable JSON value on stdout and nothing else.
+ * The machine-output contract (AGX-AUD-002, `docs/stability.md`): a successful command that
+ * advertises `--json` prints exactly one versioned JSON document on stdout and nothing else; a
+ * failing one prints exactly one error document on stderr.
  *
  * Each case runs through the real Commander program, because the defect that prompted this was a
  * flag Commander stored where the action did not look — invisible to a test that calls the
@@ -88,6 +90,11 @@ const cases: readonly Case[] = [
     args: ["graph", "owner", "data-access", "--json"],
     keys: ["capability", "currentProject", "relatedProjects"],
   },
+  { command: "skill list", args: ["skill", "list", "--json"], keys: ["skills"] },
+  { command: "pack list", args: ["pack", "list", "--json"], keys: ["packs"] },
+  { command: "mcp list", args: ["mcp", "list", "--json"], keys: ["mcpServers"] },
+  { command: "target list", args: ["target", "list", "--json"], keys: ["targets"] },
+  { command: "source list", args: ["source", "list", "--json"], keys: ["sources"] },
   { command: "skill show", args: ["skill", "show", "planning", "--json"], keys: ["name"] },
   { command: "pack show", args: ["pack", "show", "technical", "--json"], keys: ["name"] },
   { command: "mcp show", args: ["mcp", "show", "context7", "--json"], keys: ["name"] },
@@ -117,6 +124,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  vi.restoreAllMocks();
   await rm(projectDir, { recursive: true, force: true });
 });
 
@@ -171,24 +179,121 @@ describe("machine-readable output contract", () => {
 
     expect(document).toBeTypeOf("object");
     expect(document).not.toBeNull();
+    expect(document).toHaveProperty("schemaVersion", 1);
     expect(Object.keys(document as object)).toEqual(expect.arrayContaining([...item.keys]));
     // One value: re-serializing what was parsed accounts for every non-whitespace byte printed.
     expect(result.stdout.trim()).toBe(JSON.stringify(document, null, 2));
   });
 
-  it("keeps a failing --json command's message on stderr and stdout empty", async () => {
+  it.each([
+    [["graph", "show", "missing", "--json"], "project_graph_output_error"],
+    [["skill", "show", "no-such-skill", "--json"], "unknown_skill"],
+    [["resolve", "no-such-pack", "--json"], "unknown_pack"],
+    [["uninstall", "--target", "claude", "--json"], "target_not_installed"],
+    [["resolve", "--json", "--no-such-flag"], "usage_error"],
+    [["skill", "show", "--json"], "usage_error"],
+  ])("reports a failing agentyx %j as one error document on stderr", async (args, code) => {
     await configureProject();
 
-    for (const args of [
-      ["graph", "show", "missing", "--json"],
-      ["skill", "show", "no-such-skill", "--json"],
-      ["uninstall", "--target", "claude", "--json"],
-    ]) {
-      const result = await runCli(args, projectDir);
+    const result = await runCli(args, projectDir);
 
-      expect(result.exitCode, args.join(" ")).toBe(1);
-      expect(result.stdout, args.join(" ")).toBe("");
-      expect(result.stderr.trim().length, args.join(" ")).toBeGreaterThan(0);
+    expect(result.exitCode).toBe(2);
+    expect(result.stdout).toBe("");
+    expect(JSON.parse(result.stderr)).toEqual({
+      schemaVersion: 1,
+      error: { code, message: expect.stringMatching(/./) },
+    });
+  });
+
+  it("reports invalid configuration with its code", async () => {
+    await writeFile(join(projectDir, ".agentyx.json"), "{ not json", "utf8");
+
+    for (const command of ["resolve", "sync", "audit"]) {
+      const result = await runCli([command, "--json"], projectDir);
+
+      expect(result.exitCode, command).toBe(2);
+      expect(JSON.parse(result.stderr).error.code, command).toBe("agentyx_config_parse_error");
+    }
+  });
+});
+
+describe("exit codes", () => {
+  it("separates a failed check from a command that could not run", async () => {
+    const budget = { skillBodyBytes: 1, onExceeded: "fail" };
+    const config = { packs: ["technical"], targets: ["claude"], contextBudget: budget };
+
+    await writeFile(join(projectDir, ".agentyx.json"), JSON.stringify(config), "utf8");
+    expect((await runCli(["audit", "--check"], projectDir)).exitCode).toBe(1);
+    expect((await runCli(["doctor", "--check"], projectDir)).exitCode).toBe(1);
+
+    await writeFile(join(projectDir, ".agentyx.json"), "{ not json", "utf8");
+    expect((await runCli(["audit", "--check"], projectDir)).exitCode).toBe(2);
+    expect((await runCli(["audit", "--no-such-flag"], projectDir)).exitCode).toBe(2);
+    // Doctor's job is to report a broken configuration, so finding one is its answer.
+    expect((await runCli(["doctor"], projectDir)).exitCode).toBe(1);
+  });
+
+  it("prints a readable message once, without --json", async () => {
+    const usage = await runCli(["resolve", "--no-such-flag"], projectDir);
+    const domain = await runCli(["resolve"], projectDir);
+
+    expect(usage.stderr.match(/unknown option/g)).toHaveLength(1);
+    expect(domain.stderr).toMatch(/^Agentyx configuration file not found/);
+  });
+
+  it("treats --help and --version as success", async () => {
+    expect(await runCli(["--help"], projectDir)).toMatchObject({ exitCode: 0, stderr: "" });
+    expect(await runCli(["--version"], projectDir)).toMatchObject({ exitCode: 0, stderr: "" });
+  });
+});
+
+/**
+ * These exact command lines are written into users' provider files and stay there until the next
+ * `sync`, so a CLI upgrade must keep accepting them. Add a line when a release changes what it
+ * writes; never remove one.
+ */
+describe("generated hook command lines", () => {
+  const released = [
+    ["doctor", "--hook"],
+    ["hook", "observe", "--provider", "claude"],
+    ["hook", "observe", "--provider", "codex"],
+    ["hook", "observe", "--provider", "qwen"],
+  ];
+
+  it("covers what the built-in hooks generate today", () => {
+    const generated = builtInHookNames.flatMap((name) => {
+      const args = builtInHookRegistry.get(name).args;
+      const own = args.slice(args.indexOf("agentyx") + 1);
+
+      return own.includes("{provider}")
+        ? ["claude", "codex", "qwen"].map((id) => own.map((arg) => arg.replace("{provider}", id)))
+        : [own];
+    });
+
+    for (const args of generated) {
+      expect(released).toContainEqual(args);
+    }
+  });
+
+  it("never fails the session, even in a broken project or from another version", async () => {
+    await writeFile(join(projectDir, ".agentyx.json"), "{ not json", "utf8");
+    // No provider payload is piped in, and the test runner's own stdin never ends.
+    vi.spyOn(process, "stdin", "get").mockReturnValue({ isTTY: true } as typeof process.stdin);
+
+    for (const args of released) {
+      expect((await runCli(args, projectDir)).exitCode, args.join(" ")).toBe(0);
+    }
+
+    for (const args of [
+      ["hook", "observe"],
+      ["hook", "observe", "--provider", "claude", "--from-the-future", "x"],
+      ["hook", "no-such-command"],
+    ]) {
+      expect(await runCli(args, projectDir), args.join(" ")).toEqual({
+        exitCode: 0,
+        stdout: "",
+        stderr: "",
+      });
     }
   });
 });

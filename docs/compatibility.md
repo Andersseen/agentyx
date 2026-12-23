@@ -326,21 +326,14 @@ between loading and committing.
 `agentyx configure --sync` keeps the new `.agentyx.json` whatever happens to sync and keeps the
 `stale_install_plan` or `incomplete_install` code in the failure.
 
-## Exit behavior (preparation for 1.0, not yet frozen)
+## Exit behavior
 
-Observed and covered by the packaged smoke test:
+Exit codes, error codes and the `--json` contract are defined in [stability](stability.md). In short: 0 is
+success, 1 is a failed `doctor` or `audit --check`, and 2 is a command that could not run or refused to.
+The packaged smoke test covers them, and checks that a refusal writes nothing.
 
-| Situation | Exit |
-|---|---|
-| Successful command; healthy `doctor`; `doctor` with warnings | 0 |
-| `doctor --check` with warnings or errors | 1 |
-| Missing `.agentyx.json`; invalid JSON; unknown target; unknown or non-selectable capability in `configure` | 1 |
-| `sync`/`install` conflict (unmanaged or edited destination) | 1, nothing written |
-
-Every refusal is a nonzero exit with a message on stderr and no partial write for these cases.
-Two further failures exist once planning has passed: `stale_install_plan` and `incomplete_install`
-(next section). Both exit 1 with the message on stderr and never print the `Installed:` summary.
-Stable error codes and a formal JSON contract belong to roadmap task R1000-01.
+`stale_install_plan` and `incomplete_install` (previous section) both exit 2 and never print the
+`Installed:` summary.
 
 ## References
 

@@ -66,7 +66,7 @@ describe("Skill references", () => {
     expect(await exists(join(cwd, first))).toBe(true);
 
     await writeFile(join(cwd, REFERENCE), "changed\n");
-    expect((await runCli(["install", "--frozen"], cwd)).exitCode).toBe(1);
+    expect((await runCli(["install", "--frozen"], cwd)).exitCode).toBe(2);
   });
 
   it("protects an edited reference and removes the rest on uninstall", async () => {
@@ -79,7 +79,7 @@ describe("Skill references", () => {
     expect(
       audit.installed.files.find((file: { path: string }) => file.path === edited),
     ).toMatchObject({ role: "reference", status: "modified" });
-    expect((await runCli(["sync"], cwd)).exitCode).toBe(1);
+    expect((await runCli(["sync"], cwd)).exitCode).toBe(2);
 
     await runCli(["uninstall", "--target", "claude"], cwd);
     expect(await exists(join(cwd, clean))).toBe(false);

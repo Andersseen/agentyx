@@ -3,7 +3,7 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { agentyxAdaptersName } from "@agentyx/adapters";
 import { agentyxCoreName } from "@agentyx/core";
-import { Command } from "commander";
+import { Command, CommanderError } from "commander";
 import { z } from "zod";
 import { createAuditCommand } from "./commands/audit.js";
 import { createConfigureCommand } from "./commands/configure.js";
@@ -23,6 +23,7 @@ import { createSourceCommand } from "./commands/source.js";
 import { createSyncCommand } from "./commands/sync.js";
 import { createTargetCommand } from "./commands/target.js";
 import { createUninstallCommand } from "./commands/uninstall.js";
+import { EXIT_CODES, renderFailure } from "./output.js";
 import { cliVersion } from "./version.js";
 
 export { cliVersion } from "./version.js";
@@ -62,6 +63,67 @@ export function createAgentyxProgram(): Command {
     .addCommand(createHookCommand(), { hidden: true });
 }
 
+/**
+ * Runs one command line and settles its exit code.
+ *
+ * Every failure ends here, whichever command it came from, so usage errors, domain errors and bugs
+ * share one exit code and one `--json` shape.
+ */
+export async function runAgentyx(args: readonly string[]): Promise<void> {
+  const program = createAgentyxProgram();
+  const json = requestsJson(args);
+  const observer = args[0] === "hook";
+
+  for (const command of [program, ...descendants(program)]) {
+    command.exitOverride();
+
+    if (json || observer) {
+      // The failure is reported below, or for the observer not at all.
+      command.configureOutput({ outputError: () => {} });
+    }
+  }
+
+  try {
+    await program.parseAsync([...args], { from: "user" });
+  } catch (error) {
+    // `--help` and `--version` also arrive as exceptions, with a successful code.
+    if (error instanceof CommanderError && error.exitCode === 0) {
+      return;
+    }
+
+    // Providers read a hook's exit code: 2 can block the user's action. A command that generated
+    // hooks run therefore never reports failure through it, and the observer prints nothing.
+    process.exitCode = observer || isDoctorHook(args) ? EXIT_CODES.success : EXIT_CODES.failed;
+
+    if (observer || (error instanceof CommanderError && !json)) {
+      // Commander has already printed its own message.
+      return;
+    }
+
+    process.stderr.write(`${renderFailure(error, json)}\n`);
+  }
+}
+
+function descendants(command: Command): Command[] {
+  return command.commands.flatMap((child) => [child, ...descendants(child)]);
+}
+
+/** Read from the raw arguments, because a command line that fails to parse has no options. */
+function requestsJson(args: readonly string[]): boolean {
+  const end = args.indexOf("--");
+  const flags = end === -1 ? args : args.slice(0, end);
+
+  return (
+    flags.includes("--json") ||
+    flags.includes("--format=json") ||
+    flags.some((arg, index) => arg === "--format" && flags[index + 1] === "json")
+  );
+}
+
+function isDoctorHook(args: readonly string[]): boolean {
+  return args[0] === "doctor" && args.includes("--hook");
+}
+
 function isMainModule(): boolean {
   const entrypoint = process.argv[1];
 
@@ -73,5 +135,5 @@ function isMainModule(): boolean {
 }
 
 if (isMainModule()) {
-  await createAgentyxProgram().parseAsync(process.argv);
+  await runAgentyx(process.argv.slice(2));
 }

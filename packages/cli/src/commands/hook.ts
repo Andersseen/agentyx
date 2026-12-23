@@ -124,14 +124,18 @@ async function readStdin(): Promise<string> {
 }
 
 /**
- * `agentyx hook ...`: commands that provider hooks call. Internal, so hidden from `--help`; the
- * stable surface is `.agentyx.json` and `agentyx doctor`.
+ * `agentyx hook ...`: commands that provider hooks call. Hidden from
+ * `--help` because nobody types them, but not free to change: the exact command line is written into
+ * users' provider files and keeps running until their next `agentyx sync`. See `docs/stability.md`.
  */
 export function createHookCommand(): Command {
   return new Command("hook").description("Internal commands called by provider hooks.").addCommand(
     new Command("observe")
       .description("Record local, metadata-only harness activity from a provider hook payload.")
       .requiredOption("--provider <id>", "provider that sent the hook payload")
+      // Hook commands live in users' repositories and may be older or newer than this CLI.
+      .allowUnknownOption()
+      .allowExcessArguments()
       .action(async (options: { provider: string }) => {
         await runHookObserveCommand({
           provider: options.provider,

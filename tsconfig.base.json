@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
-    "baseUrl": ".",
     "declaration": true,
     "declarationMap": true,
     "exactOptionalPropertyTypes": true,
@@ -15,8 +14,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "paths": {
-      "@agentyx/adapters": ["packages/adapters/src/index.ts"],
-      "@agentyx/core": ["packages/core/src/index.ts"]
+      "@agentyx/adapters": ["./packages/adapters/src/index.ts"],
+      "@agentyx/core": ["./packages/core/src/index.ts"]
     },
     "resolveJsonModule": true,
     "skipLibCheck": true,

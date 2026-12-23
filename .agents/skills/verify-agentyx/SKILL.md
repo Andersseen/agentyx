@@ -52,7 +52,8 @@ node packages/cli/dist/index.mjs resolve efficiency --enable rtk
 
 ## 3. Error paths
 
-Each of these must print a readable message on **stderr** and exit with code 1:
+Each of these must print a readable message on **stderr** and exit with code 2 (1 is reserved for a
+failed `doctor` or `audit --check`; see [stability](../../../docs/stability.md)):
 
 ```sh
 node packages/cli/dist/index.mjs resolve svelte        # unknown pack
@@ -65,9 +66,11 @@ node packages/cli/dist/index.mjs mcp show nope         # unknown MCP server
 Note that `$(...)` swallows the exit code, and that zsh does not word-split an unquoted variable, so
 check each command directly rather than through a loop that builds the arguments as one string.
 
-An unhandled stack trace instead of a message means an error escaped `AgentyxError` handling.
-`emit` in `packages/cli/src/output.ts` rethrows anything that is not an `AgentyxError` on purpose, so
-the fix belongs in the command: throw the domain error from `packages/core/src/*/errors.ts` rather
+Add `--json` to any of them and stderr must hold one JSON document with an `error.code`, while stdout
+stays empty.
+
+A stack trace instead of a message means a command threw something that is not an `AgentyxError`.
+`runAgentyx` in `packages/cli/src/index.ts` prints the stack on purpose, because it is a bug, so the fix belongs in the command: throw the domain error from `packages/core/src/*/errors.ts` rather
 than a plain `Error`.
 
 ## 4. Installation, if adapters or planning changed
