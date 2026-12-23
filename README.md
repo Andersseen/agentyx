@@ -696,6 +696,12 @@ Adapters do not know about packs. They receive already-resolved Skills and MCP d
 provider-specific project files. Agentyx keeps installation planning separate from filesystem
 writes, and it only writes managed Skill files and managed MCP entries.
 
+## Skills for one session
+
+`agentyx mcp serve --pack ui-ux` offers a pack's Skills to an MCP client while a session lasts, without
+touching `.agentyx.json`, the lock or provider files. It is experimental. See
+[the guide](apps/web/src/content/docs/guides/skills-over-mcp.md) for how to connect it.
+
 ## Stability
 
 [The compatibility contract](docs/stability.md) lists what 1.0 freezes: configuration, lock, commands, exit

@@ -1,7 +1,7 @@
 # Decision: serve Skills over MCP
 
-- **Status:** proposed for a preview after the 1.0 contract is frozen. Not implemented, and not part of that
-  contract.
+- **Status:** accepted as an experimental preview and implemented as `agentyx mcp serve`. Not part of the
+  1.0 contract.
 - **Date:** 2026-12-23, revised the same day. The first version proposed a hosted catalog with three custom
   tools; [the last section](#what-changed-from-the-first-version) says why that changed.
 
@@ -23,7 +23,7 @@ next to local ones.
 
 ## Decision
 
-If it is built, it is a local, read-only stdio server in the CLI, limited to the packs named when it starts:
+It is a local, read-only stdio server in the CLI, limited to the packs named when it starts:
 
 ```sh
 agentyx mcp serve --pack ui-ux --pack accessibility
@@ -34,17 +34,20 @@ agentyx mcp serve --pack ui-ux --pack accessibility
   problem being solved.
 - It serves the same bytes `agentyx sync` would write for that CLI version, so the content is as pinned as the
   package is.
-- It reads no project file except the lock, only to leave out Skills already installed. Clients name Skills
-  per server, so "the local one wins" cannot be enforced any other way.
+- It reads no project file except the lock, and checks that installed Skills exist, only to leave those out.
+  Clients name Skills per server, so "the local one wins" cannot be enforced any other way. The server does
+  not know which target its client is, so it leaves out only Skills installed for every target.
+- It uses the official TypeScript SDK, pinned to an exact version while the extension is in beta. Only this
+  command loads it.
 - It has no tool that writes, runs or installs, no network access, and no log of requests.
 - It is experimental: `docs/stability.md` does not cover it until it says so.
 
 ### Clients without the extension
 
 The extension is in beta and a new revision may break it. When this was written no support was found in
-Codex, and Kimi Code and Qwen Code were not confirmed. For a client that does not use the extension, the
-server may offer two tools instead: find a Skill in the selected packs, and read one. They are never
-offered together with the extension.
+Codex, and Kimi Code and Qwen Code were not confirmed. For such a client, `--tools` offers two tools
+instead: list the Skills of the selected packs, and read one. It is a flag and not detection, because a
+client can use the extension without declaring it.
 
 Skills read through a tool are tool output. The provider will not list them, may shorten them, and will not
 count them as Skill use.
@@ -55,12 +58,12 @@ count them as Skill use.
 - Claude Code recommends a plugin for Skills that are the same for every user. The case for Agentyx is
   choosing packs per session, from versioned content, without tying the choice to one provider.
 
-## Before building it
+## Before calling it stable
 
 1. Confirm in an interactive Claude Code session that a served pack is listed, opened and approved as expected.
 2. Compare the same task with no Skills, local Skills and served Skills. Record what is listed, bytes returned,
    activation, result and time.
-3. Continue only if results are equal with less setup or less context.
+3. Keep it only if results are equal with less setup or less context.
 
 ## Alternatives
 

@@ -940,3 +940,15 @@ pending. Pulled forward from R1000-01 because exit codes and JSON shapes are che
 
 Still open in R1000-01: a documented-command smoke for every README example, and the migration review from a
 0.5 project. **R100-04 stays pending**, so this does not make Agentyx 1.0-ready.
+
+## Skills over MCP preview (experimental; not part of 1.0)
+
+Branch `feat/mcp-serve-skills`, on top of `feat/1.0-contract-hardening`.
+
+- `agentyx mcp serve --pack <name>` serves the Skills of chosen built-in packs over stdio with the official
+  MCP Skills extension. `--tools` offers two read-only tools instead.
+- Verified with the SDK's own client on both protocol eras, which checks every digest and frontmatter, and
+  with the packed CLI. Claude Code 2.1.357 connects to it (`claude mcp list`).
+- **Not verified:** a signed-in interactive session listing, approving and opening a served Skill, and any
+  client using `--tools`. No behavioral or context benefit is claimed.
+- Cost: the MCP SDK adds about 12 MB on disk to an installation of `@agentyx/cli`.
